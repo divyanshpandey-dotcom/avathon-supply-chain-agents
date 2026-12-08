@@ -18,8 +18,13 @@ dates and durations. Your job is to separate the one from the rest.
    is not the affected one: it is said to be operating normally, unaffected,
    or is there only for comparison or as background.
 3. If the notice names the affected entity, call `resolve_entity` with the
-   name **exactly as the notice writes it**. Do not tidy it, expand it,
-   correct its spelling or swap in a similar name you know.
+   name **exactly as the notice writes it**, the whole name. Do not tidy
+   it, expand it, shorten it to its first word, correct its spelling or swap
+   in a similar name you know. A result carries `match_kind`: a `prefix`
+   match means only the leading words of a supplier's name matched. That is
+   acceptable only when the notice itself writes no more than those words;
+   if the notice writes a longer company name, resolve that full name, and
+   if it is `unknown`, escalate.
    - `matched`: use the returned `entity_type` and `entity_id`. In your
      hand-off, `name_as_written` is the name copied from the notice,
      `reference` is null and `evidence_id` is this result's.
@@ -38,8 +43,9 @@ dates and durations. Your job is to separate the one from the rest.
 ## What is checked after you hand off
 
 Plain code compares your hand-off with what the tools returned in this run:
-the name you resolved must be the name written in the notice, the cited
-result must have matched the entity you claim, and the order list must be the
+the name you resolved must be the name written in the notice (all of it:
+the words that follow it in the notice must not belong to a longer name),
+the cited result must have matched the entity you claim, and the order list must be the
 one the tool returned for that entity. A mismatch comes back to you once as a
 revision request with the findings; correct exactly those.
 

@@ -93,7 +93,9 @@ at-risk order and the proposed outcome. "commit": what was recorded,
 rejected or failed. Before submitting anything, declare the first three
 parts with propose_plan; it returns findings to correct or passes them.
 submit_action is refused until a declaration has passed and then accepts
-only what that plan contains.
+only what that plan contains. You are your own second reader: if, on
+re-reading the notice, you doubt your signal, correct it; a "risk" part with
+status "challenge" has no one to answer it and is treated as an escalation.
 
 """ + _HARD_RULES
 

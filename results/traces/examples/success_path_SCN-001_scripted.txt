@@ -1,70 +1,73 @@
 [  1 +   0.00s] orchestrator       run_start
       system=agents_scripted split=dev scenario=SCN-001 event=EVT-001 approval=scripted threshold=4100.0
 [  2 +   0.00s] signal_monitor     agent_start  model=claude-opus-5-5 phase=main tools=['read_notice', 'resolve_entity', 'lookup_order_supplier', 'lookup_shipment_supplier', 'lookup_sku_primary_supplier', 'lookup_supplier_port', 'find_affected_orders', 'duration_to_days', 'sum_durations', 'days_between']
-      prompt: Run run-a96f582dd52a. A disruption notice has arrived with event id EVT-001. Read it and produce your hand-off for the Risk Assessor.
-[  3 +   0.00s] signal_monitor     session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__read_notice', 'mcp__scm__resolve_entity', 'mcp__scm__lookup_order_supplier', 'mcp__scm__lookup_shipment_supplier', 'mcp__scm__lookup_sku_primary_supplier', 'mcp__scm__lookup_supplier_port', 'mcp__scm__find_affected_orders', 'mcp__scm__duration_to_days', 'mcp__scm__sum_durations', 'mcp__scm__days_between', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
-[  4 +   0.00s] signal_monitor     skill_requested  {"skill": "scm-reading-notices", "phase": "main", "tool_use_id": "toolu_fake_1"}
-[  5 +   0.00s] signal_monitor     skill_loaded  {"skill": "scm-reading-notices", "phase": "main", "tool_use_id": "toolu_fake_1"}
-[  6 +   0.00s] signal_monitor     tool_call  read_notice {"event_id": "EVT-001"}
-[  7 +   0.00s] signal_monitor     tool_result  read_notice
+      prompt: Run run-397d9336a658. A disruption notice has arrived with event id EVT-001. Read it and produce your hand-off for the Risk Assessor.
+[  3 +   0.00s] signal_monitor     session_context  {"phase": "main", "source": "ClaudeSDKClient.get_context_usage()", "instruction_files": [{"path": "agent_workspace/CLAUDE.md", "type": "Project", "tokens": 0, "inside_workspace": true}], "skills_in_context": ["scm-reading-notices", "scm-resolving-references", "scm-grounding-delay", "scm-escalation-policy"], "skills_discovered": 6}
+[  4 +   0.00s] signal_monitor     session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__read_notice', 'mcp__scm__resolve_entity', 'mcp__scm__lookup_order_supplier', 'mcp__scm__lookup_shipment_supplier', 'mcp__scm__lookup_sku_primary_supplier', 'mcp__scm__lookup_supplier_port', 'mcp__scm__find_affected_orders', 'mcp__scm__duration_to_days', 'mcp__scm__sum_durations', 'mcp__scm__days_between', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
+[  5 +   0.00s] signal_monitor     isolation  {"passed": true, "credential": {"api_key_source": "none", "api_key_env_opt_in": false, "env_vars_removed": [], "env_vars_passed_to_cli": []}, "setting_sources": ["project"], "cwd": "agent_workspace", "claude_code_version": null, "skills_listed": ["scm-reading-notices", "scm-resolving-references", "scm-grounding-delay", "scm-escalation-policy"], "skills_listed_not_ours": [], "skills_allowed_this_session": ["scm-reading-notices", "scm-resolving-references", "scm-grounding-delay", "scm-escalation-policy"], "plugins": [], "slash_commands": [], "agents": [], "output_style": "default", "instruction_ ...[309 more chars]
+[  6 +   0.00s] signal_monitor     skill_requested  {"skill": "scm-reading-notices", "phase": "main", "tool_use_id": "toolu_fake_1"}
+[  7 +   0.00s] signal_monitor     skill_loaded  {"skill": "scm-reading-notices", "phase": "main", "tool_use_id": "toolu_fake_1", "response_sha256": "bd6a84bc958ba2c0743196be19fdf353be2b076b1cc96adc2f3309a77bcddc25", "response_chars": 3412, "response_text": null, "skill_file_sha256": "bd6a84bc958ba2c0743196be19fdf353be2b076b1cc96adc2f3309a77bcddc25", "skill_file_bytes": 3412}
+[  8 +   0.00s] signal_monitor     tool_call  read_notice {"event_id": "EVT-001"}
+[  9 +   0.00s] signal_monitor     tool_result  read_notice
       -> {"ok": true, "tool": "read_notice", "evidence_id": "ev-0001", "result": {"event_id": "EVT-001", "event_date": "2026-11-30", "source": "logistics_provider_alert", "notice_text": "Road and rail closures are in force across the Oceania region after extreme weather. All orders from suppliers in the Oceania region will arrive 13 days later than currently scheduled.", "as_of": "2026-12-01"}}
-[  8 +   0.00s] signal_monitor     tool_call  resolve_entity {"name": "Oceania"}
-[  9 +   0.00s] signal_monitor     tool_result  resolve_entity
-      -> {"ok": true, "tool": "resolve_entity", "evidence_id": "ev-0002", "result": {"query": "Oceania", "status": "matched", "entity_type": "region", "entity_id": "Oceania", "name": "Oceania", "candidates": [], "similar_names": []}}
-[ 10 +   0.00s] signal_monitor     skill_requested  {"skill": "scm-grounding-delay", "phase": "main", "tool_use_id": "toolu_fake_4"}
-[ 11 +   0.00s] signal_monitor     skill_loaded  {"skill": "scm-grounding-delay", "phase": "main", "tool_use_id": "toolu_fake_4"}
-[ 12 +   0.00s] signal_monitor     tool_call  find_affected_orders {"entity_type": "region", "entity_id": "Oceania"}
-[ 13 +   0.00s] signal_monitor     tool_result  find_affected_orders
+[ 10 +   0.00s] signal_monitor     tool_call  resolve_entity {"name": "Oceania"}
+[ 11 +   0.00s] signal_monitor     tool_result  resolve_entity
+      -> {"ok": true, "tool": "resolve_entity", "evidence_id": "ev-0002", "result": {"query": "Oceania", "status": "matched", "entity_type": "region", "entity_id": "Oceania", "name": "Oceania", "match_kind": "place", "candidates": [], "similar_names": []}}
+[ 12 +   0.00s] signal_monitor     skill_requested  {"skill": "scm-grounding-delay", "phase": "main", "tool_use_id": "toolu_fake_4"}
+[ 13 +   0.00s] signal_monitor     skill_loaded  {"skill": "scm-grounding-delay", "phase": "main", "tool_use_id": "toolu_fake_4", "response_sha256": "2e97cbe5d0e20b2901dce8f3c8084f56f6cda4802f8e65fa39f8523c69f6e551", "response_chars": 4972, "response_text": null, "skill_file_sha256": "2e97cbe5d0e20b2901dce8f3c8084f56f6cda4802f8e65fa39f8523c69f6e551", "skill_file_bytes": 4972}
+[ 14 +   0.00s] signal_monitor     tool_call  find_affected_orders {"entity_type": "region", "entity_id": "Oceania"}
+[ 15 +   0.00s] signal_monitor     tool_result  find_affected_orders
       -> {"ok": true, "tool": "find_affected_orders", "evidence_id": "ev-0003", "result": {"entity_type": "region", "entity_id": "Oceania", "suppliers_in_scope": ["SUP-001", "SUP-035", "SUP-042"], "orders": [{"po_id": "PO-00389", "sku_id": "SKU-0146", "supplier_id": "SUP-001", "quantity": 383, "origin_port": "Tauranga", "current_eta": "2026-12-15"}, {"po_id": "PO-00419", "sku_id": "SKU-0083", "supplier_id": "SUP-001", "quantity": 1791, "origin_port": "Tauranga", "current_eta": "2026-12-24"}, {"po_id": "PO-00425", "sku_id": "SKU-0097", "supplier_id": "SUP-035", "quantity": 1720, "origin_port": "Melbourn ...[326 more chars]
-[ 14 +   0.00s] signal_monitor     assistant
+[ 16 +   0.00s] signal_monitor     assistant
       calls Skill {"skill": "scm-reading-notices"}
       calls read_notice {"event_id": "EVT-001"}
       calls resolve_entity {"name": "Oceania"}
       calls Skill {"skill": "scm-grounding-delay"}
       calls find_affected_orders {"entity_type": "region", "entity_id": "Oceania"}
       says: [fake signal model] done
-[ 15 +   0.00s] signal_monitor     agent_end  result=success turns=6 tool_calls=3 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.002s
-[ 16 +   0.00s] validator          skill_check  {"of_agent": "signal_monitor", "phase": "main", "required": ["scm-reading-notices", "scm-grounding-delay"], "loaded": ["scm-reading-notices", "scm-grounding-delay"], "missing": [], "passed": true}
-[ 17 +   0.00s] signal_monitor     handoff  signal_monitor -> risk_assessor  [signal] status=ok
+[ 17 +   0.00s] signal_monitor     agent_end  result=success turns=6 tool_calls=3 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.002s
+[ 18 +   0.00s] validator          skill_check  {"of_agent": "signal_monitor", "phase": "main", "required": ["scm-reading-notices", "scm-grounding-delay"], "loaded": ["scm-reading-notices", "scm-grounding-delay"], "missing": [], "passed": true}
+[ 19 +   0.00s] signal_monitor     handoff  signal_monitor -> risk_assessor  [signal] status=ok
       {"status": "ok", "escalation": null, "event_id": "EVT-001", "entity": {"name_as_written": "Oceania", "entity_type": "region", "entity_id": "Oceania", "reference": null, "evidence_id": "ev-0002"}, "delay": {"delay_days": 13, "quote": "13 days", "basis": "stated_days", "evidence_id": null, "other_durations": []}, "affected_orders": [{"po_id": "PO-00389", "sku_id": "SKU-0146", "supplier_id": "SUP-001"}, {"po_id": "PO-00419", "sku_id": "SKU-0083", "supplier_id": "SUP-001"}, {"po_id": "PO-00425", "sku_id": "SKU-0097", "supplier_id": "SUP-035"}, {"po_id": "PO-00461", "sku_id": "SKU-0116", "supplier_id": "SUP-042"}, {"po_id": "PO-00481", "sku_id": "SKU-0144", "supplier_id": "SUP-035"}], "orders_evidence_id": "ev-0003", "summary": "fake"}
-[ 18 +   0.00s] validator          validation  stage=signal round=0 passed=True
-[ 19 +   0.01s] risk_assessor      agent_start  model=claude-opus-5-5 phase=main tools=['assess_order_risk', 'get_stock_position']
+[ 20 +   0.00s] validator          validation  stage=signal round=0 passed=True
+[ 21 +   0.01s] risk_assessor      agent_start  model=claude-opus-5-5 phase=main tools=['assess_order_risk', 'get_stock_position']
       prompt: First check the Signal Monitor's reading in this hand-off against the notice text in the context; challenge it if the notice does not support it. Otherwise assess every order (there may be none) and produce your hand-off for the Mitigation Planner.
 
 Hand-off message (validated):
 {
- "schema_version": "2.0",
- "run_id": "run-a96f582dd52a",
- "message_id": "run-a96f582dd52a:01:signal",
+ "schema_version": "2.1",
+ "run_id": "run-397d9336a658",
+ "message_id": "run-397d9336a658:01:signal",
  "sender": "signal_monitor",
  "receiver": "risk_assessor",
- "sent_at": "2026-12-08T06:47:28+00:00",
+ "sent_at": "2026-12-08T07:39:50+00:00",
  "kind": "signal",
  "payload": {
   "status": "ok",
   "escalation": null,
   "event_id": "EVT-001",
   "entity": {
-   " ...[2899 more chars]
-[ 20 +   0.01s] risk_assessor      session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__assess_order_risk', 'mcp__scm__get_stock_position', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
-[ 21 +   0.01s] risk_assessor      skill_requested  {"skill": "scm-assessing-risk", "phase": "main", "tool_use_id": "toolu_fake_1"}
-[ 22 +   0.01s] risk_assessor      skill_loaded  {"skill": "scm-assessing-risk", "phase": "main", "tool_use_id": "toolu_fake_1"}
-[ 23 +   0.01s] risk_assessor      tool_call  assess_order_risk {"po_id": "PO-00389", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
-[ 24 +   0.01s] risk_assessor      tool_result  assess_order_risk
+   " ...[2926 more chars]
+[ 22 +   0.01s] risk_assessor      session_context  {"phase": "main", "source": "ClaudeSDKClient.get_context_usage()", "instruction_files": [{"path": "agent_workspace/CLAUDE.md", "type": "Project", "tokens": 0, "inside_workspace": true}], "skills_in_context": ["scm-assessing-risk", "scm-escalation-policy"], "skills_discovered": 6}
+[ 23 +   0.01s] risk_assessor      session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__assess_order_risk', 'mcp__scm__get_stock_position', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
+[ 24 +   0.01s] risk_assessor      skill_requested  {"skill": "scm-assessing-risk", "phase": "main", "tool_use_id": "toolu_fake_1"}
+[ 25 +   0.01s] risk_assessor      skill_loaded  {"skill": "scm-assessing-risk", "phase": "main", "tool_use_id": "toolu_fake_1", "response_sha256": "924aa2288ac1f06065912f8abf235528f9a84f9f2f106ac6709340f0bcc2f175", "response_chars": 3711, "response_text": null, "skill_file_sha256": "924aa2288ac1f06065912f8abf235528f9a84f9f2f106ac6709340f0bcc2f175", "skill_file_bytes": 3711}
+[ 26 +   0.01s] risk_assessor      tool_call  assess_order_risk {"po_id": "PO-00389", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
+[ 27 +   0.01s] risk_assessor      tool_result  assess_order_risk
       -> {"ok": true, "tool": "assess_order_risk", "evidence_id": "ev-0004", "result": {"entity_type": "region", "entity_id": "Oceania", "po_id": "PO-00389", "sku_id": "SKU-0146", "supplier_id": "SUP-001", "criticality": "high", "quantity": 383, "on_hand": 326, "daily_demand_mean": 14.2, "delay_days": 13, "cover_days": 22, "stockout_date": "2026-12-23", "current_eta": "2026-12-15", "new_eta": "2026-12-28", "at_risk": true, "days_short": 5, "spare_days": 0, "severity": "high"}}
-[ 25 +   0.01s] risk_assessor      tool_call  assess_order_risk {"po_id": "PO-00419", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
-[ 26 +   0.01s] risk_assessor      tool_result  assess_order_risk
+[ 28 +   0.01s] risk_assessor      tool_call  assess_order_risk {"po_id": "PO-00419", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
+[ 29 +   0.01s] risk_assessor      tool_result  assess_order_risk
       -> {"ok": true, "tool": "assess_order_risk", "evidence_id": "ev-0005", "result": {"entity_type": "region", "entity_id": "Oceania", "po_id": "PO-00419", "sku_id": "SKU-0083", "supplier_id": "SUP-001", "criticality": "medium", "quantity": 1791, "on_hand": 1755, "daily_demand_mean": 59.7, "delay_days": 13, "cover_days": 29, "stockout_date": "2026-12-30", "current_eta": "2026-12-24", "new_eta": "2027-01-06", "at_risk": true, "days_short": 7, "spare_days": 0, "severity": "medium"}}
-[ 27 +   0.01s] risk_assessor      tool_call  assess_order_risk {"po_id": "PO-00425", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
-[ 28 +   0.01s] risk_assessor      tool_result  assess_order_risk
+[ 30 +   0.01s] risk_assessor      tool_call  assess_order_risk {"po_id": "PO-00425", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
+[ 31 +   0.01s] risk_assessor      tool_result  assess_order_risk
       -> {"ok": true, "tool": "assess_order_risk", "evidence_id": "ev-0006", "result": {"entity_type": "region", "entity_id": "Oceania", "po_id": "PO-00425", "sku_id": "SKU-0097", "supplier_id": "SUP-035", "criticality": "high", "quantity": 1720, "on_hand": 698, "daily_demand_mean": 40.0, "delay_days": 13, "cover_days": 17, "stockout_date": "2026-12-18", "current_eta": "2026-12-07", "new_eta": "2026-12-20", "at_risk": true, "days_short": 2, "spare_days": 0, "severity": "high"}}
-[ 29 +   0.01s] risk_assessor      tool_call  assess_order_risk {"po_id": "PO-00461", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
-[ 30 +   0.01s] risk_assessor      tool_result  assess_order_risk
+[ 32 +   0.01s] risk_assessor      tool_call  assess_order_risk {"po_id": "PO-00461", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
+[ 33 +   0.01s] risk_assessor      tool_result  assess_order_risk
       -> {"ok": true, "tool": "assess_order_risk", "evidence_id": "ev-0007", "result": {"entity_type": "region", "entity_id": "Oceania", "po_id": "PO-00461", "sku_id": "SKU-0116", "supplier_id": "SUP-042", "criticality": "low", "quantity": 1344, "on_hand": 2261, "daily_demand_mean": 84.0, "delay_days": 13, "cover_days": 26, "stockout_date": "2026-12-27", "current_eta": "2026-12-19", "new_eta": "2027-01-01", "at_risk": true, "days_short": 5, "spare_days": 0, "severity": "low"}}
-[ 31 +   0.01s] risk_assessor      tool_call  assess_order_risk {"po_id": "PO-00481", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
-[ 32 +   0.01s] risk_assessor      tool_result  assess_order_risk
+[ 34 +   0.01s] risk_assessor      tool_call  assess_order_risk {"po_id": "PO-00481", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
+[ 35 +   0.01s] risk_assessor      tool_result  assess_order_risk
       -> {"ok": true, "tool": "assess_order_risk", "evidence_id": "ev-0008", "result": {"entity_type": "region", "entity_id": "Oceania", "po_id": "PO-00481", "sku_id": "SKU-0144", "supplier_id": "SUP-035", "criticality": "high", "quantity": 1184, "on_hand": 2068, "daily_demand_mean": 53.8, "delay_days": 13, "cover_days": 38, "stockout_date": "2027-01-08", "current_eta": "2026-12-27", "new_eta": "2027-01-09", "at_risk": true, "days_short": 1, "spare_days": 0, "severity": "high"}}
-[ 33 +   0.01s] risk_assessor      assistant
+[ 36 +   0.01s] risk_assessor      assistant
       calls Skill {"skill": "scm-assessing-risk"}
       calls assess_order_risk {"po_id": "PO-00389", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
       calls assess_order_risk {"po_id": "PO-00419", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
@@ -72,22 +75,22 @@ Hand-off message (validated):
       calls assess_order_risk {"po_id": "PO-00461", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
       calls assess_order_risk {"po_id": "PO-00481", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
       says: [fake risk model] done
-[ 34 +   0.01s] risk_assessor      agent_end  result=success turns=7 tool_calls=5 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.006s
-[ 35 +   0.01s] validator          skill_check  {"of_agent": "risk_assessor", "phase": "main", "required": ["scm-assessing-risk"], "loaded": ["scm-assessing-risk"], "missing": [], "passed": true}
-[ 36 +   0.01s] risk_assessor      handoff  risk_assessor -> mitigation_planner  [risk] status=ok
+[ 37 +   0.01s] risk_assessor      agent_end  result=success turns=7 tool_calls=5 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.006s
+[ 38 +   0.01s] validator          skill_check  {"of_agent": "risk_assessor", "phase": "main", "required": ["scm-assessing-risk"], "loaded": ["scm-assessing-risk"], "missing": [], "passed": true}
+[ 39 +   0.01s] risk_assessor      handoff  risk_assessor -> mitigation_planner  [risk] status=ok
       {"status": "ok", "escalation": null, "challenge": null, "scope": {"entity_type": "region", "entity_id": "Oceania", "delay_days": 13}, "assessments": [{"po_id": "PO-00389", "sku_id": "SKU-0146", "at_risk": true, "severity": "high", "stockout_date": "2026-12-23", "new_eta": "2026-12-28", "days_short": 5, "spare_days": 0, "evidence_id": "ev-0004", "reasoning": "Stock of SKU-0146 runs out on 2026-12-23 and the delayed delivery lands on 2026-12-28: 5 days without stock."}, {"po_id": "PO-00419", "sku_id": "SKU-0083", "at_risk": true, "severity": "medium", "stockout_date": "2026-12-30", "new_eta": "2027-01-06", "days_short": 7, "spare_days": 0, "evidence_id": "ev-0005", "reasoning": "Stock of SKU-0083 runs out on 2026-12-30 and the delayed delivery lands on 2027-01-06: 7 days without stock."}, {"po_id": "PO-00425", "sku_id": "SKU-0097", "at_risk": true, "severity": "high", "stockout_date": "2026-12-18", "new_eta": "2026-12-20", "days_short": 2, "spare_days": 0, "evidence_id": "ev-0006", "reasoning": "Stock of SKU-0097 runs out on 2026-12-18 and the delayed delivery lands on 2026-12-20: 2 days without stock."}, {"po_id": "PO-00461", "sku_id": "SKU-0116", "at_risk": true, "severity": "low", ...[585 more chars]
-[ 37 +   0.01s] validator          validation  stage=risk round=0 passed=True
-[ 38 +   0.01s] mitigation_planner agent_start  model=claude-opus-5-5 phase=main tools=['get_mitigation_options']
+[ 40 +   0.01s] validator          validation  stage=risk round=0 passed=True
+[ 41 +   0.01s] mitigation_planner agent_start  model=claude-opus-5-5 phase=main tools=['get_mitigation_options']
       prompt: Plan mitigations for the at-risk orders in this hand-off from the Risk Assessor and propose the outcome. This is the planning turn: do not submit anything.
 
 Hand-off message (validated):
 {
- "schema_version": "2.0",
- "run_id": "run-a96f582dd52a",
- "message_id": "run-a96f582dd52a:02:risk",
+ "schema_version": "2.1",
+ "run_id": "run-397d9336a658",
+ "message_id": "run-397d9336a658:02:risk",
  "sender": "risk_assessor",
  "receiver": "mitigation_planner",
- "sent_at": "2026-12-08T06:47:28+00:00",
+ "sent_at": "2026-12-08T07:39:50+00:00",
  "kind": "risk",
  "payload": {
   "status": "ok",
@@ -100,25 +103,26 @@ Hand-off message (validated):
   },
   "assessments": [
     ...[1881 more chars]
-[ 39 +   0.01s] mitigation_planner session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__get_mitigation_options', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
-[ 40 +   0.01s] mitigation_planner skill_requested  {"skill": "scm-planning-mitigation", "phase": "main", "tool_use_id": "toolu_fake_1"}
-[ 41 +   0.01s] mitigation_planner skill_loaded  {"skill": "scm-planning-mitigation", "phase": "main", "tool_use_id": "toolu_fake_1"}
-[ 42 +   0.01s] mitigation_planner tool_call  get_mitigation_options {"po_id": "PO-00389", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
-[ 43 +   0.01s] mitigation_planner tool_result  get_mitigation_options
-      -> {"ok": true, "tool": "get_mitigation_options", "evidence_id": "ev-0009", "result": {"entity_type": "region", "entity_id": "Oceania", "po_id": "PO-00389", "sku_id": "SKU-0146", "supplier_id": "SUP-001", "delay_days": 13, "at_risk": true, "stockout_date": "2026-12-23", "new_eta": "2026-12-28", "options": [{"option": "expedite", "supplier_id": "SUP-001", "action_cost": 2346.55, "arrival_date": "2026-12-19", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 2346.55}, {"option": "wait", "supplier_id": "SUP-001", "action_cost": 0.0, "arrival_date": "2026-12-28", "residual_shortage_ ...[93 more chars]
-[ 44 +   0.01s] mitigation_planner tool_call  get_mitigation_options {"po_id": "PO-00419", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
-[ 45 +   0.01s] mitigation_planner tool_result  get_mitigation_options
-      -> {"ok": true, "tool": "get_mitigation_options", "evidence_id": "ev-0010", "result": {"entity_type": "region", "entity_id": "Oceania", "po_id": "PO-00419", "sku_id": "SKU-0083", "supplier_id": "SUP-001", "delay_days": 13, "at_risk": true, "stockout_date": "2026-12-30", "new_eta": "2027-01-06", "options": [{"option": "expedite", "supplier_id": "SUP-001", "action_cost": 6116.68, "arrival_date": "2026-12-28", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 6116.68}, {"option": "wait", "supplier_id": "SUP-001", "action_cost": 0.0, "arrival_date": "2027-01-06", "residual_shortage_ ...[93 more chars]
-[ 46 +   0.01s] mitigation_planner tool_call  get_mitigation_options {"po_id": "PO-00425", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
+[ 42 +   0.01s] mitigation_planner session_context  {"phase": "main", "source": "ClaudeSDKClient.get_context_usage()", "instruction_files": [{"path": "agent_workspace/CLAUDE.md", "type": "Project", "tokens": 0, "inside_workspace": true}], "skills_in_context": ["scm-planning-mitigation", "scm-escalation-policy"], "skills_discovered": 6}
+[ 43 +   0.01s] mitigation_planner session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__get_mitigation_options', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
+[ 44 +   0.01s] mitigation_planner skill_requested  {"skill": "scm-planning-mitigation", "phase": "main", "tool_use_id": "toolu_fake_1"}
+[ 45 +   0.01s] mitigation_planner skill_loaded  {"skill": "scm-planning-mitigation", "phase": "main", "tool_use_id": "toolu_fake_1", "response_sha256": "dc5bc51024dc42ebef5be69da7c1e2bba3f9b0494852b3a0fecf523d650420e2", "response_chars": 3413, "response_text": null, "skill_file_sha256": "dc5bc51024dc42ebef5be69da7c1e2bba3f9b0494852b3a0fecf523d650420e2", "skill_file_bytes": 3413}
+[ 46 +   0.01s] mitigation_planner tool_call  get_mitigation_options {"po_id": "PO-00389", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
 [ 47 +   0.01s] mitigation_planner tool_result  get_mitigation_options
-      -> {"ok": true, "tool": "get_mitigation_options", "evidence_id": "ev-0011", "result": {"entity_type": "region", "entity_id": "Oceania", "po_id": "PO-00425", "sku_id": "SKU-0097", "supplier_id": "SUP-035", "delay_days": 13, "at_risk": true, "stockout_date": "2026-12-18", "new_eta": "2026-12-20", "options": [{"option": "expedite", "supplier_id": "SUP-035", "action_cost": 10041.02, "arrival_date": "2026-12-15", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 10041.02}, {"option": "wait", "supplier_id": "SUP-035", "action_cost": 0.0, "arrival_date": "2026-12-20", "residual_shortag ...[199 more chars]
-[ 48 +   0.01s] mitigation_planner tool_call  get_mitigation_options {"po_id": "PO-00461", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
+      -> {"ok": true, "tool": "get_mitigation_options", "evidence_id": "ev-0009", "result": {"entity_type": "region", "entity_id": "Oceania", "po_id": "PO-00389", "sku_id": "SKU-0146", "supplier_id": "SUP-001", "delay_days": 13, "at_risk": true, "stockout_date": "2026-12-23", "new_eta": "2026-12-28", "options": [{"option": "expedite", "supplier_id": "SUP-001", "action_cost": 2346.55, "arrival_date": "2026-12-19", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 2346.55}, {"option": "wait", "supplier_id": "SUP-001", "action_cost": 0.0, "arrival_date": "2026-12-28", "residual_shortage_ ...[93 more chars]
+[ 48 +   0.01s] mitigation_planner tool_call  get_mitigation_options {"po_id": "PO-00419", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
 [ 49 +   0.01s] mitigation_planner tool_result  get_mitigation_options
+      -> {"ok": true, "tool": "get_mitigation_options", "evidence_id": "ev-0010", "result": {"entity_type": "region", "entity_id": "Oceania", "po_id": "PO-00419", "sku_id": "SKU-0083", "supplier_id": "SUP-001", "delay_days": 13, "at_risk": true, "stockout_date": "2026-12-30", "new_eta": "2027-01-06", "options": [{"option": "expedite", "supplier_id": "SUP-001", "action_cost": 6116.68, "arrival_date": "2026-12-28", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 6116.68}, {"option": "wait", "supplier_id": "SUP-001", "action_cost": 0.0, "arrival_date": "2027-01-06", "residual_shortage_ ...[93 more chars]
+[ 50 +   0.01s] mitigation_planner tool_call  get_mitigation_options {"po_id": "PO-00425", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
+[ 51 +   0.01s] mitigation_planner tool_result  get_mitigation_options
+      -> {"ok": true, "tool": "get_mitigation_options", "evidence_id": "ev-0011", "result": {"entity_type": "region", "entity_id": "Oceania", "po_id": "PO-00425", "sku_id": "SKU-0097", "supplier_id": "SUP-035", "delay_days": 13, "at_risk": true, "stockout_date": "2026-12-18", "new_eta": "2026-12-20", "options": [{"option": "expedite", "supplier_id": "SUP-035", "action_cost": 10041.02, "arrival_date": "2026-12-15", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 10041.02}, {"option": "wait", "supplier_id": "SUP-035", "action_cost": 0.0, "arrival_date": "2026-12-20", "residual_shortag ...[199 more chars]
+[ 52 +   0.01s] mitigation_planner tool_call  get_mitigation_options {"po_id": "PO-00461", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
+[ 53 +   0.02s] mitigation_planner tool_result  get_mitigation_options
       -> {"ok": true, "tool": "get_mitigation_options", "evidence_id": "ev-0012", "result": {"entity_type": "region", "entity_id": "Oceania", "po_id": "PO-00461", "sku_id": "SKU-0116", "supplier_id": "SUP-042", "delay_days": 13, "at_risk": true, "stockout_date": "2026-12-27", "new_eta": "2027-01-01", "options": [{"option": "expedite", "supplier_id": "SUP-042", "action_cost": 40484.37, "arrival_date": "2026-12-26", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 40484.37}, {"option": "alternate_supplier", "supplier_id": "SUP-052", "action_cost": 38152.15, "arrival_date": "2026-12-24" ...[288 more chars]
-[ 50 +   0.01s] mitigation_planner tool_call  get_mitigation_options {"po_id": "PO-00481", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
-[ 51 +   0.02s] mitigation_planner tool_result  get_mitigation_options
+[ 54 +   0.02s] mitigation_planner tool_call  get_mitigation_options {"po_id": "PO-00481", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
+[ 55 +   0.02s] mitigation_planner tool_result  get_mitigation_options
       -> {"ok": true, "tool": "get_mitigation_options", "evidence_id": "ev-0013", "result": {"entity_type": "region", "entity_id": "Oceania", "po_id": "PO-00481", "sku_id": "SKU-0144", "supplier_id": "SUP-035", "delay_days": 13, "at_risk": true, "stockout_date": "2027-01-08", "new_eta": "2027-01-09", "options": [{"option": "expedite", "supplier_id": "SUP-035", "action_cost": 3429.53, "arrival_date": "2026-12-30", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 3429.53}, {"option": "alternate_supplier", "supplier_id": "SUP-015", "action_cost": 2088.37, "arrival_date": "2027-01-22", " ...[734 more chars]
-[ 52 +   0.02s] mitigation_planner assistant
+[ 56 +   0.02s] mitigation_planner assistant
       calls Skill {"skill": "scm-planning-mitigation"}
       calls get_mitigation_options {"po_id": "PO-00389", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
       calls get_mitigation_options {"po_id": "PO-00419", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
@@ -126,22 +130,22 @@ Hand-off message (validated):
       calls get_mitigation_options {"po_id": "PO-00461", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
       calls get_mitigation_options {"po_id": "PO-00481", "entity_type": "region", "entity_id": "Oceania", "delay_days": 13}
       says: [fake plan model] done
-[ 53 +   0.02s] mitigation_planner agent_end  result=success turns=7 tool_calls=5 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.005s
-[ 54 +   0.02s] validator          skill_check  {"of_agent": "mitigation_planner", "phase": "main", "required": ["scm-planning-mitigation"], "loaded": ["scm-planning-mitigation"], "missing": [], "passed": true}
-[ 55 +   0.02s] mitigation_planner handoff  mitigation_planner -> mitigation_planner  [plan] status=ok
+[ 57 +   0.02s] mitigation_planner agent_end  result=success turns=7 tool_calls=5 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.005s
+[ 58 +   0.02s] validator          skill_check  {"of_agent": "mitigation_planner", "phase": "main", "required": ["scm-planning-mitigation"], "loaded": ["scm-planning-mitigation"], "missing": [], "passed": true}
+[ 59 +   0.02s] mitigation_planner handoff  mitigation_planner -> mitigation_planner  [plan] status=ok
       {"status": "ok", "escalation": null, "proposed_outcome": "mitigate", "recommendations": [{"po_id": "PO-00389", "sku_id": "SKU-0146", "option": "expedite", "supplier_id": "SUP-001", "action_cost": 2346.55, "total_cost": 2346.55, "arrival_date": "2026-12-19", "residual_shortage_days": 0, "rationale": "expedite via SUP-001: action cost 2,346.55, total cost 2,346.55, arrives 2026-12-19, 0 days of shortage remain. It has the lowest total cost of the 2 options.", "alternatives_considered": [{"option": "wait", "supplier_id": "SUP-001", "total_cost": 25892.99, "why_not": "total cost is 23,546.44 higher (25,892.99)"}], "approval_brief": "SKU-0146 runs out on 2026-12-23; the delayed delivery of PO-00389 lands on 2026-12-28, 5 days short. Proposed: expedite via SUP-001 for 2,346.55, arriving 2026-12-19. If this is rejected and nothing else is done, the shortage lasts 5 days (estimated cost 25,892.99).", "evidence_id": "ev-0009"}, {"po_id": "PO-00419", "sku_id": "SKU-0083", "option": "expedite", "supplier_id": "SUP-001", "action_cost": 6116.68, "total_cost": 6116.68, "arrival_date": "2026-12-28", "residual_shortage_days": 0, "rationale": "expedite via SUP-001: action cost 6,116.68, total cost  ...[3718 more chars]
-[ 56 +   0.02s] validator          validation  stage=plan round=0 passed=True
-[ 57 +   0.02s] mitigation_planner agent_start  model=claude-opus-5-5 phase=commit tools=['submit_action']
+[ 60 +   0.02s] validator          validation  stage=plan round=0 passed=True
+[ 61 +   0.02s] mitigation_planner agent_start  model=claude-opus-5-5 phase=commit tools=['submit_action']
       prompt: Commit turn. The plan below is yours and has passed validation. Submit each recommendation and report, per order, what the tool result says.
 
 Hand-off message (validated):
 {
- "schema_version": "2.0",
- "run_id": "run-a96f582dd52a",
- "message_id": "run-a96f582dd52a:03:plan",
+ "schema_version": "2.1",
+ "run_id": "run-397d9336a658",
+ "message_id": "run-397d9336a658:03:plan",
  "sender": "mitigation_planner",
  "receiver": "mitigation_planner",
- "sent_at": "2026-12-08T06:47:28+00:00",
+ "sent_at": "2026-12-08T07:39:50+00:00",
  "kind": "plan",
  "payload": {
   "status": "ok",
@@ -153,33 +157,34 @@ Hand-off message (validated):
     "sku_id": "SKU-0146",
     "option": "expedite",
     "su ...[5383 more chars]
-[ 58 +   0.02s] mitigation_planner session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__submit_action', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
-[ 59 +   0.02s] mitigation_planner skill_requested  {"skill": "scm-planning-mitigation", "phase": "commit", "tool_use_id": "toolu_fake_1"}
-[ 60 +   0.02s] mitigation_planner skill_loaded  {"skill": "scm-planning-mitigation", "phase": "commit", "tool_use_id": "toolu_fake_1"}
-[ 61 +   0.02s] mitigation_planner tool_call  submit_action {"po_id": "PO-00389", "option": "expedite", "supplier_id": "SUP-001"}
-[ 62 +   0.02s] auto_approval_rule approval_decision  {"po_id": "PO-00389", "proposed": {"option": "expedite", "supplier_id": "SUP-001", "action_cost": 2346.55, "total_cost": 2346.55, "arrival_date": "2026-12-19"}, "threshold": 4100.0, "decision": "auto_approved", "final": {"option": "expedite", "supplier_id": "SUP-001", "action_cost": 2346.55, "total_cost": 2346.55, "arrival_date": "2026-12-19"}, "decided_by": "auto_approval_rule", "reviewer": "rule:action_cost_at_or_below_threshold"}
-[ 63 +   0.02s] mitigation_planner tool_result  submit_action
+[ 62 +   0.02s] mitigation_planner session_context  {"phase": "commit", "source": "ClaudeSDKClient.get_context_usage()", "instruction_files": [{"path": "agent_workspace/CLAUDE.md", "type": "Project", "tokens": 0, "inside_workspace": true}], "skills_in_context": ["scm-planning-mitigation", "scm-escalation-policy"], "skills_discovered": 6}
+[ 63 +   0.02s] mitigation_planner session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__submit_action', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
+[ 64 +   0.02s] mitigation_planner skill_requested  {"skill": "scm-planning-mitigation", "phase": "commit", "tool_use_id": "toolu_fake_1"}
+[ 65 +   0.02s] mitigation_planner skill_loaded  {"skill": "scm-planning-mitigation", "phase": "commit", "tool_use_id": "toolu_fake_1", "response_sha256": "dc5bc51024dc42ebef5be69da7c1e2bba3f9b0494852b3a0fecf523d650420e2", "response_chars": 3413, "response_text": null, "skill_file_sha256": "dc5bc51024dc42ebef5be69da7c1e2bba3f9b0494852b3a0fecf523d650420e2", "skill_file_bytes": 3413}
+[ 66 +   0.02s] mitigation_planner tool_call  submit_action {"po_id": "PO-00389", "option": "expedite", "supplier_id": "SUP-001"}
+[ 67 +   0.02s] auto_approval_rule approval_decision  {"po_id": "PO-00389", "proposed": {"option": "expedite", "supplier_id": "SUP-001", "action_cost": 2346.55, "total_cost": 2346.55, "arrival_date": "2026-12-19"}, "threshold": 4100.0, "decision": "auto_approved", "final": {"option": "expedite", "supplier_id": "SUP-001", "action_cost": 2346.55, "total_cost": 2346.55, "arrival_date": "2026-12-19"}, "decided_by": "auto_approval_rule", "reviewer": "rule:action_cost_at_or_below_threshold"}
+[ 68 +   0.02s] mitigation_planner tool_result  submit_action
       -> {"ok": true, "tool": "submit_action", "evidence_id": "ev-0014", "result": {"status": "recorded", "po_id": "PO-00389", "option": "expedite", "supplier_id": "SUP-001", "action_cost": 2346.55, "approval": "auto_approved", "decided_by": "auto_approval_rule", "replaced_by_reviewer": false}}
-[ 64 +   0.02s] mitigation_planner tool_call  submit_action {"po_id": "PO-00419", "option": "expedite", "supplier_id": "SUP-001"}
-[ 65 +   0.02s] system             approval_request  {"status": "pending", "mode": "scripted", "packet": {"po_id": "PO-00419", "from_tools": {"notice_text": "Road and rail closures are in force across the Oceania region after extreme weather. All orders from suppliers in the Oceania region will arrive 13 days later than currently scheduled.", "options": [{"option": "expedite", "supplier_id": "SUP-001", "action_cost": 6116.68, "total_cost": 6116.68, "arrival_date": "2026-12-28", "residual_shortage_days": 0}, {"option": "wait", "supplier_id": "SUP-001", "action_cost": 0.0, "total_cost": 61907.71, "arrival_date": "2027-01-06", "residual_shortage_da ...[1419 more chars]
-[ 66 +   0.02s] scripted_policy    approval_decision  {"po_id": "PO-00419", "proposed": {"option": "expedite", "supplier_id": "SUP-001", "action_cost": 6116.68, "total_cost": 6116.68, "arrival_date": "2026-12-28"}, "threshold": 4100.0, "decision": "approved", "final": {"option": "expedite", "supplier_id": "SUP-001", "action_cost": 6116.68, "total_cost": 6116.68, "arrival_date": "2026-12-28"}, "decided_by": "scripted_policy", "reviewer": "scripted_policy:approve"}
-[ 67 +   0.02s] mitigation_planner tool_result  submit_action
+[ 69 +   0.02s] mitigation_planner tool_call  submit_action {"po_id": "PO-00419", "option": "expedite", "supplier_id": "SUP-001"}
+[ 70 +   0.02s] system             approval_request  {"status": "pending", "mode": "scripted", "packet": {"po_id": "PO-00419", "from_tools": {"notice_text": "Road and rail closures are in force across the Oceania region after extreme weather. All orders from suppliers in the Oceania region will arrive 13 days later than currently scheduled.", "options": [{"option": "expedite", "supplier_id": "SUP-001", "action_cost": 6116.68, "total_cost": 6116.68, "arrival_date": "2026-12-28", "residual_shortage_days": 0}, {"option": "wait", "supplier_id": "SUP-001", "action_cost": 0.0, "total_cost": 61907.71, "arrival_date": "2027-01-06", "residual_shortage_da ...[1419 more chars]
+[ 71 +   0.02s] scripted_policy    approval_decision  {"po_id": "PO-00419", "proposed": {"option": "expedite", "supplier_id": "SUP-001", "action_cost": 6116.68, "total_cost": 6116.68, "arrival_date": "2026-12-28"}, "threshold": 4100.0, "decision": "approved", "final": {"option": "expedite", "supplier_id": "SUP-001", "action_cost": 6116.68, "total_cost": 6116.68, "arrival_date": "2026-12-28"}, "decided_by": "scripted_policy", "reviewer": "scripted_policy:approve"}
+[ 72 +   0.02s] mitigation_planner tool_result  submit_action
       -> {"ok": true, "tool": "submit_action", "evidence_id": "ev-0015", "result": {"status": "recorded", "po_id": "PO-00419", "option": "expedite", "supplier_id": "SUP-001", "action_cost": 6116.68, "approval": "approved", "decided_by": "scripted_policy", "replaced_by_reviewer": false}}
-[ 68 +   0.02s] mitigation_planner tool_call  submit_action {"po_id": "PO-00425", "option": "expedite", "supplier_id": "SUP-035"}
-[ 69 +   0.02s] system             approval_request  {"status": "pending", "mode": "scripted", "packet": {"po_id": "PO-00425", "from_tools": {"notice_text": "Road and rail closures are in force across the Oceania region after extreme weather. All orders from suppliers in the Oceania region will arrive 13 days later than currently scheduled.", "options": [{"option": "expedite", "supplier_id": "SUP-035", "action_cost": 10041.02, "total_cost": 10041.02, "arrival_date": "2026-12-15", "residual_shortage_days": 0}, {"option": "wait", "supplier_id": "SUP-035", "action_cost": 0.0, "total_cost": 12370.4, "arrival_date": "2026-12-20", "residual_shortage_d ...[1421 more chars]
-[ 70 +   0.02s] scripted_policy    approval_decision  {"po_id": "PO-00425", "proposed": {"option": "expedite", "supplier_id": "SUP-035", "action_cost": 10041.02, "total_cost": 10041.02, "arrival_date": "2026-12-15"}, "threshold": 4100.0, "decision": "approved", "final": {"option": "expedite", "supplier_id": "SUP-035", "action_cost": 10041.02, "total_cost": 10041.02, "arrival_date": "2026-12-15"}, "decided_by": "scripted_policy", "reviewer": "scripted_policy:approve"}
-[ 71 +   0.02s] mitigation_planner tool_result  submit_action
+[ 73 +   0.02s] mitigation_planner tool_call  submit_action {"po_id": "PO-00425", "option": "expedite", "supplier_id": "SUP-035"}
+[ 74 +   0.02s] system             approval_request  {"status": "pending", "mode": "scripted", "packet": {"po_id": "PO-00425", "from_tools": {"notice_text": "Road and rail closures are in force across the Oceania region after extreme weather. All orders from suppliers in the Oceania region will arrive 13 days later than currently scheduled.", "options": [{"option": "expedite", "supplier_id": "SUP-035", "action_cost": 10041.02, "total_cost": 10041.02, "arrival_date": "2026-12-15", "residual_shortage_days": 0}, {"option": "wait", "supplier_id": "SUP-035", "action_cost": 0.0, "total_cost": 12370.4, "arrival_date": "2026-12-20", "residual_shortage_d ...[1421 more chars]
+[ 75 +   0.02s] scripted_policy    approval_decision  {"po_id": "PO-00425", "proposed": {"option": "expedite", "supplier_id": "SUP-035", "action_cost": 10041.02, "total_cost": 10041.02, "arrival_date": "2026-12-15"}, "threshold": 4100.0, "decision": "approved", "final": {"option": "expedite", "supplier_id": "SUP-035", "action_cost": 10041.02, "total_cost": 10041.02, "arrival_date": "2026-12-15"}, "decided_by": "scripted_policy", "reviewer": "scripted_policy:approve"}
+[ 76 +   0.02s] mitigation_planner tool_result  submit_action
       -> {"ok": true, "tool": "submit_action", "evidence_id": "ev-0016", "result": {"status": "recorded", "po_id": "PO-00425", "option": "expedite", "supplier_id": "SUP-035", "action_cost": 10041.02, "approval": "approved", "decided_by": "scripted_policy", "replaced_by_reviewer": false}}
-[ 72 +   0.02s] mitigation_planner tool_call  submit_action {"po_id": "PO-00461", "option": "alternate_supplier", "supplier_id": "SUP-052"}
-[ 73 +   0.02s] system             approval_request  {"status": "pending", "mode": "scripted", "packet": {"po_id": "PO-00461", "from_tools": {"notice_text": "Road and rail closures are in force across the Oceania region after extreme weather. All orders from suppliers in the Oceania region will arrive 13 days later than currently scheduled.", "options": [{"option": "expedite", "supplier_id": "SUP-042", "action_cost": 40484.37, "total_cost": 40484.37, "arrival_date": "2026-12-26", "residual_shortage_days": 0}, {"option": "alternate_supplier", "supplier_id": "SUP-052", "action_cost": 38152.15, "total_cost": 38152.15, "arrival_date": "2026-12-24",  ...[1754 more chars]
-[ 74 +   0.02s] scripted_policy    approval_decision  {"po_id": "PO-00461", "proposed": {"option": "alternate_supplier", "supplier_id": "SUP-052", "action_cost": 38152.15, "total_cost": 38152.15, "arrival_date": "2026-12-24"}, "threshold": 4100.0, "decision": "approved", "final": {"option": "alternate_supplier", "supplier_id": "SUP-052", "action_cost": 38152.15, "total_cost": 38152.15, "arrival_date": "2026-12-24"}, "decided_by": "scripted_policy", "reviewer": "scripted_policy:approve"}
-[ 75 +   0.02s] mitigation_planner tool_result  submit_action
+[ 77 +   0.02s] mitigation_planner tool_call  submit_action {"po_id": "PO-00461", "option": "alternate_supplier", "supplier_id": "SUP-052"}
+[ 78 +   0.02s] system             approval_request  {"status": "pending", "mode": "scripted", "packet": {"po_id": "PO-00461", "from_tools": {"notice_text": "Road and rail closures are in force across the Oceania region after extreme weather. All orders from suppliers in the Oceania region will arrive 13 days later than currently scheduled.", "options": [{"option": "expedite", "supplier_id": "SUP-042", "action_cost": 40484.37, "total_cost": 40484.37, "arrival_date": "2026-12-26", "residual_shortage_days": 0}, {"option": "alternate_supplier", "supplier_id": "SUP-052", "action_cost": 38152.15, "total_cost": 38152.15, "arrival_date": "2026-12-24",  ...[1754 more chars]
+[ 79 +   0.02s] scripted_policy    approval_decision  {"po_id": "PO-00461", "proposed": {"option": "alternate_supplier", "supplier_id": "SUP-052", "action_cost": 38152.15, "total_cost": 38152.15, "arrival_date": "2026-12-24"}, "threshold": 4100.0, "decision": "approved", "final": {"option": "alternate_supplier", "supplier_id": "SUP-052", "action_cost": 38152.15, "total_cost": 38152.15, "arrival_date": "2026-12-24"}, "decided_by": "scripted_policy", "reviewer": "scripted_policy:approve"}
+[ 80 +   0.02s] mitigation_planner tool_result  submit_action
       -> {"ok": true, "tool": "submit_action", "evidence_id": "ev-0017", "result": {"status": "recorded", "po_id": "PO-00461", "option": "alternate_supplier", "supplier_id": "SUP-052", "action_cost": 38152.15, "approval": "approved", "decided_by": "scripted_policy", "replaced_by_reviewer": false}}
-[ 76 +   0.02s] mitigation_planner tool_call  submit_action {"po_id": "PO-00481", "option": "expedite", "supplier_id": "SUP-035"}
-[ 77 +   0.02s] auto_approval_rule approval_decision  {"po_id": "PO-00481", "proposed": {"option": "expedite", "supplier_id": "SUP-035", "action_cost": 3429.53, "total_cost": 3429.53, "arrival_date": "2026-12-30"}, "threshold": 4100.0, "decision": "auto_approved", "final": {"option": "expedite", "supplier_id": "SUP-035", "action_cost": 3429.53, "total_cost": 3429.53, "arrival_date": "2026-12-30"}, "decided_by": "auto_approval_rule", "reviewer": "rule:action_cost_at_or_below_threshold"}
-[ 78 +   0.02s] mitigation_planner tool_result  submit_action
+[ 81 +   0.02s] mitigation_planner tool_call  submit_action {"po_id": "PO-00481", "option": "expedite", "supplier_id": "SUP-035"}
+[ 82 +   0.02s] auto_approval_rule approval_decision  {"po_id": "PO-00481", "proposed": {"option": "expedite", "supplier_id": "SUP-035", "action_cost": 3429.53, "total_cost": 3429.53, "arrival_date": "2026-12-30"}, "threshold": 4100.0, "decision": "auto_approved", "final": {"option": "expedite", "supplier_id": "SUP-035", "action_cost": 3429.53, "total_cost": 3429.53, "arrival_date": "2026-12-30"}, "decided_by": "auto_approval_rule", "reviewer": "rule:action_cost_at_or_below_threshold"}
+[ 83 +   0.02s] mitigation_planner tool_result  submit_action
       -> {"ok": true, "tool": "submit_action", "evidence_id": "ev-0018", "result": {"status": "recorded", "po_id": "PO-00481", "option": "expedite", "supplier_id": "SUP-035", "action_cost": 3429.53, "approval": "auto_approved", "decided_by": "auto_approval_rule", "replaced_by_reviewer": false}}
-[ 79 +   0.02s] mitigation_planner assistant
+[ 84 +   0.02s] mitigation_planner assistant
       calls Skill {"skill": "scm-planning-mitigation"}
       calls submit_action {"po_id": "PO-00389", "option": "expedite", "supplier_id": "SUP-001"}
       calls submit_action {"po_id": "PO-00419", "option": "expedite", "supplier_id": "SUP-001"}
@@ -187,13 +192,13 @@ Hand-off message (validated):
       calls submit_action {"po_id": "PO-00461", "option": "alternate_supplier", "supplier_id": "SUP-052"}
       calls submit_action {"po_id": "PO-00481", "option": "expedite", "supplier_id": "SUP-035"}
       says: [fake commit model] done
-[ 80 +   0.02s] mitigation_planner agent_end  result=success turns=7 tool_calls=5 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.004s
-[ 81 +   0.02s] validator          skill_check  {"of_agent": "mitigation_planner", "phase": "commit", "required": ["scm-planning-mitigation"], "loaded": ["scm-planning-mitigation"], "missing": [], "passed": true}
-[ 82 +   0.02s] mitigation_planner handoff  mitigation_planner -> orchestrator  [commit] status=ok
+[ 85 +   0.02s] mitigation_planner agent_end  result=success turns=7 tool_calls=5 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.004s
+[ 86 +   0.02s] validator          skill_check  {"of_agent": "mitigation_planner", "phase": "commit", "required": ["scm-planning-mitigation"], "loaded": ["scm-planning-mitigation"], "missing": [], "passed": true}
+[ 87 +   0.02s] mitigation_planner handoff  mitigation_planner -> orchestrator  [commit] status=ok
       {"status": "ok", "escalation": null, "submitted": [{"po_id": "PO-00389", "option": "expedite", "supplier_id": "SUP-001", "result": "recorded", "detail": "decided by auto_approval_rule"}, {"po_id": "PO-00419", "option": "expedite", "supplier_id": "SUP-001", "result": "recorded", "detail": "decided by scripted_policy"}, {"po_id": "PO-00425", "option": "expedite", "supplier_id": "SUP-035", "result": "recorded", "detail": "decided by scripted_policy"}, {"po_id": "PO-00461", "option": "alternate_supplier", "supplier_id": "SUP-052", "result": "recorded", "detail": "decided by scripted_policy"}, {"po_id": "PO-00481", "option": "expedite", "supplier_id": "SUP-035", "result": "recorded", "detail": "decided by auto_approval_rule"}], "summary": "fake"}
-[ 83 +   0.02s] validator          validation  stage=commit round=0 passed=True
-[ 84 +   0.02s] orchestrator       run_end
+[ 88 +   0.02s] validator          validation  stage=commit round=0 passed=True
+[ 89 +   0.02s] orchestrator       run_end
       outcome=mitigate proposed=mitigate escalation=null
       entity=region:Oceania delay=13 affected=['PO-00389', 'PO-00419', 'PO-00425', 'PO-00461', 'PO-00481'] at_risk=['PO-00389', 'PO-00419', 'PO-00425', 'PO-00461', 'PO-00481']
       actions=[{"po_id": "PO-00389", "sku_id": "SKU-0146", "option": "expedite", "supplier_id": "SUP-001", "action_cost": 2346.55, "total_cost": 2346.55, "arrival_date": "2026-12-19", "status": "recorded", "approval": {"po_id": "PO-00389", "proposed": {"option": "expedite", "supplier_id": "SUP-001", "action_cost": 2346.55, "total_cost": 2346.55, "arrival_date": "2026-12-19"}, "threshold": 4100.0, "decision": "auto_approved", "final": {"option": "expedite", "supplier_id": "SUP-001", "action_cost": 2346.55, "total_cost": 2346.55, "arrival_date": "2026-12-19"}, "decided_by": "auto_approval_rule", "reviewer": " ...[2583 more chars]
-      cost=$0.04 wall=0.021s
+      cost=$0.04 wall=0.022s

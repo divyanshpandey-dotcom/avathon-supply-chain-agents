@@ -11,12 +11,14 @@ this file exists instead.
 Rules, all enforced here in plain code:
 
 * **Who writes.** Only ``remember`` writes, and it refuses anything but a
-  decision record the checkpoint marked ``decided_by: "human"``. A scripted
+  decision record the checkpoint marked ``decided_by: "human"`` with the
+  exact reviewer identity ``HUMAN_REVIEWER_ID``. A scripted
   policy, the auto-approval rule, a system refusal and every agent are
   refused (``MemoryWriteRefused``). No tool an agent can call writes here.
 * **Provenance.** Every fact stores who confirmed it, in which run, for
   which event, by which decision and when. ``recall`` drops any stored line
-  that lacks one of these and reports how many it dropped.
+  that lacks one of these, or whose ``confirmed_by`` is not exactly
+  ``HUMAN_REVIEWER_ID``, and reports how many it dropped.
 * **Evaluation isolation.** The store is ``off`` unless a run asks for it;
   ``load_config`` refuses ``memory_mode = "on"`` for an evaluation run, and
   ``remember`` refuses any split other than ``dev`` and any evaluation run,
@@ -56,6 +58,12 @@ PROVENANCE_FIELDS = ("confirmed_by", "run_id", "event_id", "decision", "recorded
 INITIAL_STATE = MEMORY_DIR / "initial_facts.jsonl"
 #: Splits whose runs may add a fact. Never the held-out split.
 WRITABLE_SPLITS = ("dev",)
+#: The one reviewer identity the checkpoint writes for a person at the
+#: terminal (``approval.py``). Provenance is this exact value, in the decision
+#: record and in the stored fact: "human", "humanoid-agent" or
+#: "human:someone-else" is not it. (There is one reviewer identity because
+#: there is no reviewer authentication yet; see README, production.)
+HUMAN_REVIEWER_ID = "human:terminal"
 
 Emit = Callable[..., Any]
 
@@ -71,7 +79,7 @@ def key_of(text: str) -> str:
 def has_provenance(fact: dict[str, Any]) -> bool:
     p = fact.get("provenance")
     return (isinstance(p, dict) and all(p.get(f) for f in PROVENANCE_FIELDS)
-            and str(p["confirmed_by"]).startswith("human"))
+            and p["confirmed_by"] == HUMAN_REVIEWER_ID)
 
 
 def read_facts(path: Path) -> list[dict[str, Any]]:
@@ -136,6 +144,9 @@ class MemoryStore:
         if decision.get("decided_by") != "human":
             reason = (f"decided_by is {decision.get('decided_by')!r}; only a decision made by a "
                       f"human at the checkpoint may be remembered")
+        elif decision.get("reviewer") != HUMAN_REVIEWER_ID:
+            reason = (f"reviewer is {decision.get('reviewer')!r}; the decision record must "
+                      f"carry the checkpoint's reviewer identity {HUMAN_REVIEWER_ID!r}")
         elif decision.get("decision") not in ("approved", "overridden"):
             reason = f"decision {decision.get('decision')!r} confirms nothing"
         elif self.evaluation:
@@ -154,7 +165,7 @@ class MemoryStore:
             return same
         fact = {"fact_id": f"fact-{len(stored) + 1:04d}", "kind": kind, "key": key_of(key),
                 "value": value,
-                "provenance": {"confirmed_by": decision.get("reviewer") or "human",
+                "provenance": {"confirmed_by": HUMAN_REVIEWER_ID,
                                "run_id": self.run_id, "event_id": self.event_id,
                                "decision": decision["decision"],
                                "recorded_at": datetime.now(timezone.utc).isoformat(

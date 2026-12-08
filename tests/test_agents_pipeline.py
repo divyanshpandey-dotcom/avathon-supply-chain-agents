@@ -19,7 +19,7 @@ from _support import costly, direct, events, handoffs, honest, pick, reading, ru
 from eval.scorer import load_key, score_scenario
 from scm_agents import testing
 from scm_agents.baselines.single_llm import run_single_llm
-from scm_agents.config import AGENT_WORKSPACE, load_config
+from scm_agents.config import AGENT_WORKSPACE, SIGNAL_MAX_TOOL_CALLS, load_config
 from scm_agents.orchestrator import run_hybrid, run_multi_agent
 from scm_agents.skills import ROLE_SKILLS
 from scm_agents.testing import FakeSDK, handoff_in, honest_reply, honest_risk_with, honest_signal
@@ -102,7 +102,7 @@ def test_success_path_three_agents_typed_handoffs_validated_and_committed(cfg, k
         ("risk_assessor", "mitigation_planner", "risk"),
         ("mitigation_planner", "mitigation_planner", "plan"),       # its own commit turn
         ("mitigation_planner", "orchestrator", "commit")]
-    assert all(m["run_id"] == result.run_id and m["schema_version"] == "2.0" for m in messages)
+    assert all(m["run_id"] == result.run_id and m["schema_version"] == "2.1" for m in messages)
     assert kinds.index("approval_request") > [
         i for i, e in enumerate(trace) if e["type"] == "validation"
         and e["data"]["report"]["stage"] == "plan"][0]       # approval only after validation
@@ -268,6 +268,7 @@ def test_tool_call_cap_escalates(cfg, key):
     denials = []
 
     async def looping_signal(prompt, call):
+        await call("Skill", {"skill": "scm-reading-notices"})
         for _ in range(40):
             out = await call(READ_NOTICE, {"event_id": ks["event_id"]})
             if "denied" in out:
@@ -280,6 +281,9 @@ def test_tool_call_cap_escalates(cfg, key):
     assert denials and "cap" in denials[0]
     assert result.outcome == "escalate" and result.escalation["code"] == "step_cap"
     assert len(sdk.sessions) == 1
+    # every call counts (the skill load too): the denial is call number cap + 1
+    spec_cap = SIGNAL_MAX_TOOL_CALLS + len(ROLE_SKILLS["signal_monitor"])
+    assert len(sdk.sessions[0]["calls"]) == spec_cap + 1
 
 
 # ------------------------------------- validator feedback (revision) loop

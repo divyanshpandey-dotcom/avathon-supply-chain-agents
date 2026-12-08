@@ -5,5 +5,13 @@
     "**/.claude/rules/**",
     "**/CLAUDE.local.md",
     "**/AGENTS.md"
-  ]
+  ],
+  "disableBundledSkills": true,
+  "enabledPlugins": {
+    "cc-plugin-agents-md@builtin": false,
+    "cc-plugin-telemetry@builtin": false,
+    "cc-plugin-privacy@builtin": false,
+    "cc-plugin-plugin-authoring@builtin": false,
+    "cc-plugin-verbs@builtin": false
+  }
 }

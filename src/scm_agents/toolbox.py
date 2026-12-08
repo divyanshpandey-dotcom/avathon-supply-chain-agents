@@ -26,6 +26,7 @@ choice is the planner's, and the validator checks it.
 
 from __future__ import annotations
 
+import contextlib
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -125,7 +126,9 @@ TOOL_SPECS: dict[str, ToolSpec] = {s.name: s for s in (
              "Match a name as written in a notice to a supplier, port or region in the master "
              "data. Matching is exact after normalisation, never fuzzy. status is 'matched' "
              "(use entity_id), 'ambiguous' (several fit) or 'unknown' (nothing fits; "
-             "similar_names are look-alikes for a human, never a match).",
+             "similar_names are look-alikes for a human, never a match). match_kind says how "
+             "it matched: 'exact', 'id', 'place', or 'prefix' (only the leading words of a "
+             "supplier's name; valid only if the notice writes no longer company name).",
              _schema({"name": {"type": "string", "description": "The name exactly as written."},
                       "entity_type": {"type": "string", "enum": list(scm_tools.ENTITY_TYPES),
                                       "description": "Optional: restrict the search to one type."}},
@@ -235,8 +238,11 @@ class Toolbox:
 
     database: str | Path
     event_id: str
-    #: Set by the orchestrator while an agent's session is running.
+    #: Set by ``enter`` while an agent's session is running.
     current_agent: str | None = None
+    #: The tools of the role whose session is running (``enter``); ``None``
+    #: when plain code is calling (orchestrator, baselines, harness).
+    current_tools: frozenset[str] | None = None
     #: Cross-run store of human-confirmed facts; ``None`` = no memory tool.
     memory: MemoryStore | None = None
     #: Single-LLM system: runs the validator on a declared plan.
@@ -275,6 +281,20 @@ class Toolbox:
 
     # ------------------------------------------------------------ calling
 
+    def enter(self, agent: str, phase: str = "main") -> None:
+        """An agent session starts: from now until ``leave`` every call is
+        attributed to ``agent`` and checked against that role's tools, here,
+        independently of the session's tool list, allow-list and hooks. A
+        name that is not a role gets no tool at all."""
+        role = f"{agent}:commit" if phase == "commit" else agent
+        memory = self.memory is not None and self.memory.enabled
+        self.current_agent = agent
+        self.current_tools = (frozenset(role_tools(role, memory=memory))
+                              if role in ROLE_TOOLS else frozenset())
+
+    def leave(self) -> None:
+        self.current_agent = self.current_tools = None
+
     def call(self, tool: str, args: dict[str, Any] | None) -> dict[str, Any]:
         """Run one tool; always returns a JSON-ready payload with
         ``ok``, ``tool`` and ``evidence_id``; never raises."""
@@ -283,6 +303,8 @@ class Toolbox:
         try:
             if tool not in self._impl:
                 raise ActionRefused(f"no tool named {tool!r}")
+            if self.current_tools is not None and tool not in self.current_tools:
+                raise ActionRefused(f"{tool} is not a tool of {self.current_agent}")
             spec = TOOL_SPECS[tool]
             unknown = set(args) - set(spec.input_schema["properties"])
             missing = [k for k in spec.input_schema["required"] if k not in args]
@@ -326,6 +348,18 @@ class Toolbox:
 
     def notice_text(self) -> str:
         return self.notice()["notice_text"]
+
+    @contextlib.contextmanager
+    def notice_reading(self, text: str):
+        """Harness use (fault injection): within the block the run's notice
+        reads ``text``, so that a hand-off can be validated against a notice
+        the database does not contain. No agent tool reaches this."""
+        original = self.notice()
+        self._notice = {**original, "notice_text": text}
+        try:
+            yield
+        finally:
+            self._notice = original
 
     def canonical_po(self, po_id: Any) -> str | None:
         """Stored spelling of a PO id, or ``None`` when it does not exist."""

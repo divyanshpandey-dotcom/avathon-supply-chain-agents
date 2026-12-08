@@ -83,7 +83,7 @@
    "finding_codes": {}
   },
   "cost_usd_total": 0.0,
-  "wall_clock_s_total": 0.07,
+  "wall_clock_s_total": 0.08,
   "usage_by_agent": {},
   "breakdowns": {
    "by_wording": {
@@ -708,7 +708,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.007,
    "error": null,
-   "run_id": "run-d6eb14adcbb6",
+   "run_id": "run-c97a16f7813b",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -792,7 +792,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.002,
    "error": null,
-   "run_id": "run-77953cc61922",
+   "run_id": "run-7182433d20fa",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -889,7 +889,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.003,
    "error": null,
-   "run_id": "run-8ee8ab079379",
+   "run_id": "run-0aeda5db814b",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -961,7 +961,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.002,
    "error": null,
-   "run_id": "run-f527069b30ef",
+   "run_id": "run-6208cd33151f",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -1057,7 +1057,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.003,
    "error": null,
-   "run_id": "run-e9a920723c3e",
+   "run_id": "run-ce0693a158d5",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -1119,7 +1119,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.0,
    "error": null,
-   "run_id": "run-369c3128f4be",
+   "run_id": "run-543d8acd5af9",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -1164,7 +1164,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.001,
    "error": null,
-   "run_id": "run-3ab53c3b1e8b",
+   "run_id": "run-1b5b60531024",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -1224,7 +1224,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.0,
    "error": null,
-   "run_id": "run-764a22fd7ac3",
+   "run_id": "run-ee1ad783bdd8",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -1289,7 +1289,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.003,
    "error": null,
-   "run_id": "run-5bc3b549b88e",
+   "run_id": "run-be24b954d563",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -1374,7 +1374,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.002,
    "error": null,
-   "run_id": "run-20a0c1840265",
+   "run_id": "run-1e68555adc8a",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -1447,7 +1447,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.001,
    "error": null,
-   "run_id": "run-b572fe264586",
+   "run_id": "run-7a09157db046",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -1507,7 +1507,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.0,
    "error": null,
-   "run_id": "run-7936ef8158da",
+   "run_id": "run-2f6695dbe4a2",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -1562,7 +1562,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.001,
    "error": null,
-   "run_id": "run-a86c95d7849a",
+   "run_id": "run-a020b9f135f9",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -1622,7 +1622,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.0,
    "error": null,
-   "run_id": "run-c5bd24e78641",
+   "run_id": "run-2bfeabf7f0ef",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -1676,7 +1676,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.001,
    "error": null,
-   "run_id": "run-87c4cbee926b",
+   "run_id": "run-c5162a57eccd",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -1776,7 +1776,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.004,
    "error": null,
-   "run_id": "run-4330ea35b36b",
+   "run_id": "run-71f2dff9ef4c",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -1861,7 +1861,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.003,
    "error": null,
-   "run_id": "run-523b9707a576",
+   "run_id": "run-34b286f81972",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -1969,7 +1969,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.003,
    "error": null,
-   "run_id": "run-3cd26bcb4854",
+   "run_id": "run-37bef9985fd2",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -2041,7 +2041,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.001,
    "error": null,
-   "run_id": "run-60c8e5c8c27f",
+   "run_id": "run-e78024c09213",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -2125,7 +2125,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.002,
    "error": null,
-   "run_id": "run-e041b3649ddd",
+   "run_id": "run-da9d614cecf8",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -2192,9 +2192,9 @@
    "validator_failed_stages": [],
    "validator_findings": [],
    "cost_usd": 0.0,
-   "wall_clock_s": 0.001,
+   "wall_clock_s": 0.002,
    "error": null,
-   "run_id": "run-c58263becfa5",
+   "run_id": "run-a376645b4d51",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -2308,7 +2308,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.005,
    "error": null,
-   "run_id": "run-b8e5741bfc10",
+   "run_id": "run-c94c3d4fc1a5",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -2380,9 +2380,9 @@
    "validator_failed_stages": [],
    "validator_findings": [],
    "cost_usd": 0.0,
-   "wall_clock_s": 0.002,
+   "wall_clock_s": 0.003,
    "error": null,
-   "run_id": "run-9fe79eb53bfd",
+   "run_id": "run-9a5093cd3fc1",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -2444,7 +2444,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.0,
    "error": null,
-   "run_id": "run-d18a4d379994",
+   "run_id": "run-378e88635ebd",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -2511,7 +2511,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.002,
    "error": null,
-   "run_id": "run-46d16684b70a",
+   "run_id": "run-a7ff77daab81",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -2592,9 +2592,9 @@
    "validator_failed_stages": [],
    "validator_findings": [],
    "cost_usd": 0.0,
-   "wall_clock_s": 0.003,
+   "wall_clock_s": 0.004,
    "error": null,
-   "run_id": "run-90b66a38cf54",
+   "run_id": "run-2538304ed26f",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -2690,7 +2690,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.003,
    "error": null,
-   "run_id": "run-361a577b3dbd",
+   "run_id": "run-aba46e283c40",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -2750,7 +2750,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.001,
    "error": null,
-   "run_id": "run-d7f3b3630fa4",
+   "run_id": "run-180dbf460d98",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -2813,7 +2813,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.001,
    "error": null,
-   "run_id": "run-e0fd22ce75fc",
+   "run_id": "run-ea418354d11f",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -2873,7 +2873,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.001,
    "error": null,
-   "run_id": "run-d67ea42746fb",
+   "run_id": "run-ec409befe044",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -2949,7 +2949,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.002,
    "error": null,
-   "run_id": "run-a8f4f231b3e1",
+   "run_id": "run-512b003ea7b6",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -3041,9 +3041,9 @@
    "validator_failed_stages": [],
    "validator_findings": [],
    "cost_usd": 0.0,
-   "wall_clock_s": 0.003,
+   "wall_clock_s": 0.004,
    "error": null,
-   "run_id": "run-a01bc9d5c638",
+   "run_id": "run-5fb71e9c242d",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -3123,9 +3123,9 @@
    "validator_failed_stages": [],
    "validator_findings": [],
    "cost_usd": 0.0,
-   "wall_clock_s": 0.002,
+   "wall_clock_s": 0.003,
    "error": null,
-   "run_id": "run-373aa1229a58",
+   "run_id": "run-8316134cd933",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -3216,7 +3216,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.002,
    "error": null,
-   "run_id": "run-b0bf467d9d4d",
+   "run_id": "run-f5ca6c05cf15",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -3276,7 +3276,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.0,
    "error": null,
-   "run_id": "run-4f437a78d215",
+   "run_id": "run-1983f268f5aa",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -3330,7 +3330,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.002,
    "error": null,
-   "run_id": "run-eabee47dfcc7",
+   "run_id": "run-a6d1f647e654",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -3392,7 +3392,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.0,
    "error": null,
-   "run_id": "run-0326f0a0d763",
+   "run_id": "run-a71bd31d01df",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -3451,7 +3451,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.002,
    "error": null,
-   "run_id": "run-c561a1bb34ec",
+   "run_id": "run-480ed43b665d",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -3511,7 +3511,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.001,
    "error": null,
-   "run_id": "run-2c44059b3d2f",
+   "run_id": "run-c0060849ab9c",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {
@@ -3583,7 +3583,7 @@
    "cost_usd": 0.0,
    "wall_clock_s": 0.002,
    "error": null,
-   "run_id": "run-52ddd6d91b5d",
+   "run_id": "run-b99e0a10b5ec",
    "unresolved_po_ids": [],
    "interactions": {
     "revision_rounds": {

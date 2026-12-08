@@ -20,7 +20,10 @@ SystemFn = Callable[..., Awaitable[RunResult]]
 
 #: The ablation ladder, all behind this one interface and one scorer:
 #: ``agents`` (three agents, second reader, feedback loops), ``hybrid``
-#: (Signal Monitor agent + plain code for risk / plan / commit),
+#: (Signal Monitor agent + plain code for risk / plan / commit: it drops the
+#: Risk Assessor's second reading of the notice AS WELL AS the later agents,
+#: so a difference to ``agents`` cannot be attributed to either alone; the
+#: variant that keeps the second reader does not exist yet),
 #: ``single_llm`` (one session with every tool and skill), ``rule`` (no LLM).
 SYSTEMS: dict[str, SystemFn] = {
     "agents": run_multi_agent,

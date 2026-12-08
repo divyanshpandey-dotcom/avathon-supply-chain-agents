@@ -270,7 +270,7 @@ def test_new_delay_notations_validate_only_through_the_arithmetic_tool(
 
 
 def test_schema_records_how_the_entity_was_derived():
-    assert SCHEMA_VERSION == "2.0"
+    assert SCHEMA_VERSION == "2.1"
     schema = EntityClaim.model_json_schema()
     assert "reference" in schema["properties"] and "reference" not in schema["required"]
     kinds = schema["$defs"]["EntityReference"]["properties"]["kind"]["enum"]
@@ -474,7 +474,7 @@ def test_reference_notices_run_end_to_end_through_the_agents(cfg, key):
         assert [s["role"] for s in sdk.sessions][0] == "signal"
         handoff = next(e for e in events(cfg, result)
                        if e["type"] == "handoff")["data"]["message"]
-        assert handoff["schema_version"] == "2.0"
+        assert handoff["schema_version"] == "2.1"
         assert handoff["payload"]["entity"]["reference"] == ref
 
 

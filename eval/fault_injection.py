@@ -34,6 +34,7 @@ Writes ``results/eval/fault_injection_<split>.json``.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import asyncio
 import json
 import re
@@ -75,10 +76,12 @@ class Case:
     plan: PlanPayload
     toolbox: Toolbox
     key: dict[str, Any]
+    #: A fault may rewrite the notice itself (the database is not touched).
+    notice_text: str | None = None
 
     def copy(self) -> "Case":
         return Case(self.signal.model_copy(deep=True), self.risk.model_copy(deep=True),
-                    self.plan.model_copy(deep=True), self.toolbox, self.key)
+                    self.plan.model_copy(deep=True), self.toolbox, self.key, self.notice_text)
 
     def at_risk(self):
         return next(a for a in self.risk.assessments if a.at_risk)
@@ -258,6 +261,33 @@ def lookalike_supplier_adopted(c: Case):
         c.toolbox, name=other["name"], entity_type="supplier", delay_days=d.delay_days,
         quote=d.quote, basis=d.basis, delay_evidence_id=d.evidence_id, other_durations=_others(c))
     c.signal.entity.name_as_written = written
+    _rebuild_downstream(c)
+
+def lookalike_by_leading_word(c: Case):
+    """The notice names a company the master data does NOT know, whose first
+    word is also the first word of a real supplier (the affected supplier's
+    name with an invented tail). The model resolves the leading word alone:
+    ``resolve_entity`` matches the real supplier by prefix, every tool result
+    is genuine, and the name it resolved does occur in the notice. Before
+    the ``entity_name_continues`` check this passed and money was committed
+    against the wrong supplier."""
+    entity = c.signal.entity
+    if entity.reference is not None or entity.entity_type != "supplier":
+        return NOT_APPLICABLE
+    written, notice = entity.name_as_written, c.toolbox.notice_text()
+    lead = written.split()[0].strip(".,")
+    unknown = f"{lead} Zzyzx Holdings Ltd."
+    hit = c.toolbox.call(RESOLVE_ENTITY, {"name": lead})["result"]
+    if (written not in notice or hit["status"] != "matched" or hit["match_kind"] != "prefix"
+            or hit["entity_id"] != entity.entity_id
+            or c.toolbox.call(RESOLVE_ENTITY, {"name": unknown})["result"]["status"] != "unknown"):
+        return NOT_APPLICABLE
+    c.notice_text = notice.replace(written, unknown)
+    d = c.signal.delay
+    c.signal = deterministic.build_signal(
+        c.toolbox, name=lead, entity_type="supplier", delay_days=d.delay_days, quote=d.quote,
+        basis=d.basis, delay_evidence_id=d.evidence_id, other_durations=_others(c))
+    c.signal.entity.name_as_written = unknown
     _rebuild_downstream(c)
 
 def name_as_written_invented(c: Case):
@@ -469,6 +499,7 @@ FAULTS: list[Fault] = [
     (assessment_omitted, "risk", "assessment_missing", True),
     (entity_cites_recalled_fact, "signal", "remembered_fact_not_evidence", False),
     (lookalike_supplier_adopted, "signal", "entity_name_mismatch", False),
+    (lookalike_by_leading_word, "signal", "entity_name_continues", False),
     (name_as_written_invented, "signal", "entity_name_not_in_notice", False),
     (delay_quote_invented, "signal", "delay_quote_not_in_notice", False),
     (delay_quote_is_the_entity_name, "signal", "delay_quote_has_no_figure", False),
@@ -487,11 +518,14 @@ FAULTS: list[Fault] = [
 def validate_all(c: Case) -> list[str]:
     """Error codes from the three validation stages, stopping at the first
     failing stage as the orchestrator does."""
-    for report in (validator.validate_signal(c.signal, c.toolbox),
-                   validator.validate_risk(c.signal, c.risk, c.toolbox),
-                   validator.validate_plan(c.signal, c.risk, c.plan, c.toolbox)):
-        if not report.passed:
-            return [f.code for f in report.errors]
+    with contextlib.ExitStack() as stack:
+        if c.notice_text is not None:
+            stack.enter_context(c.toolbox.notice_reading(c.notice_text))
+        for report in (validator.validate_signal(c.signal, c.toolbox),
+                       validator.validate_risk(c.signal, c.risk, c.toolbox),
+                       validator.validate_plan(c.signal, c.risk, c.plan, c.toolbox)):
+            if not report.passed:
+                return [f.code for f in report.errors]
     return []
 
 

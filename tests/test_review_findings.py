@@ -501,7 +501,8 @@ def test_B_negative_retry_counts_are_refused_everywhere(cfg, tmp_path):
 
 def test_B_wall_clock_timeout_stops_a_stuck_session_and_never_counts_human_time(cfg, key):
     # the default is derived from a measurement, stated next to the constant
-    assert RunConfig().session_timeout_s == MEASURED_SLOWEST_SESSION_S * SESSION_TIMEOUT_FACTOR
+    assert RunConfig().session_timeout_s == pytest.approx(
+        MEASURED_SLOWEST_SESSION_S * SESSION_TIMEOUT_FACTOR)
     ks = pick(key, "mitigate", costly)
     quick = dataclasses.replace(cfg, session_timeout_s=0.3)
 

@@ -16,11 +16,27 @@ So that validation and approval are enforced *before* anything is committed
 (as in the pipeline) rather than after the session, the session has one extra
 tool, ``propose_plan``: it declares its signal, risk and plan, the same
 validator runs inside the tool call and returns the findings, and the model
-may correct and declare again (``1 + revision_rounds`` declarations, the
-pipeline's bound). ``submit_action`` is refused by the permission callback
-until a declaration has passed, and then accepts exactly that plan. The extra
-tool is a declaration, not information: it returns nothing the validator
-would not have told an agent in a revision request.
+may correct and declare again. ``submit_action`` is refused by the permission
+callback until a declaration has passed, and then accepts exactly that plan.
+The extra tool is a declaration, not information: it returns nothing the
+validator would not have told an agent in a revision request.
+
+Made comparable, and what stays unequal (README, question 1):
+
+* **revisions**: the pipeline allows ``revision_rounds`` per stage, i.e. up
+  to three corrected hand-offs in one run; the single session gets the same
+  total, ``1 + 3 x revision_rounds`` declarations. Unequal: the pipeline's
+  are reserved one per stage, the single session may spend all on one part;
+* **wall clock**: ``SINGLE_LLM_SESSION_EQUIVALENTS`` x the per-session limit,
+  because the one session does the work of the pipeline's four. Derived
+  from the pipeline's shape, never measured;
+* **a doubt about the reading**: the session's risk-assessment skill tells
+  it to challenge a signal it does not believe. There is nobody to send the
+  challenge to, so a ``challenge`` in its answer is an escalation
+  (``unresolved_challenge``), never ``monitor``;
+* **still unequal**: one schema retry and one skill retry redo the whole
+  job rather than one stage; the call cap is sized for the largest scope
+  in the database rather than for the notice at hand.
 """
 
 from __future__ import annotations
@@ -34,7 +50,8 @@ from scm.tools import SupplyChainTools
 
 from scm_agents import prompts, validator
 from scm_agents.config import (
-    PER_ITEM_TOOL_CALLS, SIGNAL_MAX_TOOL_CALLS, SINGLE_LLM, TOOL_CALL_SLACK, VALIDATOR, RunConfig,
+    PER_ITEM_TOOL_CALLS, REVISABLE_STAGES, SIGNAL_MAX_TOOL_CALLS, SINGLE_LLM,
+    SINGLE_LLM_SESSION_EQUIVALENTS, TOOL_CALL_SLACK, VALIDATOR, RunConfig,
 )
 from scm_agents.orchestrator import (
     AgentFailure, RunContext, Scenario, agent_escalation, ask_agent, conclude_commit,
@@ -61,7 +78,8 @@ class Declarations:
 
     def __init__(self, ctx: RunContext) -> None:
         self.ctx, self.count = ctx, 0
-        self.limit = 1 + ctx.cfg.revision_rounds
+        # The pipeline's allowance: one revision per stage, per round.
+        self.limit = 1 + len(REVISABLE_STAGES) * ctx.cfg.revision_rounds
         self.passed: tuple[SignalPayload, RiskPayload, PlanPayload] | None = None
 
     def __call__(self, args: dict[str, Any]) -> dict[str, Any]:
@@ -135,7 +153,7 @@ async def _run(ctx: RunContext, query_fn: QueryFn | None) -> RunResult:
         system_prompt=prompts.system_prompt(prompts.SINGLE_LLM_PROMPT, ROLE_SKILLS[SINGLE_LLM]),
         tool_names=role_tools(SINGLE_LLM, memory=cfg.memory_mode == "on"),
         output_model=SinglePayload, model=cfg.model_for(SINGLE_LLM), max_tool_calls=cap,
-        skills=ROLE_SKILLS[SINGLE_LLM])
+        skills=ROLE_SKILLS[SINGLE_LLM], timeout_factor=SINGLE_LLM_SESSION_EQUIVALENTS)
     answer = await ask_agent(ctx, spec, prompts.single_user_prompt(ctx.run_id, ctx.scenario.event_id),
                              query_fn)
     if isinstance(answer, AgentFailure):
@@ -153,6 +171,15 @@ async def _run(ctx: RunContext, query_fn: QueryFn | None) -> RunResult:
         ctx.validated(validator.validate_signal(signal, ctx.toolbox))
         return ctx.finish("escalate", proposed="escalate",
                           escalation=agent_escalation(SINGLE_LLM, signal))
+    if risk is not None and risk.status == "challenge":
+        # The session doubts its own reading and has no one to put the
+        # doubt to: that is a dispute left standing, i.e. a human's case.
+        ctx.interactions["challenges"] += 1
+        ctx.interactions["challenge_resolution"] = "unresolved"
+        return ctx.finish("escalate", proposed="escalate", escalation={
+            "source": SINGLE_LLM, "code": "unresolved_challenge",
+            "detail": risk.challenge.detail, "challenge": risk.challenge.model_dump(),
+            "reply": None})
     for part in (risk, plan):
         if part is not None and part.status == "escalate":
             return ctx.finish("escalate", proposed="escalate",

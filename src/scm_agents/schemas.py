@@ -24,10 +24,12 @@ Besides the four hand-offs there are three message kinds that carry the
 * ``challenge_reply`` (Signal Monitor -> Risk Assessor).
 
 Version history: 1.0 first live runs; 1.1 added ``entity.reference`` and two
-delay bases; 2.0 (this file) added the three interaction messages,
+delay bases; 2.0 added the three interaction messages,
 ``delay.other_durations``, ``assessment.reasoning``, the planner's
 ``alternatives_considered`` / ``approval_brief``, ``decided_by`` on approval
-decisions, and the delivered / claimed split of ``RunResult``.
+decisions, and the delivered / claimed split of ``RunResult``; 2.1 (this
+file) added the ``equivalent`` role of ``delay.other_durations`` (additive:
+every 2.0 message is a valid 2.1 message).
 """
 
 from __future__ import annotations
@@ -37,7 +39,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-SCHEMA_VERSION = "2.0"
+SCHEMA_VERSION = "2.1"
 
 EntityType = Literal["supplier", "port", "region"]
 Status = Literal["ok", "escalate"]
@@ -64,6 +66,7 @@ DelayBasis = Literal[
 DurationRole = Literal[
     "superseded",            # a figure the notice itself withdraws in favour of the delay
     "unrelated",             # a duration about something else (an earlier incident, ...)
+    "equivalent",            # the SAME delay restated in another unit: "two weeks (14 days)"
 ]
 ChallengeCode = Literal[
     "delay_not_supported",   # the delay does not follow from the quoted words

@@ -24,6 +24,7 @@ real model reads a notice or whether it chooses to load a skill.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any, Awaitable, Callable
 
@@ -32,6 +33,7 @@ from claude_agent_sdk import AssistantMessage, ResultMessage, SystemMessage, Tex
 from claude_agent_sdk.types import PermissionResultDeny, ToolPermissionContext
 
 from scm_agents import deterministic, prompts, sdk_runner, skills
+from scm_agents.config import AGENT_WORKSPACE
 from scm_agents.toolbox import (
     ASSESS_ORDER_RISK, FIND_AFFECTED_ORDERS, GET_MITIGATION_OPTIONS, PROPOSE_PLAN, READ_NOTICE,
     REFERENCE_TOOLS, RESOLVE_ENTITY, SUBMIT_ACTION, fq_name,
@@ -85,6 +87,24 @@ class FakeSDK:
         self.cost_per_session = cost_per_session
         self.sessions: list[dict[str, Any]] = []      # role, options, prompt, calls
         self._bound: tuple[Any, list[Any]] | None = None
+        #: What the fake CLI says it loaded as instruction files; a test
+        #: replaces it to play a session polluted from outside the workspace.
+        self.instruction_files: list[dict[str, Any]] = [
+            {"path": str(AGENT_WORKSPACE / "CLAUDE.md"), "type": "Project", "tokens": 0}]
+        #: What the fake CLI reports as its credential source in ``init``.
+        self.api_key_source = "none"
+        self.environments: list[dict[str, bool]] = []   # per session: credential vars present?
+
+        #: Skills the fake CLI puts in the model's context besides the ones
+        #: ``options.skills`` names (a correct CLI adds none).
+        self.stray_context_skills: list[str] = []
+
+    async def probe_session_context(self, options: Any) -> dict[str, Any]:
+        """Stand-in for ``ClaudeSDKClient.get_context_usage()``."""
+        names = list(options.skills or []) + self.stray_context_skills
+        return {"memoryFiles": list(self.instruction_files),
+                "skills": {"totalSkills": len(skills.ALL_SKILLS), "includedSkills": len(names),
+                           "skillFrontmatter": [{"name": n} for n in names]}}
 
     def bind_session(self, spec: Any, sdk_tools: list[Any]) -> None:
         """Called by ``run_session`` just before the query starts."""
@@ -125,8 +145,12 @@ class FakeSDK:
         tools = {t.name: t for t in sdk_tools}
         session = {"role": role, "options": options, "prompt": text, "calls": []}
         self.sessions.append(session)
+        # what a child process started now would inherit (names only)
+        self.environments.append({n: n in os.environ for n in sdk_runner.CREDENTIAL_ENV})
         yield SystemMessage(subtype="init", data={
             "model": options.model, "session_id": f"fake-{len(self.sessions)}",
+            "apiKeySource": self.api_key_source, "plugins": [], "slash_commands": [],
+            "agents": [], "output_style": "default",
             "tools": list(options.tools or []) + [fq_name(n) for n in tools]
             + [sdk_runner.STRUCTURED_OUTPUT_TOOL],
             "skills": list(options.skills or []),

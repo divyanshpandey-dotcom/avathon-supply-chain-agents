@@ -44,6 +44,9 @@ from scm.errors import (
 SUPPLIER, PORT, REGION = "supplier", "port", "region"
 ENTITY_TYPES: tuple[str, ...] = (SUPPLIER, PORT, REGION)
 MATCHED, AMBIGUOUS, UNKNOWN = "matched", "ambiguous", "unknown"
+#: How ``resolve_entity`` matched: a supplier id, a supplier's whole name, the
+#: leading words of a supplier's name only, or a port / region name.
+MATCH_ID, MATCH_EXACT, MATCH_PREFIX, MATCH_PLACE = "id", "exact", "prefix", "place"
 
 OPEN_PO_STATUS = "open"
 ACTIVE_SUPPLIER_STATUS = "active"
@@ -323,6 +326,14 @@ class SupplyChainTools:
           miss than a false alarm, so an unmatched name is escalated, never
           silently mapped to the closest supplier.
 
+        ``match_kind`` says HOW a match was made, so that a caller can tell a
+        full name from a shortened one: ``id`` (a supplier id), ``exact``
+        (the whole name, legal form aside), ``prefix`` (leading words of a
+        supplier's name only; the validator accepts this only when the words
+        that follow the query in the notice are consistent with the matched
+        supplier's name) or ``place`` (a port or region). ``None`` when
+        nothing or more than one entity matched.
+
         ``entity_type`` (supplier / port / region) restricts the search.
         """
         # A blank string is a legitimate "nothing to match" (status unknown,
@@ -335,26 +346,33 @@ class SupplyChainTools:
         exact: list[dict[str, str]] = []
         partial: list[dict[str, str]] = []
         company = company_core(name)
+        kinds: dict[tuple[str, str], str] = {}
         for entity in pool:
             kind = entity["entity_type"]
+            ident = (kind, entity["entity_id"])
             if kind == SUPPLIER:
                 if tokens(name) == tokens(entity["entity_id"]):
                     exact.append(entity)
+                    kinds[ident] = MATCH_ID
                     continue
                 core = company_core(entity["name"])
                 if company and company == core:
                     exact.append(entity)
+                    kinds[ident] = MATCH_EXACT
                 elif company and core[:len(company)] == company:
                     partial.append(entity)
+                    kinds[ident] = MATCH_PREFIX
             elif place_core(name, kind) == place_core(entity["name"], kind):
                 exact.append(entity)
+                kinds[ident] = MATCH_PLACE
         hits = exact or partial
         result: dict[str, Any] = {
             "query": name, "status": UNKNOWN, "entity_type": None, "entity_id": None,
-            "name": None, "candidates": [], "similar_names": [],
+            "name": None, "match_kind": None, "candidates": [], "similar_names": [],
         }
         if len(hits) == 1:
-            result.update(status=MATCHED, **hits[0])
+            result.update(status=MATCHED, **hits[0],
+                          match_kind=kinds[(hits[0]["entity_type"], hits[0]["entity_id"])])
         elif hits:
             result.update(status=AMBIGUOUS, candidates=hits)
         else:

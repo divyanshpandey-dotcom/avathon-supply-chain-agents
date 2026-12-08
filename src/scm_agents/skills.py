@@ -34,6 +34,8 @@ requires (``required_for``), with one retry and then escalation.
 
 from __future__ import annotations
 
+import fnmatch
+import json
 from pathlib import Path
 
 from scm_agents.config import (
@@ -41,9 +43,9 @@ from scm_agents.config import (
 )
 from scm_agents.toolbox import (
     ASSESS_ORDER_RISK, DAYS_BETWEEN, DURATION_TO_DAYS, FIND_AFFECTED_ORDERS,
-    GET_MITIGATION_OPTIONS, LOOKUP_ORDER_SUPPLIER, LOOKUP_SHIPMENT_SUPPLIER,
-    LOOKUP_SKU_PRIMARY_SUPPLIER, LOOKUP_SUPPLIER_PORT, RESOLVE_ENTITY, SUBMIT_ACTION,
-    SUM_DURATIONS,
+    GET_MITIGATION_OPTIONS, GET_STOCK_POSITION, LOOKUP_ORDER_SUPPLIER, LOOKUP_SHIPMENT_SUPPLIER,
+    LOOKUP_SKU_PRIMARY_SUPPLIER, LOOKUP_SUPPLIER_PORT, READ_NOTICE, RESOLVE_ENTITY,
+    SUBMIT_ACTION, SUM_DURATIONS,
 )
 
 SKILL_TOOL = "Skill"
@@ -76,7 +78,11 @@ REQUIRED_SKILLS: dict[tuple[str, str], tuple[str, ...]] = {
                            PLANNING_MITIGATION),
 }
 #: Tool -> the skill that must be loaded in the session before it is called.
+#: Every domain tool is gated. Not gated, on purpose: ``recall_confirmed_facts``
+#: (context only, never evidence; its readers have no common skill) and
+#: ``propose_plan`` (a declaration to the validator, single-LLM system only).
 TOOL_SKILL: dict[str, str] = {
+    READ_NOTICE: READING_NOTICES, GET_STOCK_POSITION: ASSESSING_RISK,
     RESOLVE_ENTITY: READING_NOTICES, FIND_AFFECTED_ORDERS: READING_NOTICES,
     LOOKUP_ORDER_SUPPLIER: RESOLVING_REFERENCES, LOOKUP_SHIPMENT_SUPPLIER: RESOLVING_REFERENCES,
     LOOKUP_SKU_PRIMARY_SUPPLIER: RESOLVING_REFERENCES, LOOKUP_SUPPLIER_PORT: RESOLVING_REFERENCES,
@@ -113,14 +119,48 @@ def frontmatter(name: str, root: Path = SKILLS_DIR) -> dict[str, str]:
 _ANCESTOR_FILES = ("CLAUDE.md", "AGENTS.md")
 
 
-def isolation_problems(workspace: Path = AGENT_WORKSPACE) -> list[str]:
+def user_instruction_files(home: Path) -> list[Path]:
+    """The user-level instruction files of this machine: ``~/.claude/
+    CLAUDE.md`` and ``~/.claude/rules/**/*.md``."""
+    folder = Path(home) / ".claude"
+    rules = sorted((folder / "rules").rglob("*.md")) if (folder / "rules").is_dir() else []
+    return [p for p in (folder / "CLAUDE.md", *rules) if p.is_file()]
+
+
+def exclude_patterns(workspace: Path) -> list[str]:
+    """``claudeMdExcludes`` of the workspace's settings.json (``[]`` when the
+    file is missing or unreadable: then nothing is excluded)."""
+    try:
+        settings = json.loads((Path(workspace) / ".claude" / "settings.json").read_text("utf-8"))
+        patterns = settings.get("claudeMdExcludes", [])
+        return [p for p in patterns if isinstance(p, str)] if isinstance(patterns, list) else []
+    except (OSError, ValueError, AttributeError):
+        return []
+
+
+def isolation_problems(workspace: Path = AGENT_WORKSPACE, home: Path | None = None) -> list[str]:
     """Reasons a session must not start: instruction files in a directory
-    above the workspace (they would be loaded into every agent), or skills
-    missing from it. Fail closed; nothing is worked around."""
+    above the workspace (they would be loaded into every agent), a
+    user-level instruction file that no ``claudeMdExcludes`` pattern of the
+    workspace covers, or skills missing from the workspace. Fail closed;
+    nothing is worked around.
+
+    The user-level file is expected to exist on a developer's machine, so
+    its existence is not the problem; the problem is its being kept out by
+    nothing. Two things keep it out: ``setting_sources`` never includes
+    ``"user"``, and the exclude patterns checked here (the documentation
+    matches them against absolute paths). Whether it was in fact kept out is
+    then checked against what the CLI reports it loaded
+    (``sdk_runner.check_instruction_files``), which fails the run."""
     problems = []
     for parent in Path(workspace).resolve().parents:
         problems += [f"{parent / name} would be loaded into every agent session"
                      for name in _ANCESTOR_FILES if (parent / name).is_file()]
+    patterns = exclude_patterns(Path(workspace))
+    for path in user_instruction_files(Path.home() if home is None else home):
+        if not any(fnmatch.fnmatch(str(path.resolve()), pattern) for pattern in patterns):
+            problems.append(f"user-level instruction file {path} is not covered by any "
+                            f"claudeMdExcludes pattern in the workspace's settings.json")
     problems += [f"skill {name} is missing from the workspace" for name in ALL_SKILLS
                  if not skill_file(name, Path(workspace) / ".claude" / "skills").is_file()]
     if not (Path(workspace) / "CLAUDE.md").is_file():

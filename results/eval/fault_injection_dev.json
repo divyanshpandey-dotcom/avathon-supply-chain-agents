@@ -276,6 +276,17 @@
    }
   },
   {
+   "fault": "lookalike_by_leading_word",
+   "handoff": "signal",
+   "expected": "entity_name_continues",
+   "applicable": 15,
+   "flagged": 15,
+   "flagged_with_expected_code": 15,
+   "codes": {
+    "entity_name_continues": 15
+   }
+  },
+  {
    "fault": "name_as_written_invented",
    "handoff": "signal",
    "expected": "entity_name_not_in_notice",
@@ -296,7 +307,8 @@
    "flagged_with_expected_code": 33,
    "codes": {
     "delay_quote_not_in_notice": 33,
-    "delay_quote_has_no_figure": 33,
+    "delay_quote_value_mismatch": 20,
+    "delay_quote_has_no_figure": 13,
     "delay_tool_input_mismatch": 8
    }
   },

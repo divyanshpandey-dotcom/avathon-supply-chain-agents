@@ -586,7 +586,9 @@ class CodeProducers:
 
 class HybridProducers(CodeProducers):
     """Ablation: the Signal Monitor is the agent; everything after it is
-    plain code (so there is no second reader and no challenge)."""
+    plain code. Two things are removed at once: the Risk Assessor's second
+    reading of the notice (no challenge) and the judgement of the later
+    agents. A gap to ``agents`` therefore measures both together."""
 
     def __init__(self, query_fn: QueryFn | None = None) -> None:
         self._agents = AgentProducers(query_fn)

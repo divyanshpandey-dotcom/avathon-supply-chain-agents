@@ -11,6 +11,8 @@ Finding codes (stable; the fault-injection harness asserts on them):
   ``evidence_is_error``, ``remembered_fact_not_evidence``
 * signal, entity: ``event_mismatch``, ``entity_unverified``,
   ``entity_name_not_in_notice``, ``entity_name_mismatch``,
+  ``entity_name_continues`` (the notice writes a longer name than the one
+  that was matched: a leading word shared with another company),
   ``entity_reference_mismatch``, ``entity_reference_not_in_notice``
 * signal, orders: ``orders_scope_mismatch``, ``affected_orders_mismatch``,
   ``order_field_mismatch``
@@ -18,6 +20,9 @@ Finding codes (stable; the fault-injection harness asserts on them):
   ``delay_quote_has_no_figure``, ``delay_quote_value_mismatch``,
   ``delay_tool_input_mismatch``, ``delay_arithmetic_unverified``,
   ``delay_unaccounted_duration``, ``delay_other_duration_invalid``,
+  ``delay_figure_not_resolvable`` (a range, a number restated differently,
+  or an all-numeric date whose day / month order is open: never resolved by
+  code, the case goes to a human),
   ``escalation_unsupported`` (warning)
 * risk: ``scope_altered``, ``assessment_missing``, ``assessment_unknown_po``,
   ``assessment_duplicate``, ``assessment_scope_mismatch``,
@@ -40,9 +45,11 @@ week / hour figure for ``stated_weeks`` / ``stated_hours``; at least two
 figures for a sum; exactly two dates for a date shift); the reported delay is
 that figure, or the total of the arithmetic tool called with exactly those
 numbers in exactly those units (dates: same day and month, and the year when
-written); and every other duration figure in the notice is listed in
-``other_durations`` with a role, where a ``superseded`` figure is allowed
-only with basis ``corrected_figure`` and that basis requires one.
+written); and every other duration figure in the notice (core forms, see ``grounding.py``) is
+listed in ``other_durations`` with a role, where a ``superseded`` figure is
+allowed only with basis ``corrected_figure`` and that basis requires one,
+and an ``equivalent`` figure (the same delay restated, "two weeks (14
+days)") must convert to exactly the reported delay.
 
 NOT checkable here, because it needs reading comprehension:
 
@@ -70,6 +77,7 @@ duration).
 from __future__ import annotations
 
 from collections import Counter
+from dataclasses import replace
 from datetime import date
 from typing import Any
 
@@ -201,10 +209,13 @@ def _check_escalation(report: _Report, signal: SignalPayload, toolbox: Toolbox,
         report.add("escalation_unsupported",
                    f"escalation no_delay_stated but the notice contains "
                    f"{', '.join(map(str, figures))}", level="warning")
-    if code == "conflicting_delays" and len({(f.value, f.unit) for f in figures}) < 2:
+    open_reading = (any(f.issue for f in figures)
+                    or any(d.ambiguous for d in grounding.dates_in(notice)))
+    if code == "conflicting_delays" and not open_reading and len(
+            {(f.value, f.unit) for f in figures}) < 2:
         report.add("escalation_unsupported",
                    "escalation conflicting_delays but the notice does not contain two "
-                   "different duration figures", level="warning")
+                   "different duration figures, a range or an ambiguous date", level="warning")
 
 
 def _check_named_entity(report: _Report, toolbox: Toolbox, entity: Any, notice: str) -> None:
@@ -231,6 +242,44 @@ def _check_named_entity(report: _Report, toolbox: Toolbox, entity: Any, notice: 
         report.add("entity_name_mismatch",
                    f"{record.evidence_id} resolved {queried!r}, the message says the notice "
                    f"writes {entity.name_as_written!r}", "entity")
+    _check_name_continuation(report, toolbox, record, notice)
+
+
+def _name_vocabulary(toolbox: Toolbox) -> frozenset[str]:
+    """Words that occur in supplier names of the master data (legal forms
+    and connectives aside): what a company name is made of in this run."""
+    words = {w for e in toolbox.list_entities() if e["entity_type"] == scm_tools.SUPPLIER
+             for w in scm_tools.company_core(e["name"])}
+    return frozenset(words - scm_tools.LEGAL_SUFFIX_TOKENS - {"and", "of", "the"})
+
+
+def _check_name_continuation(report: _Report, toolbox: Toolbox, record: EvidenceRecord,
+                             notice: str) -> None:
+    """A ``resolve_entity`` match on fewer words than the notice writes is
+    not a match: "Osgood" resolves to a real supplier by its leading word
+    while the notice names "Osgood Castings Co., Ltd.", a company the master
+    data does not know. The words after the queried name in the notice must
+    be the matched entity's own, or not part of a name at all (a unique
+    leading word used alone, "Osgood has halted ...", still resolves)."""
+    r = record.result
+    if r.get("status") != "matched" or r.get("match_kind") == scm_tools.MATCH_ID:
+        return
+    queried, kind = str(record.args.get("name", "")), r["entity_type"]
+    if kind == scm_tools.SUPPLIER:
+        query_core, matched_core = scm_tools.company_core(queried), scm_tools.company_core(r["name"])
+        skip = scm_tools.LEGAL_SUFFIX_TOKENS
+    else:
+        query_core = matched_core = scm_tools.place_core(queried, kind)
+        skip = frozenset({kind})
+    written = grounding.name_continuation(query_core, matched_core, notice, skip=skip,
+                                          vocabulary=_name_vocabulary(toolbox))
+    if written is not None:
+        report.add("entity_name_continues",
+                   f"{record.evidence_id} matched {queried!r} to {r['name']!r} "
+                   f"({r.get('match_kind')} match), but the notice writes {written!r}: the "
+                   f"words that follow are not that entity's name. A leading word shared "
+                   f"with another name is not a match. Resolve the full name the notice "
+                   f"writes; if that is unknown, escalate with code unknown_entity", "entity")
 
 
 def _check_reference(report: _Report, toolbox: Toolbox, entity: Any, notice: str) -> None:
@@ -253,13 +302,15 @@ def _check_reference(report: _Report, toolbox: Toolbox, entity: Any, notice: str
         report.add("entity_reference_not_in_notice",
                    f"the reference {ref.value!r} does not occur in the notice", "entity")
     if record.tool == LOOKUP_SUPPLIER_PORT:
-        named = any(x.tool == RESOLVE_ENTITY and x.ok and x.result["status"] == "matched"
-                    and x.result["entity_type"] == "supplier"
-                    and x.result["entity_id"] == r["supplier_id"]
-                    and grounding.norm(" ".join(scm_tools.tokens(str(x.args.get("name", "")))))
-                    == grounding.norm(" ".join(scm_tools.tokens(ref.value)))
-                    for x in toolbox.ledger)
-        if not named:
+        named = [x for x in toolbox.ledger
+                 if x.tool == RESOLVE_ENTITY and x.ok and x.result["status"] == "matched"
+                 and x.result["entity_type"] == "supplier"
+                 and x.result["entity_id"] == r["supplier_id"]
+                 and grounding.norm(" ".join(scm_tools.tokens(str(x.args.get("name", "")))))
+                 == grounding.norm(" ".join(scm_tools.tokens(ref.value)))]
+        if named:
+            _check_name_continuation(report, toolbox, named[0], notice)
+        else:
             report.add("entity_reference_mismatch",
                        f"{record.evidence_id} looked up the port of {r['supplier_id']}, but no "
                        f"resolve_entity call matched the stated supplier name {ref.value!r} to "
@@ -286,10 +337,49 @@ def _check_delay(report: _Report, toolbox: Toolbox, delay: Any, notice: str) -> 
     if not spans:
         add("delay_quote_not_in_notice",
             f"the quoted delay text {delay.quote!r} is not a span of the notice")
-    figures = grounding.figures_in(quote)
+    # Figures are read IN the notice, where the quote stands, not from the
+    # quote on its own: the words before it can change what a number means
+    # ("between ten and | fourteen days"). And a quote may not cut through a
+    # figure of the notice: "14 days" out of "10-14 days", or "twenty days"
+    # out of "one hundred and twenty days", reads another number than the
+    # notice states.
+    in_notice = grounding.figures_in(notice)
+    cut = [[f for f in in_notice if f.start < end and start < f.end
+            and not (start <= f.start and f.end <= end)] for start, end in spans]
+    at = next((span for span, broken in zip(spans, cut) if not broken), spans[0] if spans else None)
+    figures = (grounding.figures_in(quote) if at is None else
+               [replace(f, start=f.start - at[0], end=f.end - at[0]) for f in in_notice
+                if at[0] <= f.start and f.end <= at[1]])
     by_unit = {u: [f.value for f in figures if f.unit == u] for u in grounding.UNITS}
     found = ", ".join(map(str, figures)) or "no duration figure"
     basis = delay.basis
+    if spans and all(cut):
+        for f in cut[0]:
+            if f.issue == "range":
+                add("delay_figure_not_resolvable",
+                    f"the quoted text {delay.quote!r} is part of a range in the notice ({f}); "
+                    f"a range has no single delay and neither end is picked for you. "
+                    f"Escalate with code conflicting_delays and say that the notice gives a "
+                    f"range")
+            else:
+                add("delay_quote_value_mismatch",
+                    f"the quoted text {delay.quote!r} cuts through the figure the notice "
+                    f"writes ({f}); quote the whole figure")
+    for f in figures:
+        if f.issue == "range":
+            add("delay_figure_not_resolvable",
+                f"the quoted text {delay.quote!r} states a range ({f}); a range has no "
+                f"single delay and neither end is picked for you. Escalate with code "
+                f"conflicting_delays and say that the notice gives a range")
+        elif f.issue == "fraction":
+            add("delay_figure_not_resolvable",
+                f"the notice writes a fraction of a unit at {delay.quote!r} (a half); delays "
+                f"are whole days and nothing is rounded for you. Escalate with code "
+                f"conflicting_delays and say that the notice gives a fractional figure")
+        elif f.issue:
+            add("delay_figure_not_resolvable",
+                f"the quoted text {delay.quote!r} writes a number in words and restates it "
+                f"differently in digits. Escalate with code conflicting_delays")
 
     if basis == "stated_days":
         if not figures:
@@ -337,6 +427,12 @@ def _check_delay(report: _Report, toolbox: Toolbox, delay: Any, notice: str) -> 
             _check_total(report, record, delay)
     elif basis == "date_shift":
         dates = grounding.dates_in(quote)
+        for d in dates:
+            if d.ambiguous:
+                add("delay_figure_not_resolvable",
+                    f"the date {quote[d.start:d.end]!r} in the quote can be read day-first "
+                    f"or month-first ({d.day}/{d.month} or {d.month}/{d.day}); the order is "
+                    f"not guessed. Escalate with code other and say which date is ambiguous")
         if len(dates) != 2:
             add("delay_quote_has_no_figure",
                 f"a date shift needs exactly the old and the new date in the quote; "
@@ -345,7 +441,8 @@ def _check_delay(report: _Report, toolbox: Toolbox, delay: Any, notice: str) -> 
         if record is not None:
             given = [date.fromisoformat(record.result[k]) for k in ("start_date", "end_date")]
             years = _event_years(toolbox)
-            if len(dates) == 2 and not all(m.matches(d, years) for m, d in zip(dates, given)):
+            if len(dates) == 2 and not any(d.ambiguous for d in dates) and not all(
+                    m.matches(d, years) for m, d in zip(dates, given)):
                 add("delay_tool_input_mismatch",
                     f"days_between was called with {given[0]} and {given[1]}; those are not "
                     f"the two dates in the quoted text {delay.quote!r}")
@@ -380,7 +477,19 @@ def _check_other_durations(report: _Report, delay: Any, notice: str,
                        f"other duration {other.quote!r} overlaps the delay quote", "delay")
             continue
         covered += spans
-    missing = [f for f in grounding.figures_in(notice) if not grounding.inside(f, covered)]
+        if other.role == "equivalent":
+            stated = grounding.figures_in(text)
+            days = _whole_days(stated[0]) if len(stated) == 1 and not stated[0].issue else None
+            if days != delay.delay_days:
+                report.add("delay_other_duration_invalid",
+                           f"{other.quote!r} is listed as equivalent to the delay but states "
+                           f"{', '.join(map(str, stated))}, which is not {delay.delay_days} "
+                           f"days; a different figure is a conflict or unrelated, not an "
+                           f"equivalent", "delay")
+    # Only core-form figures are demanded (see grounding.py): an extended
+    # form ("a day", "2 wks") is checked when quoted, not when left out.
+    missing = [f for f in grounding.required_figures(notice)
+               if not grounding.inside(f, covered)]
     if missing and quote_spans:
         report.add("delay_unaccounted_duration",
                    f"the notice also states {', '.join(sorted({str(f) for f in missing}))}; "
@@ -396,6 +505,17 @@ def _check_other_durations(report: _Report, delay: Any, notice: str,
         report.add("delay_other_duration_invalid",
                    f"a superseded figure is listed but the basis is {delay.basis}; a withdrawn "
                    f"figure next to a confirmed one is basis corrected_figure", "delay")
+
+
+def _whole_days(figure: grounding.Figure) -> int | None:
+    """A figure in whole days by the fixed conversions the arithmetic tool
+    uses (7 days a week, 24 hours a day); ``None`` for a part-day."""
+    if figure.unit == "week":
+        return figure.value * scm_tools.DAYS_PER_WEEK
+    if figure.unit == "hour":
+        return (figure.value // scm_tools.HOURS_PER_DAY
+                if figure.value % scm_tools.HOURS_PER_DAY == 0 else None)
+    return figure.value
 
 
 # ------------------------------------------------------------------ risk

@@ -6,8 +6,9 @@
     python -m scm_agents.trace results/traces/<file>.jsonl
 
 ``agents``, ``hybrid`` and ``single_llm`` call the model through the Claude Agent SDK and
-need either a logged-in Claude subscription or an API key in the environment
-(see README). ``rule`` needs nothing.
+use the logged-in Claude subscription. ``ANTHROPIC_API_KEY`` / ``ANTHROPIC_AUTH_TOKEN`` are
+kept from the CLI unless the config file sets ``use_api_key_from_env = true`` (see README).
+``rule`` needs nothing.
 """
 
 from __future__ import annotations
@@ -79,7 +80,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="scm_agents", description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("run", help="run scenarios through one system")
-    run.add_argument("--system", default="agents", choices=sorted(SYSTEMS))
+    run.add_argument("--system", default="agents", choices=sorted(SYSTEMS),
+                     help="agents: three agents, second reader, feedback loops. "
+                          "hybrid: the Signal Monitor agent, then plain code for risk, plan and "
+                          "commit; it has no second reading of the notice, no Risk Assessor and "
+                          "no Planner, so it removes two things at once. "
+                          "single_llm: one session with every tool and skill. rule: no LLM.")
     run.add_argument("--split", default="dev")
     run.add_argument("--scenario", action="append", default=[], help="scenario id (repeatable)")
     run.add_argument("--all", action="store_true", help="every scenario of the split")

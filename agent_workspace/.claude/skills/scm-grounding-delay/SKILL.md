@@ -23,6 +23,23 @@ dates in the notice. Exactly one of the following is true:
 | withdraws one figure and confirms another | `corrected_figure` | none | the confirmed figure |
 | states no delay | escalate `no_delay_stated` | | |
 | gives two different delays and confirms neither | escalate `conflicting_delays` | | |
+| gives the delay only as a range (from one number to another) | escalate `conflicting_delays` | | |
+| gives a date written only in numbers whose day and month could be either way round | escalate `other` | | |
+
+A range has no single delay: do not pick the upper end, the lower end or the
+middle. An all-numeric date is safe only when one of its first two numbers
+is above 12, or both are equal; otherwise say in the escalation which date
+is ambiguous.
+
+How figures may be written. Code recognises a whole number in digits or
+words directly before days, weeks or hours; a plain adjective in between
+(working, calendar, business, full, ...; working days count as days here);
+a number restated in brackets; "a" or "an" for one; a fortnight (pass
+`weeks: 2` to `duration_to_days`, basis `stated_weeks`); and the
+abbreviations d, h, wk(s), hr(s) after digits. Dates may be ISO, day-first
+or month-first with the month as a word or its abbreviation. A fraction of a
+day, a month or a year as a unit, or a vague amount ("a few days") is not a
+figure code can check: escalate rather than convert it yourself.
 
 Never multiply, divide, add or subtract yourself. If `duration_to_days`
 refuses hours that are not whole days, escalate with code `other`; never
@@ -56,6 +73,10 @@ your quote goes in `delay.other_durations`, each with a verbatim `quote`, a
   Allowed only with basis `corrected_figure`.
 - `unrelated`: a duration about something else (an earlier incident, a
   routine lead time, a different entity).
+- `equivalent`: the same delay stated a second time in another unit, next to
+  the figure you quoted (the weeks figure followed by the same length in
+  days). It must convert to exactly your `delay_days`; if it does not, the
+  two figures disagree and that is a conflict.
 
 If you are tempted to label a duration `unrelated` only because it would
 otherwise conflict with your delay, stop: that is a conflict, and conflicts

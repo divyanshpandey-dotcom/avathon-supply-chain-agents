@@ -1,96 +1,100 @@
 [  1 +   0.00s] orchestrator       run_start
       system=agents_scripted split=dev scenario=SCN-028 event=EVT-028 approval=scripted threshold=4100.0
 [  2 +   0.00s] signal_monitor     agent_start  model=claude-opus-5-5 phase=main tools=['read_notice', 'resolve_entity', 'lookup_order_supplier', 'lookup_shipment_supplier', 'lookup_sku_primary_supplier', 'lookup_supplier_port', 'find_affected_orders', 'duration_to_days', 'sum_durations', 'days_between']
-      prompt: Run run-ed2a6f7bed22. A disruption notice has arrived with event id EVT-028. Read it and produce your hand-off for the Risk Assessor.
-[  3 +   0.00s] signal_monitor     session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__read_notice', 'mcp__scm__resolve_entity', 'mcp__scm__lookup_order_supplier', 'mcp__scm__lookup_shipment_supplier', 'mcp__scm__lookup_sku_primary_supplier', 'mcp__scm__lookup_supplier_port', 'mcp__scm__find_affected_orders', 'mcp__scm__duration_to_days', 'mcp__scm__sum_durations', 'mcp__scm__days_between', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
-[  4 +   0.00s] signal_monitor     skill_requested  {"skill": "scm-reading-notices", "phase": "main", "tool_use_id": "toolu_fake_1"}
-[  5 +   0.00s] signal_monitor     skill_loaded  {"skill": "scm-reading-notices", "phase": "main", "tool_use_id": "toolu_fake_1"}
-[  6 +   0.00s] signal_monitor     tool_call  read_notice {"event_id": "EVT-028"}
-[  7 +   0.00s] signal_monitor     tool_result  read_notice
+      prompt: Run run-8479affcb96c. A disruption notice has arrived with event id EVT-028. Read it and produce your hand-off for the Risk Assessor.
+[  3 +   0.00s] signal_monitor     session_context  {"phase": "main", "source": "ClaudeSDKClient.get_context_usage()", "instruction_files": [{"path": "agent_workspace/CLAUDE.md", "type": "Project", "tokens": 0, "inside_workspace": true}], "skills_in_context": ["scm-reading-notices", "scm-resolving-references", "scm-grounding-delay", "scm-escalation-policy"], "skills_discovered": 6}
+[  4 +   0.00s] signal_monitor     session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__read_notice', 'mcp__scm__resolve_entity', 'mcp__scm__lookup_order_supplier', 'mcp__scm__lookup_shipment_supplier', 'mcp__scm__lookup_sku_primary_supplier', 'mcp__scm__lookup_supplier_port', 'mcp__scm__find_affected_orders', 'mcp__scm__duration_to_days', 'mcp__scm__sum_durations', 'mcp__scm__days_between', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
+[  5 +   0.00s] signal_monitor     isolation  {"passed": true, "credential": {"api_key_source": "none", "api_key_env_opt_in": false, "env_vars_removed": [], "env_vars_passed_to_cli": []}, "setting_sources": ["project"], "cwd": "agent_workspace", "claude_code_version": null, "skills_listed": ["scm-reading-notices", "scm-resolving-references", "scm-grounding-delay", "scm-escalation-policy"], "skills_listed_not_ours": [], "skills_allowed_this_session": ["scm-reading-notices", "scm-resolving-references", "scm-grounding-delay", "scm-escalation-policy"], "plugins": [], "slash_commands": [], "agents": [], "output_style": "default", "instruction_ ...[309 more chars]
+[  6 +   0.00s] signal_monitor     skill_requested  {"skill": "scm-reading-notices", "phase": "main", "tool_use_id": "toolu_fake_1"}
+[  7 +   0.00s] signal_monitor     skill_loaded  {"skill": "scm-reading-notices", "phase": "main", "tool_use_id": "toolu_fake_1", "response_sha256": "bd6a84bc958ba2c0743196be19fdf353be2b076b1cc96adc2f3309a77bcddc25", "response_chars": 3412, "response_text": null, "skill_file_sha256": "bd6a84bc958ba2c0743196be19fdf353be2b076b1cc96adc2f3309a77bcddc25", "skill_file_bytes": 3412}
+[  8 +   0.00s] signal_monitor     tool_call  read_notice {"event_id": "EVT-028"}
+[  9 +   0.00s] signal_monitor     tool_result  read_notice
       -> {"ok": true, "tool": "read_notice", "evidence_id": "ev-0001", "result": {"event_id": "EVT-028", "event_date": "2026-11-29", "source": "logistics_provider_alert", "notice_text": "MEMO JF-3718\nTo: Supply planning\nFrom: Logistics Control Tower\nDate: 29 November 2026\n\nHauliers across the Middle East region have been on strike since 28 November. Around 869 trucks are reported stranded.\n\nThe current ETA of open orders with any supplier based in the Middle East region moves out by four days. This situation was first reported on 28 November. Suppliers in South Asia are not affected. The previou ...[103 more chars]
-[  8 +   0.00s] signal_monitor     tool_call  resolve_entity {"name": "Middle East"}
-[  9 +   0.00s] signal_monitor     tool_result  resolve_entity
-      -> {"ok": true, "tool": "resolve_entity", "evidence_id": "ev-0002", "result": {"query": "Middle East", "status": "matched", "entity_type": "region", "entity_id": "Middle East", "name": "Middle East", "candidates": [], "similar_names": []}}
-[ 10 +   0.00s] signal_monitor     skill_requested  {"skill": "scm-grounding-delay", "phase": "main", "tool_use_id": "toolu_fake_4"}
-[ 11 +   0.00s] signal_monitor     skill_loaded  {"skill": "scm-grounding-delay", "phase": "main", "tool_use_id": "toolu_fake_4"}
-[ 12 +   0.00s] signal_monitor     tool_call  find_affected_orders {"entity_type": "region", "entity_id": "Middle East"}
-[ 13 +   0.00s] signal_monitor     tool_result  find_affected_orders
+[ 10 +   0.00s] signal_monitor     tool_call  resolve_entity {"name": "Middle East"}
+[ 11 +   0.00s] signal_monitor     tool_result  resolve_entity
+      -> {"ok": true, "tool": "resolve_entity", "evidence_id": "ev-0002", "result": {"query": "Middle East", "status": "matched", "entity_type": "region", "entity_id": "Middle East", "name": "Middle East", "match_kind": "place", "candidates": [], "similar_names": []}}
+[ 12 +   0.00s] signal_monitor     skill_requested  {"skill": "scm-grounding-delay", "phase": "main", "tool_use_id": "toolu_fake_4"}
+[ 13 +   0.00s] signal_monitor     skill_loaded  {"skill": "scm-grounding-delay", "phase": "main", "tool_use_id": "toolu_fake_4", "response_sha256": "2e97cbe5d0e20b2901dce8f3c8084f56f6cda4802f8e65fa39f8523c69f6e551", "response_chars": 4972, "response_text": null, "skill_file_sha256": "2e97cbe5d0e20b2901dce8f3c8084f56f6cda4802f8e65fa39f8523c69f6e551", "skill_file_bytes": 4972}
+[ 14 +   0.00s] signal_monitor     tool_call  find_affected_orders {"entity_type": "region", "entity_id": "Middle East"}
+[ 15 +   0.00s] signal_monitor     tool_result  find_affected_orders
       -> {"ok": true, "tool": "find_affected_orders", "evidence_id": "ev-0003", "result": {"entity_type": "region", "entity_id": "Middle East", "suppliers_in_scope": ["SUP-062"], "orders": []}}
-[ 14 +   0.00s] signal_monitor     assistant
+[ 16 +   0.00s] signal_monitor     assistant
       calls Skill {"skill": "scm-reading-notices"}
       calls read_notice {"event_id": "EVT-028"}
       calls resolve_entity {"name": "Middle East"}
       calls Skill {"skill": "scm-grounding-delay"}
       calls find_affected_orders {"entity_type": "region", "entity_id": "Middle East"}
       says: [fake signal model] done
-[ 15 +   0.00s] signal_monitor     agent_end  result=success turns=6 tool_calls=3 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.002s
-[ 16 +   0.00s] validator          skill_check  {"of_agent": "signal_monitor", "phase": "main", "required": ["scm-reading-notices", "scm-grounding-delay"], "loaded": ["scm-reading-notices", "scm-grounding-delay"], "missing": [], "passed": true}
-[ 17 +   0.00s] signal_monitor     handoff  signal_monitor -> risk_assessor  [signal] status=ok
+[ 17 +   0.00s] signal_monitor     agent_end  result=success turns=6 tool_calls=3 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.002s
+[ 18 +   0.00s] validator          skill_check  {"of_agent": "signal_monitor", "phase": "main", "required": ["scm-reading-notices", "scm-grounding-delay"], "loaded": ["scm-reading-notices", "scm-grounding-delay"], "missing": [], "passed": true}
+[ 19 +   0.00s] signal_monitor     handoff  signal_monitor -> risk_assessor  [signal] status=ok
       {"status": "ok", "escalation": null, "event_id": "EVT-028", "entity": {"name_as_written": "Middle East", "entity_type": "region", "entity_id": "Middle East", "reference": null, "evidence_id": "ev-0002"}, "delay": {"delay_days": 85, "quote": "85 days", "basis": "stated_days", "evidence_id": null, "other_durations": [{"quote": "four days", "role": "unrelated", "note": ""}]}, "affected_orders": [], "orders_evidence_id": "ev-0003", "summary": "fake"}
-[ 18 +   0.00s] validator          validation  stage=signal round=0 passed=True
-[ 19 +   0.00s] risk_assessor      agent_start  model=claude-opus-5-5 phase=main tools=['assess_order_risk', 'get_stock_position']
+[ 20 +   0.00s] validator          validation  stage=signal round=0 passed=True
+[ 21 +   0.00s] risk_assessor      agent_start  model=claude-opus-5-5 phase=main tools=['assess_order_risk', 'get_stock_position']
       prompt: First check the Signal Monitor's reading in this hand-off against the notice text in the context; challenge it if the notice does not support it. Otherwise assess every order (there may be none) and produce your hand-off for the Mitigation Planner.
 
 Hand-off message (validated):
 {
- "schema_version": "2.0",
- "run_id": "run-ed2a6f7bed22",
- "message_id": "run-ed2a6f7bed22:01:signal",
+ "schema_version": "2.1",
+ "run_id": "run-8479affcb96c",
+ "message_id": "run-8479affcb96c:01:signal",
  "sender": "signal_monitor",
  "receiver": "risk_assessor",
- "sent_at": "2026-12-08T06:47:28+00:00",
+ "sent_at": "2026-12-08T07:39:50+00:00",
  "kind": "signal",
  "payload": {
   "status": "ok",
   "escalation": null,
   "event_id": "EVT-028",
   "entity": {
-   " ...[1872 more chars]
-[ 20 +   0.00s] risk_assessor      session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__assess_order_risk', 'mcp__scm__get_stock_position', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
-[ 21 +   0.00s] risk_assessor      skill_requested  {"skill": "scm-assessing-risk", "phase": "main", "tool_use_id": "toolu_fake_1"}
-[ 22 +   0.00s] risk_assessor      skill_loaded  {"skill": "scm-assessing-risk", "phase": "main", "tool_use_id": "toolu_fake_1"}
-[ 23 +   0.00s] risk_assessor      assistant
+   " ...[1899 more chars]
+[ 22 +   0.01s] risk_assessor      session_context  {"phase": "main", "source": "ClaudeSDKClient.get_context_usage()", "instruction_files": [{"path": "agent_workspace/CLAUDE.md", "type": "Project", "tokens": 0, "inside_workspace": true}], "skills_in_context": ["scm-assessing-risk", "scm-escalation-policy"], "skills_discovered": 6}
+[ 23 +   0.01s] risk_assessor      session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__assess_order_risk', 'mcp__scm__get_stock_position', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
+[ 24 +   0.01s] risk_assessor      skill_requested  {"skill": "scm-assessing-risk", "phase": "main", "tool_use_id": "toolu_fake_1"}
+[ 25 +   0.01s] risk_assessor      skill_loaded  {"skill": "scm-assessing-risk", "phase": "main", "tool_use_id": "toolu_fake_1", "response_sha256": "924aa2288ac1f06065912f8abf235528f9a84f9f2f106ac6709340f0bcc2f175", "response_chars": 3711, "response_text": null, "skill_file_sha256": "924aa2288ac1f06065912f8abf235528f9a84f9f2f106ac6709340f0bcc2f175", "skill_file_bytes": 3711}
+[ 26 +   0.01s] risk_assessor      assistant
       calls Skill {"skill": "scm-assessing-risk"}
       says: [fake risk model] done
-[ 24 +   0.01s] risk_assessor      agent_end  result=success turns=2 tool_calls=0 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.0s
-[ 25 +   0.01s] validator          skill_check  {"of_agent": "risk_assessor", "phase": "main", "required": ["scm-assessing-risk"], "loaded": ["scm-assessing-risk"], "missing": [], "passed": true}
-[ 26 +   0.01s] risk_assessor      handoff  risk_assessor -> orchestrator  [risk] status=challenge
+[ 27 +   0.01s] risk_assessor      agent_end  result=success turns=2 tool_calls=0 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.0s
+[ 28 +   0.01s] validator          skill_check  {"of_agent": "risk_assessor", "phase": "main", "required": ["scm-assessing-risk"], "loaded": ["scm-assessing-risk"], "missing": [], "passed": true}
+[ 29 +   0.01s] risk_assessor      handoff  risk_assessor -> orchestrator  [risk] status=challenge
       {"status": "challenge", "escalation": null, "challenge": {"code": "delay_figure_misread", "disputed": "delay", "detail": "The quoted figure belongs to an earlier, unrelated incident; it is not the delay this notice announces.", "notice_quote": "The previous stoppage at this location, 85 days ago, was unrelated and caused no delays."}, "scope": {"entity_type": "region", "entity_id": "Middle East", "delay_days": 85}, "assessments": [], "summary": "The quoted figure belongs to an earlier, unrelated incident; it is not the delay this notice announces."}
-[ 27 +   0.01s] validator          validation  stage=risk round=0 passed=True
-[ 28 +   0.01s] risk_assessor      handoff  risk_assessor -> signal_monitor  [challenge] status=None
-      {"event_id": "EVT-028", "challenged_message_id": "run-ed2a6f7bed22:01:signal", "challenge": {"code": "delay_figure_misread", "disputed": "delay", "detail": "The quoted figure belongs to an earlier, unrelated incident; it is not the delay this notice announces.", "notice_quote": "The previous stoppage at this location, 85 days ago, was unrelated and caused no delays."}, "summary": "The quoted figure belongs to an earlier, unrelated incident; it is not the delay this notice announces."}
-[ 29 +   0.01s] signal_monitor     agent_start  model=claude-opus-5-5 phase=challenge_reply tools=['read_notice', 'resolve_entity', 'lookup_order_supplier', 'lookup_shipment_supplier', 'lookup_sku_primary_supplier', 'lookup_supplier_port', 'find_affected_orders', 'duration_to_days', 'sum_durations', 'days_between']
+[ 30 +   0.01s] validator          validation  stage=risk round=0 passed=True
+[ 31 +   0.01s] risk_assessor      handoff  risk_assessor -> signal_monitor  [challenge] status=None
+      {"event_id": "EVT-028", "challenged_message_id": "run-8479affcb96c:01:signal", "challenge": {"code": "delay_figure_misread", "disputed": "delay", "detail": "The quoted figure belongs to an earlier, unrelated incident; it is not the delay this notice announces.", "notice_quote": "The previous stoppage at this location, 85 days ago, was unrelated and caused no delays."}, "summary": "The quoted figure belongs to an earlier, unrelated incident; it is not the delay this notice announces."}
+[ 32 +   0.01s] signal_monitor     agent_start  model=claude-opus-5-5 phase=challenge_reply tools=['read_notice', 'resolve_entity', 'lookup_order_supplier', 'lookup_shipment_supplier', 'lookup_sku_primary_supplier', 'lookup_supplier_port', 'find_affected_orders', 'duration_to_days', 'sum_durations', 'days_between']
       prompt: The Risk Assessor disputes your hand-off. The challenge is below, with your hand-off and the notice in the context. Answer once: 'revise' with a corrected hand-off (redo the tool calls it needs), or 'defend' with the words of the notice that support your reading.
 
 Hand-off message (validated):
 {
- "schema_version": "2.0",
- "run_id": "run-ed2a6f7bed22",
- "message_id": "run-ed2a6f7bed22:03:challenge",
+ "schema_version": "2.1",
+ "run_id": "run-8479affcb96c",
+ "message_id": "run-8479affcb96c:03:challenge",
  "sender": "risk_assessor",
  "receiver": "signal_monitor",
- "sent_at": "2026-12-08T06:47:28+00:00",
+ "sent_at": "2026-12-08T07:39:50+00:00",
  "kind": "challenge",
  "payload": {
   "event_id": "EVT-028",
-  "challenged_message_id": "run-ed2a6 ...[2015 more chars]
-[ 30 +   0.01s] signal_monitor     session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__read_notice', 'mcp__scm__resolve_entity', 'mcp__scm__lookup_order_supplier', 'mcp__scm__lookup_shipment_supplier', 'mcp__scm__lookup_sku_primary_supplier', 'mcp__scm__lookup_supplier_port', 'mcp__scm__find_affected_orders', 'mcp__scm__duration_to_days', 'mcp__scm__sum_durations', 'mcp__scm__days_between', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
-[ 31 +   0.01s] signal_monitor     skill_requested  {"skill": "scm-reading-notices", "phase": "challenge_reply", "tool_use_id": "toolu_fake_1"}
-[ 32 +   0.01s] signal_monitor     skill_loaded  {"skill": "scm-reading-notices", "phase": "challenge_reply", "tool_use_id": "toolu_fake_1"}
-[ 33 +   0.01s] signal_monitor     skill_requested  {"skill": "scm-reading-notices", "phase": "challenge_reply", "tool_use_id": "toolu_fake_2"}
-[ 34 +   0.01s] signal_monitor     skill_loaded  {"skill": "scm-reading-notices", "phase": "challenge_reply", "tool_use_id": "toolu_fake_2"}
-[ 35 +   0.01s] signal_monitor     tool_call  read_notice {"event_id": "EVT-028"}
-[ 36 +   0.01s] signal_monitor     tool_result  read_notice
+  "challenged_message_id": "run-8479a ...[2015 more chars]
+[ 33 +   0.01s] signal_monitor     session_context  {"phase": "challenge_reply", "source": "ClaudeSDKClient.get_context_usage()", "instruction_files": [{"path": "agent_workspace/CLAUDE.md", "type": "Project", "tokens": 0, "inside_workspace": true}], "skills_in_context": ["scm-reading-notices", "scm-resolving-references", "scm-grounding-delay", "scm-escalation-policy"], "skills_discovered": 6}
+[ 34 +   0.01s] signal_monitor     session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__read_notice', 'mcp__scm__resolve_entity', 'mcp__scm__lookup_order_supplier', 'mcp__scm__lookup_shipment_supplier', 'mcp__scm__lookup_sku_primary_supplier', 'mcp__scm__lookup_supplier_port', 'mcp__scm__find_affected_orders', 'mcp__scm__duration_to_days', 'mcp__scm__sum_durations', 'mcp__scm__days_between', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
+[ 35 +   0.01s] signal_monitor     skill_requested  {"skill": "scm-reading-notices", "phase": "challenge_reply", "tool_use_id": "toolu_fake_1"}
+[ 36 +   0.01s] signal_monitor     skill_loaded  {"skill": "scm-reading-notices", "phase": "challenge_reply", "tool_use_id": "toolu_fake_1", "response_sha256": "bd6a84bc958ba2c0743196be19fdf353be2b076b1cc96adc2f3309a77bcddc25", "response_chars": 3412, "response_text": null, "skill_file_sha256": "bd6a84bc958ba2c0743196be19fdf353be2b076b1cc96adc2f3309a77bcddc25", "skill_file_bytes": 3412}
+[ 37 +   0.01s] signal_monitor     skill_requested  {"skill": "scm-reading-notices", "phase": "challenge_reply", "tool_use_id": "toolu_fake_2"}
+[ 38 +   0.01s] signal_monitor     skill_loaded  {"skill": "scm-reading-notices", "phase": "challenge_reply", "tool_use_id": "toolu_fake_2", "response_sha256": "bd6a84bc958ba2c0743196be19fdf353be2b076b1cc96adc2f3309a77bcddc25", "response_chars": 3412, "response_text": null, "skill_file_sha256": "bd6a84bc958ba2c0743196be19fdf353be2b076b1cc96adc2f3309a77bcddc25", "skill_file_bytes": 3412}
+[ 39 +   0.01s] signal_monitor     tool_call  read_notice {"event_id": "EVT-028"}
+[ 40 +   0.01s] signal_monitor     tool_result  read_notice
       -> {"ok": true, "tool": "read_notice", "evidence_id": "ev-0004", "result": {"event_id": "EVT-028", "event_date": "2026-11-29", "source": "logistics_provider_alert", "notice_text": "MEMO JF-3718\nTo: Supply planning\nFrom: Logistics Control Tower\nDate: 29 November 2026\n\nHauliers across the Middle East region have been on strike since 28 November. Around 869 trucks are reported stranded.\n\nThe current ETA of open orders with any supplier based in the Middle East region moves out by four days. This situation was first reported on 28 November. Suppliers in South Asia are not affected. The previou ...[103 more chars]
-[ 37 +   0.01s] signal_monitor     tool_call  resolve_entity {"name": "Middle East"}
-[ 38 +   0.01s] signal_monitor     tool_result  resolve_entity
-      -> {"ok": true, "tool": "resolve_entity", "evidence_id": "ev-0005", "result": {"query": "Middle East", "status": "matched", "entity_type": "region", "entity_id": "Middle East", "name": "Middle East", "candidates": [], "similar_names": []}}
-[ 39 +   0.01s] signal_monitor     skill_requested  {"skill": "scm-grounding-delay", "phase": "challenge_reply", "tool_use_id": "toolu_fake_5"}
-[ 40 +   0.01s] signal_monitor     skill_loaded  {"skill": "scm-grounding-delay", "phase": "challenge_reply", "tool_use_id": "toolu_fake_5"}
-[ 41 +   0.01s] signal_monitor     tool_call  find_affected_orders {"entity_type": "region", "entity_id": "Middle East"}
-[ 42 +   0.01s] signal_monitor     tool_result  find_affected_orders
+[ 41 +   0.01s] signal_monitor     tool_call  resolve_entity {"name": "Middle East"}
+[ 42 +   0.01s] signal_monitor     tool_result  resolve_entity
+      -> {"ok": true, "tool": "resolve_entity", "evidence_id": "ev-0005", "result": {"query": "Middle East", "status": "matched", "entity_type": "region", "entity_id": "Middle East", "name": "Middle East", "match_kind": "place", "candidates": [], "similar_names": []}}
+[ 43 +   0.01s] signal_monitor     skill_requested  {"skill": "scm-grounding-delay", "phase": "challenge_reply", "tool_use_id": "toolu_fake_5"}
+[ 44 +   0.01s] signal_monitor     skill_loaded  {"skill": "scm-grounding-delay", "phase": "challenge_reply", "tool_use_id": "toolu_fake_5", "response_sha256": "2e97cbe5d0e20b2901dce8f3c8084f56f6cda4802f8e65fa39f8523c69f6e551", "response_chars": 4972, "response_text": null, "skill_file_sha256": "2e97cbe5d0e20b2901dce8f3c8084f56f6cda4802f8e65fa39f8523c69f6e551", "skill_file_bytes": 4972}
+[ 45 +   0.01s] signal_monitor     tool_call  find_affected_orders {"entity_type": "region", "entity_id": "Middle East"}
+[ 46 +   0.01s] signal_monitor     tool_result  find_affected_orders
       -> {"ok": true, "tool": "find_affected_orders", "evidence_id": "ev-0006", "result": {"entity_type": "region", "entity_id": "Middle East", "suppliers_in_scope": ["SUP-062"], "orders": []}}
-[ 43 +   0.01s] signal_monitor     assistant
+[ 47 +   0.01s] signal_monitor     assistant
       calls Skill {"skill": "scm-reading-notices"}
       calls Skill {"skill": "scm-reading-notices"}
       calls read_notice {"event_id": "EVT-028"}
@@ -98,45 +102,46 @@ Hand-off message (validated):
       calls Skill {"skill": "scm-grounding-delay"}
       calls find_affected_orders {"entity_type": "region", "entity_id": "Middle East"}
       says: [fake challenge_reply model] done
-[ 44 +   0.01s] signal_monitor     agent_end  result=success turns=7 tool_calls=3 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.002s
-[ 45 +   0.01s] validator          skill_check  {"of_agent": "signal_monitor", "phase": "challenge_reply", "required": ["scm-reading-notices"], "loaded": ["scm-reading-notices", "scm-reading-notices", "scm-grounding-delay"], "missing": [], "passed": true}
-[ 46 +   0.01s] signal_monitor     handoff  signal_monitor -> risk_assessor  [challenge_reply] status=None
+[ 48 +   0.01s] signal_monitor     agent_end  result=success turns=7 tool_calls=3 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.002s
+[ 49 +   0.01s] validator          skill_check  {"of_agent": "signal_monitor", "phase": "challenge_reply", "required": ["scm-reading-notices"], "loaded": ["scm-reading-notices", "scm-reading-notices", "scm-grounding-delay"], "missing": [], "passed": true}
+[ 50 +   0.01s] signal_monitor     handoff  signal_monitor -> risk_assessor  [challenge_reply] status=None
       {"stance": "revise", "reply": "Agreed: that figure is an earlier incident. Hand-off revised.", "signal": {"status": "ok", "escalation": null, "event_id": "EVT-028", "entity": {"name_as_written": "Middle East", "entity_type": "region", "entity_id": "Middle East", "reference": null, "evidence_id": "ev-0005"}, "delay": {"delay_days": 4, "quote": "four days", "basis": "stated_days", "evidence_id": null, "other_durations": [{"quote": "85 days", "role": "unrelated", "note": ""}]}, "affected_orders": [], "orders_evidence_id": "ev-0006", "summary": "fake"}}
-[ 47 +   0.01s] signal_monitor     handoff  signal_monitor -> risk_assessor  [signal] status=ok
+[ 51 +   0.01s] signal_monitor     handoff  signal_monitor -> risk_assessor  [signal] status=ok
       {"status": "ok", "escalation": null, "event_id": "EVT-028", "entity": {"name_as_written": "Middle East", "entity_type": "region", "entity_id": "Middle East", "reference": null, "evidence_id": "ev-0005"}, "delay": {"delay_days": 4, "quote": "four days", "basis": "stated_days", "evidence_id": null, "other_durations": [{"quote": "85 days", "role": "unrelated", "note": ""}]}, "affected_orders": [], "orders_evidence_id": "ev-0006", "summary": "fake"}
-[ 48 +   0.01s] validator          validation  stage=signal round=0 passed=True
-[ 49 +   0.01s] risk_assessor      agent_start  model=claude-opus-5-5 phase=main tools=['assess_order_risk', 'get_stock_position']
+[ 52 +   0.01s] validator          validation  stage=signal round=0 passed=True
+[ 53 +   0.01s] risk_assessor      agent_start  model=claude-opus-5-5 phase=main tools=['assess_order_risk', 'get_stock_position']
       prompt: You challenged the Signal Monitor's reading. Its reply and the signal as it now stands are below. If the reply settles your objection, assess every order. If it does not, challenge again: the case will then go to a human with both positions.
 
 Hand-off message (validated):
 {
- "schema_version": "2.0",
- "run_id": "run-ed2a6f7bed22",
- "message_id": "run-ed2a6f7bed22:05:signal",
+ "schema_version": "2.1",
+ "run_id": "run-8479affcb96c",
+ "message_id": "run-8479affcb96c:05:signal",
  "sender": "signal_monitor",
  "receiver": "risk_assessor",
- "sent_at": "2026-12-08T06:47:28+00:00",
+ "sent_at": "2026-12-08T07:39:50+00:00",
  "kind": "signal",
  "payload": {
   "status": "ok",
   "escalation": null,
   "event_id": "EVT-028",
   "entity": {
-   "name_as ...[3508 more chars]
-[ 50 +   0.01s] risk_assessor      session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__assess_order_risk', 'mcp__scm__get_stock_position', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
-[ 51 +   0.01s] risk_assessor      skill_requested  {"skill": "scm-assessing-risk", "phase": "main", "tool_use_id": "toolu_fake_1"}
-[ 52 +   0.01s] risk_assessor      skill_loaded  {"skill": "scm-assessing-risk", "phase": "main", "tool_use_id": "toolu_fake_1"}
-[ 53 +   0.01s] risk_assessor      assistant
+   "name_as ...[3562 more chars]
+[ 54 +   0.01s] risk_assessor      session_context  {"phase": "main", "source": "ClaudeSDKClient.get_context_usage()", "instruction_files": [{"path": "agent_workspace/CLAUDE.md", "type": "Project", "tokens": 0, "inside_workspace": true}], "skills_in_context": ["scm-assessing-risk", "scm-escalation-policy"], "skills_discovered": 6}
+[ 55 +   0.01s] risk_assessor      session_init  model=claude-opus-5-5 tools_loaded=['Skill', 'mcp__scm__assess_order_risk', 'mcp__scm__get_stock_position', 'StructuredOutput'] mcp=[{'name': 'scm', 'status': 'connected'}]
+[ 56 +   0.01s] risk_assessor      skill_requested  {"skill": "scm-assessing-risk", "phase": "main", "tool_use_id": "toolu_fake_1"}
+[ 57 +   0.01s] risk_assessor      skill_loaded  {"skill": "scm-assessing-risk", "phase": "main", "tool_use_id": "toolu_fake_1", "response_sha256": "924aa2288ac1f06065912f8abf235528f9a84f9f2f106ac6709340f0bcc2f175", "response_chars": 3711, "response_text": null, "skill_file_sha256": "924aa2288ac1f06065912f8abf235528f9a84f9f2f106ac6709340f0bcc2f175", "skill_file_bytes": 3711}
+[ 58 +   0.01s] risk_assessor      assistant
       calls Skill {"skill": "scm-assessing-risk"}
       says: [fake risk model] done
-[ 54 +   0.01s] risk_assessor      agent_end  result=success turns=2 tool_calls=0 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.001s
-[ 55 +   0.01s] validator          skill_check  {"of_agent": "risk_assessor", "phase": "main", "required": ["scm-assessing-risk"], "loaded": ["scm-assessing-risk"], "missing": [], "passed": true}
-[ 56 +   0.01s] risk_assessor      handoff  risk_assessor -> orchestrator  [risk] status=ok
+[ 59 +   0.01s] risk_assessor      agent_end  result=success turns=2 tool_calls=0 in=100 out=20 cache_read=0 cache_write=0 cost=$0.01 wall=0.0s
+[ 60 +   0.01s] validator          skill_check  {"of_agent": "risk_assessor", "phase": "main", "required": ["scm-assessing-risk"], "loaded": ["scm-assessing-risk"], "missing": [], "passed": true}
+[ 61 +   0.01s] risk_assessor      handoff  risk_assessor -> orchestrator  [risk] status=ok
       {"status": "ok", "escalation": null, "challenge": null, "scope": {"entity_type": "region", "entity_id": "Middle East", "delay_days": 4}, "assessments": [], "summary": "fake"}
-[ 57 +   0.01s] validator          validation  stage=risk round=0 passed=True
-[ 58 +   0.01s] orchestrator       route  {"decision": "skip mitigation_planner", "reason": "no open order is exposed: nothing to plan"}
-[ 59 +   0.01s] orchestrator       run_end
+[ 62 +   0.01s] validator          validation  stage=risk round=0 passed=True
+[ 63 +   0.01s] orchestrator       route  {"decision": "skip mitigation_planner", "reason": "no open order is exposed: nothing to plan"}
+[ 64 +   0.01s] orchestrator       run_end
       outcome=no_exposure proposed=no_exposure escalation=null
       entity=region:Middle East delay=4 affected=[] at_risk=[]
       actions=[]
-      cost=$0.04 wall=0.009s
+      cost=$0.04 wall=0.01s

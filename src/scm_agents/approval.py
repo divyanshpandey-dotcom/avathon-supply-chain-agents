@@ -39,7 +39,7 @@ from typing import Any, Callable
 from claude_agent_sdk.types import PermissionResultAllow, PermissionResultDeny, ToolPermissionContext
 
 from scm_agents.config import AUTO_APPROVAL_RULE, HUMAN, SCRIPTED_POLICY, SYSTEM
-from scm_agents.memory import MemoryWriteRefused
+from scm_agents.memory import HUMAN_REVIEWER_ID, MemoryWriteRefused
 from scm_agents.toolbox import PROPOSE_PLAN, SUBMIT_ACTION, Toolbox, bare_name
 from scm_agents.trace import TraceWriter
 
@@ -112,7 +112,7 @@ class ApprovalGate:
                 choice = await self._ask(po, proposed, options, packet)
                 decision = {**base, **choice}
                 if choice["decided_by"] == "human":
-                    decision["reviewer"] = "human:terminal"
+                    decision["reviewer"] = HUMAN_REVIEWER_ID
             else:
                 decision = {**base, **self._scripted(proposed, options),
                             "decided_by": "scripted_policy",

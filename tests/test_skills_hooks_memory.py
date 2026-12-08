@@ -10,6 +10,7 @@ not something these tests can show.
 from __future__ import annotations
 
 import dataclasses
+import hashlib
 import json
 import re
 import sqlite3
@@ -19,6 +20,7 @@ import pytest
 
 from _support import costly, direct, events, honest, pick, reading, run, scenario_for
 from eval.scorer import load_key
+from scm.tools import company_core
 from scm_agents import memory, prompts, skills, testing, validator
 from scm_agents.config import AGENT_WORKSPACE, PROJECT_ROOT, RunConfig, load_config
 from scm_agents.memory import MemoryStore, MemoryWriteRefused
@@ -184,15 +186,15 @@ def test_isolation_preflight_fails_closed(tmp_path, cfg, key, monkeypatch):
 
     workspace = tmp_path / "outer" / "inner" / "agent_workspace"
     (workspace / ".claude" / "skills").mkdir(parents=True)
-    problems = skills.isolation_problems(workspace)
+    problems = skills.isolation_problems(workspace, home=tmp_path / 'nobody')
     assert any("CLAUDE.md" in p for p in problems) and any("missing" in p for p in problems)
     for name in skills.ALL_SKILLS:
         (workspace / ".claude" / "skills" / name).mkdir()
         (workspace / ".claude" / "skills" / name / "SKILL.md").write_text("---\nname: x\n---\n")
     (workspace / "CLAUDE.md").write_text("conventions")
-    assert skills.isolation_problems(workspace) == []
+    assert skills.isolation_problems(workspace, home=tmp_path / 'nobody') == []
     (tmp_path / "outer" / "CLAUDE.md").write_text("someone else's instructions")
-    problems = skills.isolation_problems(workspace)
+    problems = skills.isolation_problems(workspace, home=tmp_path / 'nobody')
     assert len(problems) == 1 and "would be loaded into every agent session" in problems[0]
 
     # a session refuses to start rather than run with foreign instructions
@@ -208,39 +210,152 @@ def test_skill_tool_input_is_read_under_any_documented_key():
     assert skill_name(None) == "" and skill_name({}) == ""
 
 
-def _split_shingles(split: str, n: int = 4) -> Counter:
-    db = load_config(split=split).database
-    conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
-    counts: Counter = Counter()
-    for (text,) in conn.execute("SELECT notice_text FROM disruption_events"):
-        words = re.findall(r"[a-z]+", text.lower())
-        counts.update({" ".join(words[i:i + n]) for i in range(len(words) - n + 1)})
-    conn.close()
-    return counts
+def _database(split: str) -> sqlite3.Connection:
+    return sqlite3.connect(f"file:{load_config(split=split).database}?mode=ro", uri=True)
 
 
-def test_nothing_the_agents_read_carries_wording_only_the_heldout_split_uses():
-    """Held-out-only phrasing = a four-word run found in at least two held-out
-    notices and in no dev notice. None may appear in a prompt, a skill, a
-    tool description or the workspace conventions. (The failure message
-    gives a count, never the phrases.)"""
-    dev, heldout = _split_shingles("dev"), _split_shingles("heldout")
-    only = {s for s, n in heldout.items() if n >= 2 and s not in dev}
-    assert only, "the held-out split is expected to have phrasing of its own"
-    texts = [(AGENT_WORKSPACE / "CLAUDE.md").read_text(encoding="utf-8")]
-    texts += [skills.skill_file(n).read_text(encoding="utf-8") for n in skills.ALL_SKILLS]
-    texts += [v for k, v in vars(prompts).items() if isinstance(v, str) and k.isupper()]
-    texts += [spec.description + json.dumps(spec.input_schema) for spec in TOOL_SPECS.values()]
-    # all code except the notice generator itself, which has to contain the templates
-    texts += [p.read_text(encoding="utf-8") for p in (PROJECT_ROOT / "src").rglob("*.py")
-              if "scm_datagen" not in p.parts]
-    texts += [p.read_text(encoding="utf-8") for folder in ("tests", "eval")
-              for p in (PROJECT_ROOT / folder).glob("*.py")]
-    leaked = 0
-    for text in texts:
-        words = re.findall(r"[a-z]+", text.lower())
-        leaked += len({" ".join(words[i:i + 4]) for i in range(len(words) - 3)} & only)
-    assert leaked == 0, f"{leaked} held-out-only four-word runs appear in agent-visible text"
+def _notices(split: str) -> list[str]:
+    conn = _database(split)
+    try:
+        return [text for (text,) in conn.execute("SELECT notice_text FROM disruption_events")]
+    finally:
+        conn.close()
+
+
+def _word_runs(text: str, n: int) -> dict[str, int]:
+    """Every run of ``n`` words in ``text`` -> the line its first word is on."""
+    words = [(m.group().lower(), text.count("\n", 0, m.start()) + 1)
+             for m in re.finditer(r"[A-Za-z]+", text)]
+    runs: dict[str, int] = {}
+    for i in range(len(words) - n + 1):
+        runs.setdefault(" ".join(w for w, _ in words[i:i + n]), words[i][1])
+    return runs
+
+
+#: Length of a word run that counts as held-out wording when it occurs in a
+#: SINGLE held-out notice. Runs shared by two or more held-out notices (a
+#: template) are caught from four words on; for a single notice four- and
+#: five-word runs of ordinary English collide with prose by chance, so the
+#: bar is six.
+SINGLE_NOTICE_RUN = 6
+_ID = re.compile(r"\b[A-Z]{2,4}-\d{2,}\b")
+
+
+def _heldout_only_wording() -> dict[int, set[str]]:
+    """``{run length: runs}`` that occur in held-out notices and in no dev
+    notice: four-word runs shared by at least two held-out notices, and
+    ``SINGLE_NOTICE_RUN``-word runs of any one held-out notice."""
+    dev, heldout = _notices("dev"), _notices("heldout")
+    wording: dict[int, set[str]] = {}
+    for n, at_least in ((4, 2), (SINGLE_NOTICE_RUN, 1)):
+        counts = Counter(run for text in heldout for run in _word_runs(text, n))
+        in_dev = {run for text in dev for run in _word_runs(text, n)}
+        wording[n] = {run for run, k in counts.items() if k >= at_least} - in_dev
+    return wording
+
+
+def _heldout_only_names_and_ids() -> tuple[set[str], set[str]]:
+    """Supplier names (as word runs, legal form aside) and record ids that
+    exist in the held-out database or notices and nowhere in dev's."""
+    def names_and_ids(split: str) -> tuple[set[str], set[str]]:
+        conn = _database(split)
+        try:
+            names = {" ".join(company_core(name)) for (name,) in conn.execute(
+                "SELECT name FROM suppliers")}
+            ids = {str(value) for table, column in (
+                ("suppliers", "supplier_id"), ("skus", "sku_id"), ("purchase_orders", "po_id"),
+                ("shipments", "shipment_id"), ("disruption_events", "event_id"))
+                for (value,) in conn.execute(f"SELECT {column} FROM {table}")}
+        finally:
+            conn.close()
+        for text in _notices(split):
+            ids |= set(_ID.findall(text))
+        return names, ids
+    (dev_names, dev_ids), (held_names, held_ids) = names_and_ids("dev"), names_and_ids("heldout")
+    return {n for n in held_names - dev_names if " " in n}, held_ids - dev_ids
+
+
+def _guarded_files() -> dict[str, str]:
+    """Everything a model, a developer iterating on prompts, or a reader of
+    the documentation sees: the workspace, all code but the notice generator
+    (which has to contain the templates), the tests, the evaluation code, the
+    README and the data card. NOT the held-out answer key and wording notes
+    (``eval/keys/heldout/``), which are the scorer's side."""
+    files: dict[str, str] = {}
+    paths = [p for p in AGENT_WORKSPACE.rglob("*") if p.is_file()]
+    paths += [p for p in (PROJECT_ROOT / "src").rglob("*.py") if "scm_datagen" not in p.parts]
+    paths += [p for folder in ("tests", "eval") for p in (PROJECT_ROOT / folder).glob("*.py")]
+    paths += [PROJECT_ROOT / "README.md", PROJECT_ROOT / "data" / "DATA_CARD.md"]
+    for path in paths:
+        files[path.relative_to(PROJECT_ROOT).as_posix()] = path.read_text(encoding="utf-8")
+    # what the SDK is handed at run time, as built (not only as written)
+    files["<prompts>"] = "\n".join(v for k, v in vars(prompts).items()
+                                   if isinstance(v, str) and k.isupper())
+    files["<tool specs>"] = "\n".join(spec.description + json.dumps(spec.input_schema)
+                                      for spec in TOOL_SPECS.values())
+    return files
+
+
+def _fingerprint(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
+def heldout_leaks() -> list[str]:
+    """``file:line kind sha256-prefix`` for every held-out-only run, supplier
+    name or id found in a guarded file. Never the content itself."""
+    wording = _heldout_only_wording()
+    names, ids = _heldout_only_names_and_ids()
+    assert wording[4], "the held-out split is expected to have phrasing of its own"
+    by_length = {n: {name for name in names if len(name.split()) == n}
+                 for n in {len(name.split()) for name in names}}
+    leaks = []
+    for file, text in sorted(_guarded_files().items()):
+        for n, runs in wording.items():
+            leaks += [f"{file}:{line} {n}-word run {_fingerprint(run)}"
+                      for run, line in _word_runs(text, n).items() if run in runs]
+        folded = re.sub(r"[.&]", lambda m: "" if m.group() == "." else " and ", text)
+        for n, wanted in by_length.items():
+            leaks += [f"{file}:{line} supplier name {_fingerprint(run)}"
+                      for run, line in _word_runs(folded, n).items() if run in wanted]
+        leaks += [f"{file}:{text.count(chr(10), 0, m.start()) + 1} record id "
+                  f"{_fingerprint(m.group())}" for m in _ID.finditer(text) if m.group() in ids]
+    return leaks
+
+
+def test_nothing_outside_the_scorer_carries_heldout_wording_names_or_ids():
+    """Held-out discipline, as far as plain code can hold it. No prompt,
+    skill, tool description, workspace file, source file, test, evaluation
+    script, the README or the data card may contain
+
+    * a four-word run found in two or more held-out notices and in no dev
+      notice (template wording), or a six-word run of any single held-out
+      notice that no dev notice has;
+    * the name of a supplier that exists only in the held-out master data;
+    * a record id (PO, SKU, shipment, supplier, event) that exists only in
+      the held-out data.
+
+    A failure names file, line and a hash of the offending text, never the
+    text. What this cannot catch: a paraphrase, a single distinctive word, a
+    name of one word, or an idea taken from a held-out notice."""
+    leaks = heldout_leaks()
+    assert not leaks, f"{len(leaks)} held-out-only items in guarded files:\n" + "\n".join(leaks)
+
+
+def test_the_heldout_guard_notices_a_planted_leak(monkeypatch, tmp_path):
+    """The guard is only worth its name if it fires. A phrase and a supplier
+    name are planted (synthetic, not from the held-out data) and must be
+    reported by location and hash, without the text."""
+    import test_skills_hooks_memory as this
+    monkeypatch.setattr(this, "_heldout_only_wording", lambda: {
+        4: {"zzyzx quartz flange embargo"}, SINGLE_NOTICE_RUN: set()})
+    monkeypatch.setattr(this, "_heldout_only_names_and_ids",
+                        lambda: ({"zzyzx quartz"}, {"PO-99999"}))
+    monkeypatch.setattr(this, "_guarded_files", lambda: {
+        "README.md": "clean line\nthe Zzyzx Quartz flange embargo, see PO-99999\n"})
+    leaks = this.heldout_leaks()
+    assert [leak.rsplit(" ", 1)[0] for leak in leaks] == [
+        "README.md:2 4-word run", "README.md:2 supplier name", "README.md:2 record id"]
+    assert not any("zzyzx" in leak.lower() or "99999" in leak for leak in leaks)
 
 
 # ======================================================================= hooks

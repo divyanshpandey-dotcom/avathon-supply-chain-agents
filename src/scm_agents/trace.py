@@ -5,10 +5,16 @@ Event types:
 
 ``run_start`` / ``run_end``, ``agent_start`` / ``agent_end`` (usage, cost,
 latency, skills loaded), ``session_init`` (tools, skills and model the SDK
-actually loaded), ``assistant`` (text and tool-use blocks from the message
+actually loaded, credential source), ``session_context`` (per session,
+before the first model turn: the instruction files and skills the CLI reports
+in the model's context), ``isolation`` (once per run: credential source, the
+skills / plugins / slash commands / agents / output style the CLI lists, the
+instruction files it loaded, and whether the isolation check passed),
+``assistant`` (text and tool-use blocks from the message
 stream), ``tool_call`` / ``tool_result`` / ``tool_failure`` / ``tool_denied``
 (SDK hooks), ``skill_requested`` / ``skill_loaded`` (hooks: which agent
-loaded which skill, when), ``skill_check`` (required skills vs loaded, per
+loaded which skill, when, hash / length / short text of the Skill tool's
+response and the hash of the SKILL.md on disk), ``skill_check`` (required skills vs loaded, per
 hand-off), ``handoff`` (an ``AgentMessage`` envelope of any kind: signal,
 risk, plan, commit, challenge, challenge_reply, revision_request),
 ``schema_error``, ``retry`` (transport fault or timeout), ``validation``

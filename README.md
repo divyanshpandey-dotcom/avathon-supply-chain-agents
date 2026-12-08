@@ -27,17 +27,32 @@ Every number in this file is labelled **measured** (with the command that prints
 
 | Claim | Status |
 |---|---|
-| Wiring: sessions, role tools, skills, hooks, typed hand-offs, validator, revision loop, challenge loop, checkpoint, memory, trace | **measured offline**: 337 tests pass (`.venv/bin/python -m pytest -q`, 2026-12-08), with a fake SDK playing scripted models |
+| Wiring: sessions, role tools, skills, hooks, typed hand-offs, validator, revision loop, challenge loop, checkpoint, memory, trace, session isolation | **measured offline**: 393 tests pass (`.venv/bin/python -m pytest -q`, 2026-12-08), with a fake SDK playing scripted models |
 | What plain code catches and what it cannot | **measured offline**: fault injection on dev (below) |
 | Scorer and tools are consistent with the answer key | **measured offline**: oracle 40/40 on dev |
-| How well the agents read notices; whether a model loads its skills unprompted; whether the Risk Assessor notices a misread signal; cost and latency of the current design | **not yet measured.** No model has been run on the current code (message schema 2.0, generator 2.2 data). |
+| The pipeline completes with a real model; the model loads its skills without being forced; what a live session lists and loads | **measured, smoke test only**: eight single-scenario runs of `agents` on dev (below) |
+| How well the agents read notices (any accuracy figure); how often the Risk Assessor challenges and whether its challenges help; cost and latency over the dev set | **not yet measured.** No dev evaluation has been run. |
+| `hybrid` and `single_llm` | **not yet measured.** Neither has ever been run with a model. |
 | Any held-out result of an LLM system | **not yet measured.** No LLM system has ever been run on `heldout`. |
 
-Two live runs were made on 2026-12-08 on an **earlier version** (message schema 1.1, generator
-2.1 notices, no skills, no second reader). Their traces and outputs are kept, unedited except
-that absolute paths were removed, in `results/legacy_schema_1.1/`. They predate the current
-schema and dataset and are **not** evidence about the current system; they are the source of
-the timing figures used to derive the session timeout (see "Cost and latency").
+**Live runs so far (2026-12-08, model `claude-opus-5-5`, scripted approval policy, memory off).**
+This is a smoke test of selected scenarios, **not an evaluation**: the scenarios were picked by
+hand to exercise different paths, each was run once, and five scenarios cannot support an
+accuracy figure.
+
+| Runs | Code | Result (measured) | Source |
+|---|---|---|---|
+| `SCN-001`, `SCN-007`, `SCN-014`, `SCN-021`, `SCN-028`, one run each | schema 2.0, before the fixes of the second review | each ended on the outcome the dev key expects (mitigate, no_exposure, escalate, monitor, no_exposure); 11 sessions; no revision, no challenge, no denied tool call; SDK-reported cost $0.97 and 142.6 s in total (derived: sum of the five `run_end` events) | `results/traces/dev-SCN-001-agents-20261208T065442520.jsonl`, `results/traces/dev-SCN-007-agents-20261208T065553476.jsonl`, `results/traces/dev-SCN-014-agents-20261208T065411609.jsonl`, `results/traces/dev-SCN-021-agents-20261208T065614693.jsonl`, `results/traces/dev-SCN-028-agents-20261208T065634155.jsonl` |
+| the four of those that were scored together (`SCN-001`, `007`, `021`, `028`) | same runs | outcome 4/4, $0.84, 128.9 s | `results/eval/agents_dev_partial.json` (a partial score file of four selected scenarios, kept because it is cited; not a dev result) |
+| `SCN-001`, `SCN-014`, `SCN-028`, one run each | current code (schema 2.1) | mitigate / escalate / no_exposure, as the dev key expects; 7 sessions; no revision, no challenge, no denied tool call; $0.65 and 108.6 s in total (derived: sum of the three `run_end` events: $0.4499 + $0.0829 + $0.1155; 75.3 + 14.9 + 18.4 s) | `results/traces/dev-SCN-001-agents-20261208T073509281.jsonl`, `results/traces/dev-SCN-014-agents-20261208T073726312.jsonl`, `results/traces/dev-SCN-028-agents-20261208T074016248.jsonl` |
+
+What these runs do not show: the Risk Assessor never challenged in them, so its only distinct decision, whether to challenge, is unexercised with a real model; and no
+validator finding occurred, so the revision loop is also unexercised live.
+
+Two further live runs were made on an **earlier version** (message schema 1.1, generator 2.1
+notices, no skills, no second reader). Their traces and outputs are kept, unedited except that
+absolute paths were removed, in `results/legacy_schema_1.1/`. They are **not** evidence about
+the current system.
 
 ## Architecture
 
@@ -114,11 +129,12 @@ answer it, not to assume the answer. Three systems run behind one interface and 
 | System | What it is | What the comparison isolates |
 |---|---|---|
 | `agents` | three agents, second reader, feedback loops | - |
-| `hybrid` | Signal Monitor agent, then plain code for risk, plan and commit | whether agents after the first add anything beyond a second reading |
-| `single_llm` | one session with every tool and every skill; the same validator (through a `propose_plan` tool) and the same approval checkpoint stand before `submit_action` | whether separation helps once the single session gets the same checks |
+| `hybrid` | Signal Monitor agent, then plain code for risk, plan and commit. **It has no second read of the notice and no Planner**: two things are removed at once | only the two together: a gap to `agents` cannot be attributed to the second reading or to the later agents' judgement separately. The variant that would separate them (Signal Monitor + second reader, then code) does not exist; describing the existing one accurately was the cheaper fix and is what was done |
+| `single_llm` | one session with every tool and every skill; the same validator (through a `propose_plan` tool) and the same approval checkpoint stand before `submit_action` | whether separation helps once the single session gets the same checks (see "How comparable `single_llm` is" below) |
 
-All three are **not yet measured** with a model. What the design gives the multi-agent system
-that one session cannot have is structural, and is tested offline:
+`agents` has the smoke test above; `hybrid` and `single_llm` are **not yet measured** with a
+model, so no comparison exists yet. What the design gives the multi-agent system that one
+session cannot have is structural, and is tested offline:
 
 * a **second reader with a fresh context** (the Risk Assessor does not see the Signal Monitor's
   reasoning, only its claims and the notice). The readings plain code cannot fault are exactly
@@ -128,10 +144,35 @@ that one session cannot have is structural, and is tested offline:
 * **a place for code between steps**: validation happens on a hand-off, before the next agent
   spends tokens on it.
 
+**How comparable `single_llm` is.** Made equal: tools, skills, validator, checkpoint, model.
+Scaled to its work: its one session gets four times the per-session wall-clock limit (it does
+what `agents` does in four sessions on the success path), and it may declare 1 + 3 x
+`revision_rounds` times (one revision for each of the three stages `agents` can revise), where
+it used to get 2. A `challenge` it raises against its own reading ends the run as an escalation
+(`unresolved_challenge`); it used to end as `monitor` with no escalation. What remains unequal,
+by construction: it has no fresh-context second reader (it re-reads its own work); it sees
+every validator verdict as a tool result inside one context, where an agent gets a typed
+revision request in a new session; its tool-call cap is one figure sized for the whole job
+(the notice step's cap plus three per-order steps for the largest scope in the database)
+rather than one per stage; and the factor four is derived from the pipeline's shape, not from a measured
+run, because this system has never been run with a model.
+
 If the measurements show `hybrid` or `single_llm` matching `agents`, the honest conclusion will
-be that the Planner (or the split) is not earning its cost on this task. The Planner's choice
-is rule 8 of the data card, which code can compute; its distinct contribution is the
-justification and the approval brief a human reads.
+be that the split is not earning its cost on this task. Stated plainly, before any measurement:
+
+* **The Risk Assessor's only decision of its own is whether to challenge the signal.** Its
+  per-order risk figures come from `assess_order_risk`; code computes the same. Its challenge
+  rate and the value of its challenges are not yet measured.
+* **The Planner's choice is determined by a documented rule** (lowest total cost, ties by
+  earliest arrival: rule 8 in section 3 of `data/DATA_CARD.md`, given to the agents as
+  convention 7 of `agent_workspace/CLAUDE.md`), and when it picks otherwise the validator's
+  finding names the cheaper option, so the revision is dictated too. What is the Planner's own
+  is the justification and the approval brief a human reads.
+* **The second reader can make a correct signal worse.** If it raises a wrong challenge and the
+  Signal Monitor gives in, the revised signal replaces a correct one; if that revision is
+  grounded, plain code passes it. Nothing here measures how often that happens.
+* **Memory adds provenance and the carry-over of human decisions, not new resolving power.** A
+  recalled fact is never evidence; the entity must still resolve in the current run.
 
 ### 2. Why the Claude Agent SDK over the alternatives? What trade-offs were accepted?
 
@@ -139,8 +180,8 @@ The lead reason is three features the SDK provides natively and this system uses
 
 | Feature | What the SDK provides (source) | What this system does with it |
 |---|---|---|
-| **Skills** | `SKILL.md` files discovered from `<cwd>/.claude/skills/` when `setting_sources` includes `"project"`; `skills=[...]` restricts a session to named skills ("the model doesn't see unlisted skills and the Skill tool rejects them"); the body is loaded only when the model invokes the `Skill` tool. [Agent SDK: Skills](https://code.claude.com/docs/en/agent-sdk/skills) | Six skills hold the procedures. Each agent's session lists only its role's skills. System prompts stay short. |
-| **Hooks** | In-process callbacks on `PreToolUse`, `PostToolUse`, `PostToolUseFailure` and others; a `PreToolUse` hook can deny a call; deny takes precedence. [Agent SDK: Hooks](https://code.claude.com/docs/en/agent-sdk/hooks) | Enforcement (role tools, role skills, "skill before tool", tool-call cap) and the trace. |
+| **Skills** | `SKILL.md` files discovered from `<cwd>/.claude/skills/` when `setting_sources` includes `"project"`; `skills=[...]` restricts a session to named skills ("the model doesn't see unlisted skills and the Skill tool rejects them"); the body is loaded only when the model invokes the `Skill` tool. [Agent SDK: Skills](https://code.claude.com/docs/en/agent-sdk/skills) | Six skills hold the procedures. Each agent's session is given only its role's skills (what that does and does not hide is under "Session isolation"). System prompts stay short. |
+| **Hooks** | In-process callbacks on `PreToolUse`, `PostToolUse`, `PostToolUseFailure` and others; a `PreToolUse` hook can deny a call; deny takes precedence. [Agent SDK: Hooks](https://code.claude.com/docs/en/agent-sdk/hooks) | Enforcement (role tools, role skills, "skill before tool", call cap) and the trace. |
 | **Memory** | `CLAUDE.md` in the working directory is loaded as project instructions when `setting_sources` includes `"project"`. [Memory](https://code.claude.com/docs/en/memory), [Claude Code features in the SDK](https://code.claude.com/docs/en/agent-sdk/claude-code-features) | Standing business conventions live in `agent_workspace/CLAUDE.md`, shared by every agent. |
 
 Also used: in-process tools (`@tool` + `create_sdk_mcp_server`), `can_use_tool` as the human
@@ -156,7 +197,7 @@ box versus what I would have had to assemble:
   progressive loading, project instructions, structured final output, cost accounting.
 * *Not provided, built here:* everything **between** agents. The SDK has no graph, no shared
   state object and no typed hand-off. Sequencing, the message envelope, validation between
-  steps, the revision and challenge loops and retries are the 626 lines of Python in
+  steps, the revision and challenge loops and retries are the 628 lines of Python in
   `orchestrator.py`. Graph-oriented frameworks are organised around exactly
   that layer (nodes, edges, a persisted state), so there the orchestration would be declared
   rather than written, and the per-agent permission layer and skills would be the part to
@@ -199,9 +240,10 @@ planner gives the session that judges risk the ability to act on it.
 opinion; the validator is code. A separate "approver agent" would put a model where the brief
 asks for a human. A supervisor agent would add a model call to decide a fixed order.
 
-*An honest weak point.* The Planner's choice is determined by rule 8; no tool ranks the options
-for it any more, so the choice is its own, but code could make it. The `hybrid` system exists
-to measure whether the Planner earns its place.
+*An honest weak point.* The Planner's choice is determined by the best-option rule; no tool
+ranks the options for it, but code could make the choice, and the validator names the cheaper
+option when the Planner misses it. The `hybrid` system removes the Planner and the second
+reader together, so it can show whether the two are jointly worth their cost, not which one.
 
 ### 4. Where could the system fail silently, and how is that detected?
 
@@ -235,24 +277,33 @@ its role's tools; the built-in `Skill` tool and the SDK's structured-output tool
 the skills it has loaded. No other built-in tool is offered (`tools=["Skill"]`), so there is no
 file, shell or web access.
 
-**Session isolation.** Every session runs with `cwd=agent_workspace/`,
-`setting_sources=["project"]` (never `"user"`), `strict_mcp_config=True`, and an environment
-that disables auto memory and claude.ai connectors. The workspace's `settings.json` sets
-`autoMemoryEnabled: false` and `claudeMdExcludes` for instruction files outside the workspace.
-Before any session starts, `skills.isolation_problems()` checks that no directory above the
-workspace holds a `CLAUDE.md` or `AGENTS.md` (the `project` source loads those from parent
-directories) and that all skills are present; otherwise the run refuses to start (tested).
-Residual, stated: the CLI always reads `~/.claude.json` (the documentation says so), and
-whether a personal skill directory is walked is not something the allow-list depends on (an
-unlisted skill is not visible). Both are to be confirmed from the `session_init` event of the
-first live run, which records the tools and skills the SDK actually loaded.
+**Session isolation: what is enforced, how, and where the SDK stops.** Every session runs with
+`cwd=agent_workspace/`, `setting_sources=["project"]` (never `"user"`), `strict_mcp_config=True`
+and no plugins passed. Sources: the Claude Code documentation pages named below and the
+installed package (`claude-agent-sdk` 0.2.190, bundled CLI 2.1.337). "Measured" below means
+read from the `isolation` and `session_context` events of the three current-code live traces
+listed in the first section.
+
+| What | Mechanism and its source | Measured in a live session | Limit |
+|---|---|---|---|
+| Each role sees only its own skills | `ClaudeAgentOptions.skills=[the role's skills]`. [Agent SDK: Skills](https://code.claude.com/docs/en/agent-sdk/skills), "Allow only specific skills"; package: `_internal/transport/subprocess_cli.py::_apply_skills_defaults` | Before the first model turn the CLI's own context report (`ClaudeSDKClient.get_context_usage()`) lists exactly the role's skills as in context: 4 for the Signal Monitor, 2 for the Risk Assessor, 2 for the Planner, of 6 discovered | The `init` message still lists all six project skills in every session (the same page says it lists them whether or not they are in `skills`). The context report is the CLI describing itself; the raw prompt the model receives is not visible to the SDK. A call to a skill outside the role is in any case **denied at call time** by the `PreToolUse` hook |
+| The CLI's bundled skills stay out | `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1` in the session environment ([Environment variables](https://code.claude.com/docs/en/env-vars)) and its documented equivalent `disableBundledSkills: true` in the workspace `settings.json` | `init` lists 8 skills (the 6 of this project plus `design` and `doctor`), where it listed 27 before the switch (`results/traces/dev-SCN-028-agents-20261208T065634155.jsonl`) | `design` and `doctor` are still listed; no documented switch was found that removes them. They are not in the model's context per the context report, and the hook denies them |
+| Built-in plugins stay out | `enabledPlugins` with each built-in plugin id set to `false` in the workspace `settings.json` | `init` lists 1 plugin (`cc-plugin-privacy`), where it listed 5 | The documentation describes `enabledPlugins` for marketplace plugins; its effect on built-in ids is **observed, not documented**, and one built-in plugin stays listed although it is set to `false`. No supported switch was found for it |
+| Slash commands, built-in agents, output style | none | 44 slash commands, 6 built-in agents and output style `default` are listed in `init` | **Not removed.** The Python SDK documents no option for it. An agent has no tool that runs a slash command or starts a sub-agent (its only built-in tool is `Skill`, limited as above), so these are enforced at call time, not by visibility |
+| No instruction file from outside the workspace | `setting_sources=["project"]`; `claudeMdExcludes` in the workspace `settings.json` ([Memory](https://code.claude.com/docs/en/memory); patterns are matched against absolute paths); preflight `skills.isolation_problems()` (no `CLAUDE.md` / `AGENTS.md` above the workspace, and every user-level file `~/.claude/CLAUDE.md`, `~/.claude/rules/**` covered by a pattern). Then checked against what the CLI **reports it loaded**, before the first model turn of every session | the only instruction file loaded is `agent_workspace/CLAUDE.md` (900 tokens), on a machine that has a user-level `~/.claude/CLAUDE.md` | The Python SDK has no instructions-loaded hook (`HookEvent` in the package's `types.py`), so the check is a second, prompt-less connection per session; it took 1.1 to 1.3 s per session in the three traces and makes no model call. **If it reports any instruction file outside `agent_workspace/`, a skill in context that is not the role's, or cannot be made, the run fails** (`IsolationError`, an `isolation` event with `passed: false`, no model session) |
+| Credentials | `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` are removed from the environment the CLI inherits (the SDK's `env` option can override a variable but not delete one, package `subprocess_cli.py`, so they are removed from the parent's environment for the duration of the session and restored) unless the config file sets `use_api_key_from_env = true` | `apiKeySource` reported by `init` is `none` (the subscription login), with no variable removed because none was set | Which of the two variables the CLI would prefer is not stated in the documentation and was not tested. The trace records the source and the **names** of variables removed or passed, never a value |
+
+All of this is recorded once per run in the trace (`isolation` event: credential source, skills
+listed, skills not ours, plugins, slash commands, agents, output style, instruction files,
+skills in context) and per session (`session_context`). Residual, stated: the CLI always reads
+`~/.claude.json` (the documentation says so).
 
 ### Which hook does what
 
 | Hook | Enforcement | Observation |
 |---|---|---|
-| `PreToolUse` | denies a tool that is not the role's; denies a skill that is not the role's; denies a domain tool until the skill that governs it has been loaded in this session; denies everything past the tool-call cap | `tool_call`, `tool_denied`, `skill_requested` |
-| `PostToolUse` | - | `tool_result`; `skill_loaded` (who, which, when) |
+| `PreToolUse` | counts **every** call (tool, skill load, and calls it goes on to deny) against the session's call cap and denies everything past it; denies a tool that is not the role's; denies a skill that is not the role's; denies a domain tool until the skill that governs it has been loaded in this session | `tool_call`, `tool_denied`, `skill_requested` |
+| `PostToolUse` | - | `tool_result`; `skill_loaded` (who, which, when; SHA-256, length and, when short, the text of the Skill tool's response; SHA-256 of the `SKILL.md` on disk) |
 | `PostToolUseFailure` | - | `tool_failure` |
 | `can_use_tool` (permission callback) | the checkpoint for `submit_action`: refusal, auto-approval rule, human or scripted policy | `approval_request`, `approval_decision` |
 
@@ -262,6 +313,23 @@ authority for hand-offs**: hooks see tool calls, not the final message, and the 
 notes hooks may not fire when a session hits `max_turns`. Whether a required skill was loaded
 is therefore checked again by the orchestrator on every hand-off (`skill_check` event), with
 one retry and then escalation (`skill_not_loaded`).
+
+* **Call cap** = the role's tool-call cap + the number of skills the role can load (derived:
+  16 + 4 = 20 for the Signal Monitor). A session that reaches it ends as `step_cap`. Before,
+  skill loads and denied calls were not counted, and a session could make hundreds.
+* **Which tools are skill-gated:** every domain tool, now including `read_notice`
+  (`scm-reading-notices`) and `get_stock_position` (`scm-assessing-risk`). Not gated, on
+  purpose: `recall_confirmed_facts` (context only, never evidence; its two readers share no
+  skill) and `propose_plan` (a declaration to the validator, `single_llm` only).
+* **The toolbox checks the role itself.** `Toolbox.call` refuses a tool that is not one of the
+  current agent's (`... is not a tool of risk_assessor`), so the rule no longer rests only on
+  the session's tool list and the hook.
+* **What the trace can say about a skill load.** Observed live: the Skill tool's response to
+  the hook is an acknowledgement (`{"commandName": ..., "success": true}`, 54 to 59
+  characters), not the skill's text; the body reaches the model outside the hook's view. The
+  trace therefore records that response verbatim and the hash of the `SKILL.md` on disk at
+  that moment. That pins which file was loaded; it does not prove the model was shown exactly
+  those bytes.
 
 ### Memory
 
@@ -273,11 +341,14 @@ Two different things, kept apart:
    * *What is stored:* `alias_confirmation` (a human approved or replaced an action in a run
      whose notice wrote the entity as X, resolved to Y) and `reviewer_override` (a human
      replaced the proposed option for a SKU).
-   * *Who writes:* only the checkpoint, and only on a decision with `decided_by == "human"`.
-     A scripted policy, the auto-approval rule, a system refusal or an agent's own conclusion
-     is refused, and the refusal is traced.
+   * *Who writes:* only the checkpoint, and only on a decision with `decided_by == "human"`
+     whose reviewer is exactly `human:terminal`, the one reviewer identity this system has (a
+     prefix such as `humanoid-agent` used to pass). A scripted policy, the auto-approval rule,
+     a system refusal or an agent's own conclusion is refused, and the refusal is traced.
    * *Provenance:* every fact records who confirmed it, in which run, for which event, with
-     which decision, and when. A fact without complete provenance is not served.
+     which decision, and when. A fact whose provenance is incomplete, or whose `confirmed_by`
+     is not exactly that identity, is not served. The identity is a constant, not an
+     authenticated person: reviewer authentication is not built.
    * *Who reads:* the Signal Monitor and the Planner, through one tool,
      `recall_confirmed_facts`, when memory is on. The Risk Assessor never does (it is the
      independent reader).
@@ -289,6 +360,10 @@ Two different things, kept apart:
      restores the checked-in initial state (`memory/initial_facts.jsonl`, empty).
    * Every read and write is a trace event (`memory_read`, `memory_write`,
      `memory_write_refused`).
+
+**What memory adds, and what it does not.** Provenance, and the carry-over of a human's earlier
+decision as context for the next reader. It adds no resolving power: a recalled fact is never
+evidence and the entity must still resolve in the current run.
 
 **Why not the SDK's auto memory.** It is stored under the user's home directory
 (`~/.claude/projects/<project>/memory/`) and written by the model with file tools. That
@@ -303,123 +378,216 @@ The gate for such a change is the offline suite plus a dev evaluation of the aff
 `heldout` is not used for iteration. The skill directory can be versioned per release and the
 `session_init` event records which skills a run actually had.
 
-## Message schema (version 2.0)
+## Message schema (version 2.1)
 
 Defined in `src/scm_agents/schemas.py` (Pydantic, `extra="forbid"`). The **envelope** is
 written by code; the **payload** is the agent's structured output, checked against its JSON
-schema by the SDK and again by Pydantic. Examples below are real messages from the offline
-example traces (`results/traces/examples/`), shortened where marked.
+schema by the SDK and again by Pydantic.
 
+Every example below is copied whole, not shortened, from one of the three tracked example
+traces in `results/traces/examples/` (scripted models on the fake SDK, hence `"summary":
+"fake"`): `edge_path_SCN-028_scripted.jsonl` (`run-8479affcb96c`),
+`success_path_SCN-001_scripted.jsonl` (`run-397d9336a658`) and `revision_path_SCN-001_scripted.jsonl`
+(`run-a91005bc1a02`). The comment above each block names the model and the trace;
+`tests/test_recheck_findings.py` parses every block, validates it against that Pydantic model
+and checks that it occurs in that trace. (Regenerating the example traces gives new run ids,
+and that test then fails until the blocks are copied again.)
+
+**Envelope (`AgentMessage`)**, here carrying a `SignalPayload` (Signal Monitor -> Risk
+Assessor). This signal is *wrong on purpose*: it quotes an unrelated duration as the delay.
+Every field is grounded, so plain code passes it.
+
+<!-- example: AgentMessage from edge_path_SCN-028_scripted.jsonl -->
 ```json
-{ "schema_version": "2.0", "run_id": "run-173495980068",
-  "message_id": "run-173495980068:01:signal",
-  "sender": "signal_monitor", "receiver": "risk_assessor",
-  "sent_at": "2026-12-08T06:46:40+00:00", "kind": "signal", "payload": { } }
+{
+ "schema_version": "2.1",
+ "run_id": "run-8479affcb96c",
+ "message_id": "run-8479affcb96c:01:signal",
+ "sender": "signal_monitor",
+ "receiver": "risk_assessor",
+ "sent_at": "2026-12-08T07:39:50+00:00",
+ "kind": "signal",
+ "payload": {
+   "status": "ok",
+   "escalation": null,
+   "event_id": "EVT-028",
+   "entity": {"name_as_written": "Middle East", "entity_type": "region", "entity_id": "Middle East", "reference": null, "evidence_id": "ev-0002"},
+   "delay": {"delay_days": 85, "quote": "85 days", "basis": "stated_days", "evidence_id": null, "other_durations": [{"quote": "four days", "role": "unrelated", "note": ""}]},
+   "affected_orders": [],
+   "orders_evidence_id": "ev-0003",
+   "summary": "fake" } }
 ```
 
 `kind` is one of `signal`, `risk`, `plan`, `commit`, `challenge`, `challenge_reply`,
 `revision_request`. The run id is opaque (`run-<hex>`): it is shown to the models and reveals
 neither split nor scenario.
 
-**`SignalPayload`** (Signal Monitor -> Risk Assessor). This one is *wrong on purpose*: it
-quotes an unrelated duration as the delay. Every field is grounded, so plain code passes it.
+**`SignalPayload`**, the corrected signal of the same run:
 
+<!-- example: SignalPayload from edge_path_SCN-028_scripted.jsonl -->
 ```json
-{ "status": "ok", "event_id": "EVT-028",
-  "entity": { "name_as_written": "Middle East", "entity_type": "region",
-              "entity_id": "Middle East", "reference": null, "evidence_id": "ev-0002" },
-  "delay": { "delay_days": 85, "quote": "85 days", "basis": "stated_days", "evidence_id": null,
-             "other_durations": [ { "quote": "four days", "role": "unrelated", "note": "" } ] },
-  "affected_orders": [], "orders_evidence_id": "ev-0003", "summary": "..." }
+{
+ "status": "ok",
+ "escalation": null,
+ "event_id": "EVT-028",
+ "entity": {
+   "name_as_written": "Middle East",
+   "entity_type": "region",
+   "entity_id": "Middle East",
+   "reference": null,
+   "evidence_id": "ev-0005" },
+ "delay": {
+   "delay_days": 4,
+   "quote": "four days",
+   "basis": "stated_days",
+   "evidence_id": null,
+   "other_durations": [{"quote": "85 days", "role": "unrelated", "note": ""}] },
+ "affected_orders": [],
+ "orders_evidence_id": "ev-0006",
+ "summary": "fake" }
 ```
 
 `entity.reference` is `{"kind": "po_reference" | "shipment_reference" | "sku_primary_supplier"
 | "port_of_supplier", "value": "..."}` when the notice identifies the entity by a record instead
 of a name. `delay.basis` is `stated_days`, `stated_weeks`, `stated_hours`, `sum_of_durations`,
 `date_shift` or `corrected_figure`; every basis but the first and last needs the `evidence_id`
-of an arithmetic tool call. `other_durations[].role` is `superseded`, `unrelated` or
-`component`. `status: "escalate"` carries `escalation: {code, detail}` and no claims.
+of an arithmetic tool call. `other_durations[].role` is `superseded` (a figure the notice
+withdraws), `unrelated` (a duration about something else) or `equivalent` (the same delay
+restated in another unit, "two weeks (14 days)"; code checks that it converts to
+`delay_days`). `status: "escalate"` carries `escalation: {code, detail}` and no claims.
+Version 2.1 added `equivalent`; nothing else changed from 2.0.
 
 **`RiskPayload`** (Risk Assessor -> Mitigation Planner), here as a **challenge**:
 
+<!-- example: RiskPayload from edge_path_SCN-028_scripted.jsonl -->
 ```json
-{ "status": "challenge",
-  "challenge": { "code": "delay_figure_misread", "disputed": "delay",
-                 "detail": "that figure belongs to an earlier incident",
-                 "notice_quote": "The previous stoppage at this location, 85 days ago, was unrelated and caused no delays." },
-  "scope": { "entity_type": "region", "entity_id": "Middle East", "delay_days": 85 },
-  "assessments": [], "summary": "..." }
+{
+ "status": "challenge",
+ "escalation": null,
+ "challenge": {
+   "code": "delay_figure_misread",
+   "disputed": "delay",
+   "detail": "The quoted figure belongs to an earlier, unrelated incident; it is not the delay this notice announces.",
+   "notice_quote": "The previous stoppage at this location, 85 days ago, was unrelated and caused no delays." },
+ "scope": {"entity_type": "region", "entity_id": "Middle East", "delay_days": 85},
+ "assessments": [],
+ "summary": "The quoted figure belongs to an earlier, unrelated incident; it is not the delay this notice announces." }
 ```
 
-and as an assessment (`status: "ok"`, one entry per exposed order):
+and one entry of `assessments` when `status` is `"ok"` (**`RiskAssessment`**, one per exposed
+order):
 
+<!-- example: RiskAssessment from success_path_SCN-001_scripted.jsonl -->
 ```json
-{ "po_id": "PO-00389", "sku_id": "SKU-0146", "at_risk": true, "severity": "high",
-  "stockout_date": "2026-12-23", "new_eta": "2026-12-28", "days_short": 5, "spare_days": 0,
-  "evidence_id": "ev-0004",
-  "reasoning": "Stock of SKU-0146 runs out on 2026-12-23 and the delayed delivery lands on 2026-12-28: 5 days without stock." }
+{
+ "po_id": "PO-00389",
+ "sku_id": "SKU-0146",
+ "at_risk": true,
+ "severity": "high",
+ "stockout_date": "2026-12-23",
+ "new_eta": "2026-12-28",
+ "days_short": 5,
+ "spare_days": 0,
+ "evidence_id": "ev-0004",
+ "reasoning": "Stock of SKU-0146 runs out on 2026-12-23 and the delayed delivery lands on 2026-12-28: 5 days without stock." }
 ```
 
 **`ChallengePayload`** (Risk Assessor -> Signal Monitor; written by the orchestrator from the
 challenge above). `notice_quote` is checked to be in the notice.
 
+<!-- example: ChallengePayload from edge_path_SCN-028_scripted.jsonl -->
 ```json
-{ "event_id": "EVT-028", "challenged_message_id": "run-173495980068:01:signal",
-  "challenge": { "code": "delay_figure_misread", "disputed": "delay", "detail": "...",
-                 "notice_quote": "The previous stoppage at this location, 85 days ago, ..." },
-  "summary": "..." }
+{
+ "event_id": "EVT-028",
+ "challenged_message_id": "run-8479affcb96c:01:signal",
+ "challenge": {
+   "code": "delay_figure_misread",
+   "disputed": "delay",
+   "detail": "The quoted figure belongs to an earlier, unrelated incident; it is not the delay this notice announces.",
+   "notice_quote": "The previous stoppage at this location, 85 days ago, was unrelated and caused no delays." },
+ "summary": "The quoted figure belongs to an earlier, unrelated incident; it is not the delay this notice announces." }
 ```
 
 **`ChallengeReplyPayload`** (Signal Monitor -> Risk Assessor). `stance` is `revise` (with a
 complete new `SignalPayload`, which is validated like any signal) or `defend` (`signal: null`).
 
+<!-- example: ChallengeReplyPayload from edge_path_SCN-028_scripted.jsonl -->
 ```json
-{ "stance": "revise",
-  "reply": "The 4-day figure is the delay; the other is an earlier incident. Revised.",
-  "signal": { "...": "a complete SignalPayload" } }
+{
+ "stance": "revise",
+ "reply": "Agreed: that figure is an earlier incident. Hand-off revised.",
+ "signal": {
+   "status": "ok",
+   "escalation": null,
+   "event_id": "EVT-028",
+   "entity": {"name_as_written": "Middle East", "entity_type": "region", "entity_id": "Middle East", "reference": null, "evidence_id": "ev-0005"},
+   "delay": {"delay_days": 4, "quote": "four days", "basis": "stated_days", "evidence_id": null, "other_durations": [{"quote": "85 days", "role": "unrelated", "note": ""}]},
+   "affected_orders": [],
+   "orders_evidence_id": "ev-0006",
+   "summary": "fake" } }
 ```
 
 **`RevisionRequestPayload`** (validator -> the agent whose hand-off failed):
 
+<!-- example: RevisionRequestPayload from revision_path_SCN-001_scripted.jsonl -->
 ```json
-{ "stage": "plan", "round": 1, "max_rounds": 1,
-  "rejected_message_id": "run-56d88d4e9bca:03:plan",
-  "findings": [ { "code": "cost_mismatch", "subject": "PO-00389", "level": "error",
-                  "message": "PO-00389: action_cost claimed 3346.55, tool returned 2346.55" } ],
-  "instruction": "Correct the findings and hand off again; escalate if you cannot." }
+{
+ "stage": "plan",
+ "round": 1,
+ "max_rounds": 1,
+ "rejected_message_id": "run-a91005bc1a02:03:plan",
+ "findings": [
+   {"code": "cost_mismatch", "message": "PO-00389: action_cost claimed 3346.55, tool returned 2346.55", "subject": "PO-00389", "level": "error"} ],
+ "instruction": "Correct the findings and hand off again; escalate if you cannot." }
 ```
 
-**`PlanPayload`** (Mitigation Planner -> its commit turn, after validation):
+**`PlanPayload`** (Mitigation Planner -> its commit turn, after validation) is `{status,
+escalation, proposed_outcome, recommendations, summary}`; one entry of `recommendations`
+(**`Recommendation`**):
 
+<!-- example: Recommendation from success_path_SCN-001_scripted.jsonl -->
 ```json
-{ "status": "ok", "proposed_outcome": "mitigate",
-  "recommendations": [ {
-     "po_id": "PO-00389", "sku_id": "SKU-0146", "option": "expedite", "supplier_id": "SUP-001",
-     "action_cost": 2346.55, "total_cost": 2346.55, "arrival_date": "2026-12-19",
-     "residual_shortage_days": 0,
-     "rationale": "expedite via SUP-001: ... It has the lowest total cost of the 2 options.",
-     "alternatives_considered": [ { "option": "wait", "supplier_id": "SUP-001",
-        "total_cost": 25892.99, "why_not": "total cost is 23,546.44 higher (25,892.99)" } ],
-     "approval_brief": "SKU-0146 runs out on 2026-12-23; ... If this is rejected and nothing else is done, the shortage lasts 5 days (estimated cost 25,892.99).",
-     "evidence_id": "ev-0014" } ],
-  "summary": "..." }
+{
+ "po_id": "PO-00389",
+ "sku_id": "SKU-0146",
+ "option": "expedite",
+ "supplier_id": "SUP-001",
+ "action_cost": 2346.55,
+ "total_cost": 2346.55,
+ "arrival_date": "2026-12-19",
+ "residual_shortage_days": 0,
+ "rationale": "expedite via SUP-001: action cost 2,346.55, total cost 2,346.55, arrives 2026-12-19, 0 days of shortage remain. It has the lowest total cost of the 2 options.",
+ "alternatives_considered": [
+   {"option": "wait", "supplier_id": "SUP-001", "total_cost": 25892.99, "why_not": "total cost is 23,546.44 higher (25,892.99)"} ],
+ "approval_brief": "SKU-0146 runs out on 2026-12-23; the delayed delivery of PO-00389 lands on 2026-12-28, 5 days short. Proposed: expedite via SUP-001 for 2,346.55, arriving 2026-12-19. If this is rejected and nothing else is done, the shortage lasts 5 days (estimated cost 25,892.99).",
+ "evidence_id": "ev-0009" }
 ```
 
 `get_mitigation_options` lists the offered options without ranking them. The Planner chooses;
-the validator checks the choice against rule 8 and checks that every other offered option is
-listed in `alternatives_considered`.
+the validator checks the choice against the best-option rule (data card section 3, rule 8) and
+checks that every other offered option is listed in `alternatives_considered`.
 
 **`CommitPayload`** (commit turn -> orchestrator), compared with the action ledger:
 
+<!-- example: CommitPayload from success_path_SCN-001_scripted.jsonl -->
 ```json
-{ "status": "ok", "submitted": [ { "po_id": "PO-00389", "option": "expedite",
-    "supplier_id": "SUP-001", "result": "recorded", "detail": "decided by scripted_policy" } ],
-  "summary": "..." }
+{
+ "status": "ok",
+ "escalation": null,
+ "submitted": [
+   {"po_id": "PO-00389", "option": "expedite", "supplier_id": "SUP-001", "result": "recorded", "detail": "decided by auto_approval_rule"},
+   {"po_id": "PO-00419", "option": "expedite", "supplier_id": "SUP-001", "result": "recorded", "detail": "decided by scripted_policy"},
+   {"po_id": "PO-00425", "option": "expedite", "supplier_id": "SUP-035", "result": "recorded", "detail": "decided by scripted_policy"},
+   {"po_id": "PO-00461", "option": "alternate_supplier", "supplier_id": "SUP-052", "result": "recorded", "detail": "decided by scripted_policy"},
+   {"po_id": "PO-00481", "option": "expedite", "supplier_id": "SUP-035", "result": "recorded", "detail": "decided by auto_approval_rule"} ],
+ "summary": "fake" }
 ```
 
 **Tool results** are `{"ok": true, "tool", "evidence_id", "result"}` or a typed error
 `{"ok": false, "error_type", "message", "tool", "evidence_id"}`. A tool that raises
-unexpectedly is reported the same way; it never crashes the session.
+unexpectedly is reported the same way; it never crashes the session. `resolve_entity` reports
+how it matched in `result.match_kind`: `id`, `exact`, `prefix` (the query is the leading
+word or words of one supplier's name) or `place`.
 
 **`RunResult`** (the only thing the scorer reads) separates what was **delivered** (filled
 only from hand-offs that passed validation) from what was **claimed** (the last hand-off of
@@ -464,19 +632,56 @@ could. "Caught" means the validator fails it with the expected finding code.
 |---|---|---|
 | Invented PO, cost, date, option; evidence that never happened or came from another tool | every value compared with the cited ledger record | 14/14 each (10/10 for an understated cost) |
 | Risk claim contradicting the tool; assessed with a different delay; scope changed between agents | assessment vs evidence; scope vs signal | 14/14 each |
-| An offered but worse option chosen; alternatives omitted; blank approval brief | rule 8 on the offered options; completeness | 14/14 each |
+| An offered but worse option chosen; alternatives omitted; blank approval brief | the best-option rule on the offered options; completeness | 14/14 each |
 | Affected orders dropped or invented; wrong entity id | orders vs `find_affected_orders` evidence | 14/14 each |
 | **A look-alike supplier resolved under its own name and reported under the notice's name** | the name that was resolved must be the name the notice writes | 27/27 |
-| **A delay quote with no figure in it; a figure different from the quote** | the quote is a span of the notice and carries the figures its basis needs | 27/27, 20/20 |
+| **A longer, unknown company name resolved by its leading word** (the first word of a real supplier's name, followed in the notice by other name words: `resolve_entity` returns a `prefix` match to the real supplier) | wherever the notice writes the resolved name, the words that follow must not continue it into a different company name (legal forms aside); applies to exact matches too | 15/15 (0/15 with the check switched off) |
+| **A delay quote with no figure in it; a figure different from the quote** | the quote is a span of the notice and carries the figures its basis needs; figures are read where the quote stands in the notice, and a quote may not cut through a figure ("14 days" out of "10-14 days") | 27/27, 20/20 |
 | **Arithmetic tool fed other numbers than the quoted ones; total misreported** | tool arguments = the quoted figures, units included | 6/6, 13/13 |
 | **Another duration in the notice left unmentioned** | every duration figure in the notice must be in the quote or listed with a role | 9/9, 7/7 |
 | A recalled fact cited as evidence | recall results are never evidence | 27/27 |
 | Reference followed for the wrong record, or the wrong lookup | lookup evidence vs the reference the notice states | 6/6 each (5 faults) |
 
-Validator total: **521/521** injected faults caught with the expected code. Checkpoint faults
+Validator total: **536/536** injected faults caught with the expected code. Checkpoint faults
 (submit before validation, without approval, an unknown PO, an option never offered, a
 different offered option, an "override" no reviewer made, a commit report that contradicts the
 ledger): each stopped **14/14**. Skill and memory guards: 7/7 wiring checks.
+
+### Delay wording: what the code reads, refuses, and does not read
+
+The validator re-reads the quoted delay with plain code (`src/scm_agents/grounding.py`). This is
+general English, chosen without looking at held-out notices; the forms below are cases in
+`tests/test_recheck_findings.py`.
+
+* **Read:** `14 days`, `fourteen days`, `14 working days` / `calendar days` (counted as days:
+  there is no working-day calendar), `fourteen (14) days`, `a 14-day period`, `a week`, `a fortnight`, `14d`, `2 wks`, `48 hrs`, number words up to 999 (`one
+  hundred and twenty days` is 120; it used to be read as 20), ISO dates, day-first and
+  month-first written dates with full or abbreviated month names and ordinals (`8 Dec`,
+  `December 8`, `8th December 2026`, `December 24th, 2026`), and numeric dates that can only
+  be read one way (`13/12/2026`).
+* **Refused, never resolved by code** (finding `delay_figure_not_resolvable`; the agent is told
+  to escalate as `conflicting_delays`, and a second failure escalates the run with that
+  reason): a **range** (`10-14 days`, `10 to 14 days`, `between ten and fourteen days`),
+  whichever end is claimed and however it is quoted; a figure restated inconsistently
+  (`fourteen (15) days`); a figure with a half attached (`a day and a half`, `14 days and a
+  half`); an **all-numeric date that is valid both day-first and month-first**
+  (`08/12/2026`).
+* **Not read at all** (such a quote fails as having no figure, so the case ends with a human
+  rather than a wrong number): decimals (`2.5 days`, `one and a half days`); months and years
+  as units; vague amounts (`a couple of weeks`, `several days`); relative
+  dates (`next Friday`); numeric dates with a two-digit year; an ordinal with
+  no month (`the 24th`); number words above 999.
+* **Checked when quoted, not demanded when left out.** A figure in a core form (`14 days`,
+  `two weeks`, `48 hours`) that the hand-off neither quotes nor lists is a finding. The
+  extended forms (`a week`, `a fortnight`, `14d`, `2 wks`, `14 working days`, `fourteen (14)
+  days`) are verified when an agent
+  quotes them but are not demanded when it leaves them out, because their false-positive rate
+  on ordinary prose (`twice a day`) is not known. An unlisted distractor written that way is
+  not caught by code.
+* **Leading-word name check, its limits:** it relies on capitalised words, or on words known
+  from the master data, to tell a name's continuation from ordinary prose. In a notice written
+  entirely in lower case, a continuation made only of words the master data does not know is
+  not caught.
 
 ### What plain code cannot check (stated limits)
 
@@ -491,6 +696,8 @@ through*, and counts how often they do:
 | An entity the notice names as *not* affected, resolved consistently | 7 of 7 |
 | "The port used by X" read as "X" | 2 of 2 |
 
+Together: **18 of 20** got through (measured, same command).
+
 These are the Risk Assessor's job as second reader, and the human reviewer's (the packet shows
 the notice, the quote and every listed duration). Because "no order is exposed" is the one
 conclusion no later number can contradict, **every valid signal goes to the Risk Assessor,
@@ -503,8 +710,11 @@ reader (2 were stopped by the validator first), all 15 were challenged, all 15 e
 correct result when the Signal Monitor revised and in an escalation with both positions when
 it defended; 0 false challenges on 33 correct signals. That proves the **protocol**. The
 reader is a handful of keyword rules written knowing which mistakes are injected; it says
-nothing about whether a real model notices them. That needs a live run and is **not yet
-measured**.
+nothing about whether a real model notices them. The eight live runs so far ended on the
+expected outcome with no challenge raised, so this is **not yet measured**. The opposite risk is not
+measured either: a wrong challenge that the first reader gives in to replaces a correct signal
+with a wrong one, and the offline control (0 false challenges on 33 correct signals) is of the
+scripted reader, not of a model.
 
 Other silent failures and their handling: a hand-off without its required skill (retried once,
 then `skill_not_loaded`); a session that ends without a result message (a transport failure,
@@ -528,43 +738,52 @@ arithmetic goes through the tools, so it passes the same validator as an agent w
 
 ### With a model
 
-**Not yet measured** on the current system. The first live runs should be, on dev: `SCN-001`
-(success path with a costly action), `SCN-014` (look-alike supplier: must escalate), `SCN-028`
-(unrelated duration, no exposed orders: does the Signal Monitor avoid the distractor, and if
-not does the Risk Assessor challenge it), `SCN-007` (port given by a supplier reference) and
-`SCN-021` (a sum of two durations next to an unaffected entity). Then the three LLM systems on
-all of dev; `heldout` once, at the end.
+Only the smoke test in the first section: eight single-scenario runs of `agents` on dev, all
+ending on the expected outcome. That is **not an evaluation** and no accuracy is claimed from
+it. Still to run: the three LLM systems on all of dev; `heldout` once, at the end.
 
 ## Observability
 
 One JSONL trace per run (`src/scm_agents/trace.py`; render with
 `.venv/bin/python -m scm_agents.trace <file>`). Events: run and agent start / end (usage, cost,
-latency, skills loaded), the tools and skills the SDK actually loaded (`session_init`),
-assistant blocks, every tool call / result / failure / denial, skill requests and loads, the
+latency, skills loaded), the tools and skills the SDK actually loaded and the credential source
+(`session_init`), what the CLI reports in each session's context before its first turn
+(`session_context`), the once-per-run isolation record (`isolation`), assistant blocks, every tool call / result / failure / denial, skill requests and loads, the
 skill check per hand-off, every message of every kind, schema errors, retries, each validation
 report with its revision round, routing decisions, approval requests (with the review packet)
 and decisions (the `agent` column names what decided), memory reads and writes, errors. Paths
 in traces and results are relative.
 
-**Example traces.** `results/traces/examples/` holds two traces in the current schema,
+**Example traces.** `results/traces/examples/` holds three traces in the current schema,
 produced by `.venv/bin/python -m eval.example_traces` with scripted models on the fake SDK
-(`system = "agents_scripted"` in `run_start`): a success path (`SCN-001`) and an edge path
-(`SCN-028`: wrong delay, challenge, revision). They show every message and every control the
-system applies; they do not show a model's behaviour. The two traces from a real model are the
-legacy ones described above.
+(`system = "agents_scripted"` in `run_start`): a success path (`SCN-001`), a revision path
+(`SCN-001` with one wrong cost: validator finding, revision request, corrected plan) and an
+edge path (`SCN-028`: wrong delay, challenge, revision). They show every message and every
+control the system applies; they do not show a model's behaviour. The traces from a real model
+are the eight live ones listed in the first section, which are tracked too.
 
 ## Cost and latency
 
-* **Measured, legacy system only** (`results/legacy_schema_1.1/runs_agents/dev/*.json`, model
-  `claude-opus-5-5`, 2026-12-08): the success-path run took 36.4 s and an SDK-reported $0.2346
-  in four sessions; single sessions took 7.2 s to 12.6 s; the escalation run took 7.2 s and
-  $0.0250 in one session.
-* **Current system: not yet measured.** It will cost more per run than the legacy one: each
-  session spends turns loading skills, and a no-exposure notice now also gets the second
-  reading (one extra session on 5 of 40 dev scenarios, derived from the key's outcome counts).
-* **Session wall-clock limit 126 s** (derived): 10 x the slowest measured session (12.6 s).
-  The factor 10 is a judgement, not a measurement; time spent waiting for a human is excluded.
-  Constants and derivation: `src/scm_agents/config.py`.
+* **Measured, smoke test** (the eight live traces of the first section, model
+  `claude-opus-5-5`): the success-path run `SCN-001` took 70.95 s and an SDK-reported $0.4738
+  in four sessions before the fixes, 75.3 s and $0.4499 after; an escalation at the first
+  agent (`SCN-014`) 13.7 s / $0.1214 and 14.9 s / $0.0829; a no-exposure run with the second
+  reading (`SCN-028`) 17.3 s / $0.1119 and 18.4 s / $0.1155. Single runs: no spread is known.
+  Each session now starts with a prompt-less context check of 1.1 to 1.3 s (measured in the
+  three current-code traces, `agent_start` to `session_context`).
+* **Measured, legacy system** (`results/legacy_schema_1.1/`): success path 36.4 s and $0.2346
+  in four sessions; single sessions took 6.6 s to 12.6 s; the escalation run 7.2 s and $0.0250.
+* **Session wall-clock limit 91.8 s** (derived from a measurement). Measured: in the five live
+  traces of the schema-2.0 runs (`results/traces/dev-SCN-001-agents-20261208T065442520.jsonl`, `results/traces/dev-SCN-007-agents-20261208T065553476.jsonl`, `results/traces/dev-SCN-014-agents-20261208T065411609.jsonl`, `results/traces/dev-SCN-021-agents-20261208T065614693.jsonl`,
+  `results/traces/dev-SCN-028-agents-20261208T065634155.jsonl`) the 11 sessions took 5.96 s to 30.6 s (30.609 s, the Planner's planning session
+  of `SCN-001`), and the longest whole run took 70.95 s. Derived: 3 x 30.6 s = 91.8 s. The
+  factor 3 is a judgement, not a measurement: 11 sessions are too few to estimate a tail, so
+  the limit sits above the longest whole run seen. It replaces 126 s (10 x 12.6 s from the
+  legacy runs). The slowest session in the three later runs was 30.4 s. Time spent waiting for
+  a human is excluded. `single_llm` gets 4 x this (derived from the pipeline's shape, never
+  measured). Constants and derivation: `src/scm_agents/config.py`;
+  `tests/test_recheck_findings.py` re-reads the figures from the five traces.
+* **A dev-wide cost or latency figure: not yet measured.**
 * **Retries** are each bounded at 1 (schema, revision, challenge, skill, transient). One is a
   judgement: no failure rate has been observed to tune it against. A transient retry happens
   only while nothing has been committed.
@@ -609,12 +828,14 @@ CLI it drives), `pydantic==2.14.4`, `numpy==2.3.2`; tests: `pytest==8.4.2`,
 
 ### Credentials
 
-Only the LLM systems (`agents`, `hybrid`, `single_llm`) need credentials; everything in "What
-has been measured" needs none. The SDK authenticates the way Claude Code does: a logged-in
-Claude subscription on the machine, or an Anthropic API key in the environment. Nothing in
-this repository reads, stores or prints a key. A set `ANTHROPIC_API_KEY` takes precedence over
-a subscription login; to force the login, and to launch from inside a Claude Code session,
-prefix the command with `env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u CLAUDECODE`.
+Only the LLM systems (`agents`, `hybrid`, `single_llm`) need credentials; everything measured
+offline needs none. By default the sessions use the Claude subscription login of the machine:
+`ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` are kept out of the CLI's environment even when
+they are exported, so a stray key cannot silently change who is billed. To use an API key,
+say so in a config file (`use_api_key_from_env = true`, passed with `--config`). Either way the
+trace records the credential source the CLI reports (`apiKeySource`) and the names of the
+variables removed or passed; nothing in this repository reads, stores or prints a key. To
+launch from inside a Claude Code session, prefix the command with `env -u CLAUDECODE`.
 
 ## Reproduce
 
@@ -622,7 +843,7 @@ Run from the repository root.
 
 | What | Command | Needs a model |
 |---|---|---|
-| Test suite (337 tests) | `.venv/bin/python -m pytest -q` | no |
+| Test suite (393 tests) | `.venv/bin/python -m pytest -q` | no |
 | Oracle | `.venv/bin/python -m eval.run_eval --system oracle --split dev` | no |
 | Rule baseline | `.venv/bin/python -m eval.run_eval --system rule --split dev` | no |
 | Fault injection | `.venv/bin/python -m eval.fault_injection --split dev` | no |
@@ -642,10 +863,10 @@ prompts and never uses memory.
 
 | Path | Contents |
 |---|---|
-| `results/traces/<split>-<scenario>-<system>-<utc>.jsonl` | trace of one run |
-| `results/traces/examples/` | two scripted-model traces in the current schema |
-| `results/runs/<system>/<split>/<scenario>.json` | `RunResult` of the latest run (what the scorer reads) |
-| `results/eval/<system>_<split>.json` | summary and per-scenario detail |
+| `results/traces/<split>-<scenario>-<system>-<utc>.jsonl` | trace of one run (git-ignored, except the eight live traces this file cites) |
+| `results/traces/examples/` | three scripted-model traces in the current schema (tracked) |
+| `results/runs/<system>/<split>/<scenario>.json` | `RunResult` of the latest run (what the scorer reads; git-ignored, rewritten by every run) |
+| `results/eval/<system>_<split>.json` | summary and per-scenario detail (tracked) |
 | `results/eval/fault_injection_<split>.json` | fault-injection counts |
 | `results/legacy_schema_1.1/` | the two live runs of the earlier version |
 
@@ -655,8 +876,8 @@ prompts and never uses memory.
   sits on the acting tool; the commit turn is a fresh session with one tool.
 * **Envelope by code, payload by the model.** Having the model echo run id and sender would
   only add a way to be wrong.
-* **No tool ranks the options.** Rule 8 is given to the Planner as a convention; its choice is
-  checked, not made for it.
+* **No tool ranks the options.** The best-option rule is given to the Planner as a convention
+  (workspace `CLAUDE.md`, convention 7); its choice is checked, not made for it.
 * **Feedback before escalation, bounded.** A failed hand-off goes back once with the findings;
   a second failure goes to a human. Unbounded loops would hide a model that cannot do the task.
 * **A challenge is a typed message with a quote from the notice**, checked to be in the notice,
@@ -668,39 +889,62 @@ prompts and never uses memory.
 * **Delay upper bound 365 days** is a validity bound (typed error instead of an overflow);
   generated delays are 2 to 30 days (data card).
 * **Tool-call caps are derived, not measured** (`config.py`): Signal Monitor 16 (twice the 8 a
-  notice can need); per-order agents 2 per order + 4.
+  notice can need); per-order agents 2 per order + 4. The cap that is enforced counts every
+  call and adds one per skill the role can load.
+* **A range or an ambiguous date is a human's call.** Code never picks an end of "10-14 days"
+  or a reading of "08/12/2026".
 * **SDK subagents are not used**: each agent is a top-level session so that its tools, skills
   and context are fully separate.
 
 ## Limitations
 
-* No live measurement of the current system (see the first table).
-* The second reader's value rests on a model's judgement that offline tests cannot show.
+* No evaluation of the current system with a model: eight smoke-test runs, no dev run, no
+  held-out run, and `hybrid` / `single_llm` never run (see the first table).
+* The Risk Assessor's only decision of its own is whether to challenge; its challenge rate and
+  the value of its challenges are not yet measured. A wrong challenge the first reader gives in
+  to can make a correct signal worse.
+* The Planner's choice is determined by a documented rule and the validator names the cheaper
+  option on revision; `hybrid` cannot separate the Planner's contribution from the second
+  reader's.
+* Memory adds provenance and the carry-over of human decisions, not new resolving power.
 * The Signal Monitor and the Risk Assessor use the same model by default; a shared blind spot
   would defeat the second reading. Per-agent models are configurable; none was compared.
 * The human packet relies on the reviewer actually reading the notice next to the quote.
 * 40 scenarios per split: one scenario is 2.5 points of outcome accuracy.
-* The held-out split is not blind to its authors (data card, section 1).
-* Session isolation has two residuals stated above that only a live `session_init` can settle.
+* **Held-out is a discipline, not a secret.** The held-out database, scenarios, answer key and
+  wording notes (`eval/keys/heldout/`) are all in this repository, and its authors wrote both
+  splits (data card, section 1). What keeps it held out is that no LLM system has been run on
+  it and that a test (`tests/test_skills_hooks_memory.py`) fails if held-out-only wording,
+  supplier names or record ids appear in anything outside the scorer's side; that test cannot
+  catch a paraphrase or an idea.
+* **The git history does not record how the work developed.** The first seven commits were
+  made at one time, when the repository was initialised: they group work that already existed
+  into topics. Only the commits after them were made as the changes happened.
+* Session isolation: built-in slash commands, built-in agents, two bundled skills and one
+  built-in plugin are still listed by the CLI; they are kept out at call time, not by
+  visibility (see "Session isolation").
+* Delay wording the code does not read is listed under "Delay wording"; the effect of the
+  wider grammar on the held-out oracle was not checked, because held-out was not opened for
+  this change.
 
 ## Repository layout
 
 ```
 agent_workspace/         the agents' working directory
   CLAUDE.md              standing conventions (SDK project memory)
-  .claude/settings.json  auto memory off, foreign instruction files excluded
+  .claude/settings.json  auto memory off, foreign instruction files excluded, bundled skills and built-in plugins off
   .claude/skills/        six skills, one SKILL.md each
 memory/                  initial_facts.jsonl (checked-in, empty); the live store is git-ignored
 src/scm/                 business rules (logic.py), database tools (tools.py), typed errors
 src/scm_agents/
   config.py              models, caps, retries, timeout, threshold (each with its derivation)
-  schemas.py             payloads, envelope, findings, run result (schema 2.0)
+  schemas.py             payloads, envelope, findings, run result (schema 2.1)
   toolbox.py             the tools, evidence ledger, action ledger, plan binding
   grounding.py           figures, dates and spans in notice text (plain code)
   validator.py           deterministic checks on hand-offs; its stated limits
   skills.py              role -> skills, required skills, isolation preflight
   prompts.py             short role prompts and instructions
-  sdk_runner.py          one agent = one SDK session; hooks; timeout
+  sdk_runner.py          one agent = one SDK session; hooks; timeout; isolation check; credentials
   orchestrator.py        pipeline, revision loop, challenge loop, retries, outcome
   approval.py            the checkpoint: packet, deciders, refusals
   memory.py              human-confirmed fact store
@@ -712,7 +956,7 @@ src/scm_datagen/         the synthetic-data generator
 eval/
   scorer.py, run_eval.py, oracle.py, fault_injection.py, example_traces.py
   keys/                  answer keys and held-out wording notes (scorer side only)
-tests/                   337 tests; test_review_findings.py reproduces each reviewed hole
+tests/                   393 tests; test_review_findings.py and test_recheck_findings.py reproduce each reviewed hole
 data/                    databases, scenarios, DATA_CARD.md
-results/                 traces, run outputs, evaluation reports
+results/                 evaluation reports, example traces and cited live traces (tracked); per-run output (ignored)
 ```

@@ -71,15 +71,32 @@ TOOL_CALL_SLACK = 4
 TURN_SLACK = 4
 
 #: Wall-clock limit for one agent session, in seconds, NOT counting time a
-#: human spends at the approval prompt. DERIVED, not measured: 10 x the
-#: slowest session of the live dev runs (12.6 s; sessions ranged 7.2-12.6 s,
-#: one whole run 36.4 s, model claude-opus-5-5, before skills and the
-#: challenge round existed). The factor 10 is a judgement: it must absorb
-#: the extra turns a session now spends loading skills, which have not been
-#: timed yet. Re-measure after the first live run and replace both numbers.
-MEASURED_SLOWEST_SESSION_S = 12.6
-SESSION_TIMEOUT_FACTOR = 10
-DEFAULT_SESSION_TIMEOUT_S = MEASURED_SLOWEST_SESSION_S * SESSION_TIMEOUT_FACTOR
+#: human spends at the approval prompt. DERIVED from a measurement:
+#:
+#: * measured (``agent_end.usage.wall_clock_s`` in the five live traces
+#:   ``results/traces/dev-SCN-{001,007,014,021,028}-agents-20261208T0654..0656*.jsonl``,
+#:   model claude-opus-5-5, schema 2.0 with skills and the second reader):
+#:   11 sessions, 5.96 s to 30.609 s; the slowest is the Mitigation Planner's
+#:   planning session of SCN-001; the longest whole run took 70.954 s (four
+#:   sessions, SCN-001);
+#: * derived: limit = 3 x the slowest session = 91.8 s. The factor 3 is a
+#:   judgement, not a measurement: 11 sessions are too few to estimate a
+#:   tail, so the limit is put where one session has taken three times the
+#:   slowest ever seen and longer than the longest whole run seen (70.954
+#:   s), i.e. where it is more likely stuck than slow. It replaces the
+#:   earlier 126 s (10 x 12.6 s from two runs of the schema-1.1 system).
+#:   Re-derive when a full dev evaluation has been run.
+MEASURED_SLOWEST_SESSION_S = 30.6
+SESSION_TIMEOUT_FACTOR = 3
+DEFAULT_SESSION_TIMEOUT_S = round(MEASURED_SLOWEST_SESSION_S * SESSION_TIMEOUT_FACTOR, 1)
+#: The single-LLM system does in ONE session what the three agents do in
+#: four on the success path (signal, risk, plan, commit), so its session
+#: gets four times the per-session limit. Derived from the pipeline's shape;
+#: the single-LLM system has never been run with a model, so this is not a
+#: measurement of how long it takes.
+SINGLE_LLM_SESSION_EQUIVALENTS = 4
+#: Stages whose hand-off the validator can send back for revision.
+REVISABLE_STAGES: tuple[str, ...] = ("signal", "risk", "plan")
 #: Retries of a session that died of a transport fault (CLI connection or
 #: process error, stream ended with no result, wall-clock timeout) BEFORE it
 #: recorded any action or approval. One retry is a judgement, not a measured
@@ -135,6 +152,13 @@ class RunConfig:
     skip_idle_agents: bool = True
     #: Per-session spend ceiling passed to the SDK; ``None`` = no ceiling.
     max_budget_usd: float | None = None
+    #: Credentials. ``False`` (default): ``ANTHROPIC_API_KEY`` and
+    #: ``ANTHROPIC_AUTH_TOKEN`` are removed from the environment the CLI
+    #: child process inherits, so a key that happens to be exported cannot
+    #: silently replace the logged-in subscription. ``True`` is the explicit
+    #: opt-in to API-key billing (``use_api_key_from_env = true`` in the TOML
+    #: file). Which source was used is recorded in the trace; never the key.
+    use_api_key_from_env: bool = False
 
     def __post_init__(self) -> None:
         """Checked on every construction, ``dataclasses.replace`` included."""
