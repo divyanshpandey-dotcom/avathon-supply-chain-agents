@@ -1,0 +1,156 @@
+{
+ "entity_type": "supplier",
+ "entity_id": "SUP-005",
+ "entity_reference": null,
+ "delay_days": 3,
+ "delay_basis": "corrected_figure",
+ "affected_po_ids": [
+  "PO-00428"
+ ],
+ "at_risk_po_ids": [
+  "PO-00428"
+ ],
+ "recommendations": [
+  {
+   "po_id": "PO-00428",
+   "sku_id": "SKU-0016",
+   "option": "wait",
+   "supplier_id": "SUP-005",
+   "action_cost": 0.0,
+   "total_cost": 6830.64,
+   "arrival_date": "2026-12-05",
+   "residual_shortage_days": 3,
+   "rationale": "wait via SUP-005: action cost 0.00, total cost 6,830.64, arrives 2026-12-05, 3 days of shortage remain. It has the lowest total cost of the 2 options.",
+   "alternatives_considered": [
+    {
+     "option": "expedite",
+     "supplier_id": "SUP-005",
+     "total_cost": 7653.46,
+     "why_not": "total cost is 822.82 higher (7,653.46)"
+    }
+   ],
+   "approval_brief": "SKU-0016 runs out on 2026-12-02; the delayed delivery of PO-00428 lands on 2026-12-05, 3 days short. Proposed: wait via SUP-005 for 0.00, arriving 2026-12-05. If this is rejected and nothing else is done, the shortage lasts 3 days (estimated cost 6,830.64).",
+   "evidence_id": "ev-0004"
+  }
+ ],
+ "system": "oracle",
+ "split": "dev",
+ "scenario_id": "SCN-031",
+ "event_id": "EVT-031",
+ "run_id": "run-a8f4f231b3e1",
+ "outcome": "mitigate",
+ "proposed_outcome": "mitigate",
+ "escalation": null,
+ "claimed": {
+  "entity_type": "supplier",
+  "entity_id": "SUP-005",
+  "entity_reference": null,
+  "delay_days": 3,
+  "delay_basis": "corrected_figure",
+  "affected_po_ids": [
+   "PO-00428"
+  ],
+  "at_risk_po_ids": [
+   "PO-00428"
+  ],
+  "recommendations": [
+   {
+    "po_id": "PO-00428",
+    "sku_id": "SKU-0016",
+    "option": "wait",
+    "supplier_id": "SUP-005",
+    "action_cost": 0.0,
+    "total_cost": 6830.64,
+    "arrival_date": "2026-12-05",
+    "residual_shortage_days": 3,
+    "rationale": "wait via SUP-005: action cost 0.00, total cost 6,830.64, arrives 2026-12-05, 3 days of shortage remain. It has the lowest total cost of the 2 options.",
+    "alternatives_considered": [
+     {
+      "option": "expedite",
+      "supplier_id": "SUP-005",
+      "total_cost": 7653.46,
+      "why_not": "total cost is 822.82 higher (7,653.46)"
+     }
+    ],
+    "approval_brief": "SKU-0016 runs out on 2026-12-02; the delayed delivery of PO-00428 lands on 2026-12-05, 3 days short. Proposed: wait via SUP-005 for 0.00, arriving 2026-12-05. If this is rejected and nothing else is done, the shortage lasts 3 days (estimated cost 6,830.64).",
+    "evidence_id": "ev-0004"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "po_id": "PO-00428",
+   "sku_id": "SKU-0016",
+   "option": "wait",
+   "supplier_id": "SUP-005",
+   "action_cost": 0.0,
+   "total_cost": 6830.64,
+   "arrival_date": "2026-12-05",
+   "status": "recorded",
+   "approval": {
+    "po_id": "PO-00428",
+    "proposed": {
+     "option": "wait",
+     "supplier_id": "SUP-005",
+     "action_cost": 0.0,
+     "total_cost": 6830.64,
+     "arrival_date": "2026-12-05"
+    },
+    "threshold": 4100.0,
+    "decision": "auto_approved",
+    "final": {
+     "option": "wait",
+     "supplier_id": "SUP-005",
+     "action_cost": 0.0,
+     "total_cost": 6830.64,
+     "arrival_date": "2026-12-05"
+    },
+    "decided_by": "auto_approval_rule",
+    "reviewer": "rule:action_cost_at_or_below_threshold"
+   }
+  }
+ ],
+ "unresolved_po_ids": [],
+ "interactions": {
+  "revision_rounds": {
+   "signal": 0,
+   "risk": 0,
+   "plan": 0
+  },
+  "challenges": 0,
+  "challenge_resolution": null,
+  "skill_retries": 0,
+  "transient_retries": 0
+ },
+ "validation": [
+  {
+   "stage": "signal",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  },
+  {
+   "stage": "risk",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  },
+  {
+   "stage": "plan",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  },
+  {
+   "stage": "commit",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  }
+ ],
+ "usage": [],
+ "total_cost_usd": 0.0,
+ "wall_clock_s": 0.002,
+ "trace_file": null,
+ "error": null
+}

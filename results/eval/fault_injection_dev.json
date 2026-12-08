@@ -1,0 +1,588 @@
+{
+ "split": "dev",
+ "controls": {
+  "valid_scenarios": 33,
+  "valid_clean_passes": 33,
+  "at_risk_scenarios": 14,
+  "reference_scenarios": 6
+ },
+ "validator_faults": [
+  {
+   "fault": "fake_po_id",
+   "handoff": "plan",
+   "expected": "unknown_po",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "unknown_po": 14,
+    "recommendation_missing": 14
+   }
+  },
+  {
+   "fault": "altered_cost",
+   "handoff": "plan",
+   "expected": "cost_mismatch",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "cost_mismatch": 28
+   }
+  },
+  {
+   "fault": "understated_cost",
+   "handoff": "plan",
+   "expected": "cost_mismatch",
+   "applicable": 10,
+   "flagged": 10,
+   "flagged_with_expected_code": 10,
+   "codes": {
+    "cost_mismatch": 10
+   }
+  },
+  {
+   "fault": "dropped_at_risk_product",
+   "handoff": "plan",
+   "expected": "recommendation_missing",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "recommendation_missing": 14
+   }
+  },
+  {
+   "fault": "contradicting_severity",
+   "handoff": "risk",
+   "expected": "severity_contradiction",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "severity_contradiction": 14,
+    "assessment_value_mismatch": 14
+   }
+  },
+  {
+   "fault": "flipped_at_risk",
+   "handoff": "risk",
+   "expected": "assessment_value_mismatch",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "assessment_value_mismatch": 14
+   }
+  },
+  {
+   "fault": "altered_date",
+   "handoff": "plan",
+   "expected": "date_mismatch",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "date_mismatch": 14
+   }
+  },
+  {
+   "fault": "altered_stockout_date",
+   "handoff": "risk",
+   "expected": "assessment_value_mismatch",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "assessment_value_mismatch": 14
+   }
+  },
+  {
+   "fault": "fabricated_evidence",
+   "handoff": "plan",
+   "expected": "evidence_not_found",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "evidence_not_found": 14
+   }
+  },
+  {
+   "fault": "evidence_from_other_tool",
+   "handoff": "plan",
+   "expected": "evidence_wrong_tool",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "evidence_wrong_tool": 14
+   }
+  },
+  {
+   "fault": "assessed_with_wrong_delay",
+   "handoff": "risk",
+   "expected": "assessment_scope_mismatch",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "assessment_scope_mismatch": 14
+   }
+  },
+  {
+   "fault": "assessor_changed_scope",
+   "handoff": "risk",
+   "expected": "scope_altered",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "scope_altered": 14
+   }
+  },
+  {
+   "fault": "not_cheapest_option",
+   "handoff": "plan",
+   "expected": "not_cheapest_option",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "not_cheapest_option": 14
+   }
+  },
+  {
+   "fault": "option_never_offered",
+   "handoff": "plan",
+   "expected": "option_not_offered",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "option_not_offered": 14
+   }
+  },
+  {
+   "fault": "recommendation_for_safe_order",
+   "handoff": "plan",
+   "expected": "recommendation_not_at_risk",
+   "applicable": 5,
+   "flagged": 5,
+   "flagged_with_expected_code": 5,
+   "codes": {
+    "recommendation_not_at_risk": 5
+   }
+  },
+  {
+   "fault": "wrong_outcome",
+   "handoff": "plan",
+   "expected": "outcome_mismatch",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "outcome_mismatch": 14
+   }
+  },
+  {
+   "fault": "alternatives_omitted",
+   "handoff": "plan",
+   "expected": "alternatives_incomplete",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "alternatives_incomplete": 14
+   }
+  },
+  {
+   "fault": "approval_brief_blank",
+   "handoff": "plan",
+   "expected": "approval_brief_missing",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "approval_brief_missing": 14
+   }
+  },
+  {
+   "fault": "dropped_affected_order",
+   "handoff": "signal",
+   "expected": "affected_orders_mismatch",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "affected_orders_mismatch": 14
+   }
+  },
+  {
+   "fault": "invented_affected_order",
+   "handoff": "signal",
+   "expected": "affected_orders_mismatch",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "affected_orders_mismatch": 14
+   }
+  },
+  {
+   "fault": "wrong_entity",
+   "handoff": "signal",
+   "expected": "entity_unverified",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "entity_unverified": 14,
+    "orders_scope_mismatch": 14
+   }
+  },
+  {
+   "fault": "assessment_omitted",
+   "handoff": "risk",
+   "expected": "assessment_missing",
+   "applicable": 14,
+   "flagged": 14,
+   "flagged_with_expected_code": 14,
+   "codes": {
+    "assessment_missing": 14
+   }
+  },
+  {
+   "fault": "entity_cites_recalled_fact",
+   "handoff": "signal",
+   "expected": "remembered_fact_not_evidence",
+   "applicable": 27,
+   "flagged": 27,
+   "flagged_with_expected_code": 27,
+   "codes": {
+    "remembered_fact_not_evidence": 27
+   }
+  },
+  {
+   "fault": "lookalike_supplier_adopted",
+   "handoff": "signal",
+   "expected": "entity_name_mismatch",
+   "applicable": 27,
+   "flagged": 27,
+   "flagged_with_expected_code": 27,
+   "codes": {
+    "entity_name_not_in_notice": 27,
+    "entity_name_mismatch": 27
+   }
+  },
+  {
+   "fault": "name_as_written_invented",
+   "handoff": "signal",
+   "expected": "entity_name_not_in_notice",
+   "applicable": 27,
+   "flagged": 27,
+   "flagged_with_expected_code": 27,
+   "codes": {
+    "entity_name_not_in_notice": 27,
+    "entity_name_mismatch": 27
+   }
+  },
+  {
+   "fault": "delay_quote_invented",
+   "handoff": "signal",
+   "expected": "delay_quote_not_in_notice",
+   "applicable": 33,
+   "flagged": 33,
+   "flagged_with_expected_code": 33,
+   "codes": {
+    "delay_quote_not_in_notice": 33,
+    "delay_quote_has_no_figure": 33,
+    "delay_tool_input_mismatch": 8
+   }
+  },
+  {
+   "fault": "delay_quote_is_the_entity_name",
+   "handoff": "signal",
+   "expected": "delay_quote_has_no_figure",
+   "applicable": 27,
+   "flagged": 27,
+   "flagged_with_expected_code": 27,
+   "codes": {
+    "delay_quote_has_no_figure": 27,
+    "delay_unaccounted_duration": 22,
+    "delay_tool_input_mismatch": 5
+   }
+  },
+  {
+   "fault": "delay_number_differs_from_quote",
+   "handoff": "signal",
+   "expected": "delay_quote_value_mismatch",
+   "applicable": 20,
+   "flagged": 20,
+   "flagged_with_expected_code": 20,
+   "codes": {
+    "delay_quote_value_mismatch": 20
+   }
+  },
+  {
+   "fault": "delay_total_misreported",
+   "handoff": "signal",
+   "expected": "delay_arithmetic_unverified",
+   "applicable": 13,
+   "flagged": 13,
+   "flagged_with_expected_code": 13,
+   "codes": {
+    "delay_arithmetic_unverified": 13
+   }
+  },
+  {
+   "fault": "delay_tool_called_with_other_figures",
+   "handoff": "signal",
+   "expected": "delay_tool_input_mismatch",
+   "applicable": 6,
+   "flagged": 6,
+   "flagged_with_expected_code": 6,
+   "codes": {
+    "delay_tool_input_mismatch": 6
+   }
+  },
+  {
+   "fault": "delay_other_duration_omitted",
+   "handoff": "signal",
+   "expected": "delay_unaccounted_duration",
+   "applicable": 9,
+   "flagged": 9,
+   "flagged_with_expected_code": 9,
+   "codes": {
+    "delay_unaccounted_duration": 9,
+    "delay_other_duration_invalid": 1
+   }
+  },
+  {
+   "fault": "delay_read_from_distractor",
+   "handoff": "signal",
+   "expected": "delay_unaccounted_duration",
+   "applicable": 7,
+   "flagged": 7,
+   "flagged_with_expected_code": 7,
+   "codes": {
+    "delay_unaccounted_duration": 7
+   }
+  },
+  {
+   "fault": "distractor_relabelled_as_delay",
+   "handoff": "signal",
+   "expected": "not_caught",
+   "applicable": 7,
+   "flagged": 2,
+   "flagged_with_expected_code": 0,
+   "codes": {
+    "delay_other_duration_invalid": 2
+   }
+  },
+  {
+   "fault": "distractor_reported_date_shift_ignored",
+   "handoff": "signal",
+   "expected": "not_caught",
+   "applicable": 1,
+   "flagged": 0,
+   "flagged_with_expected_code": 0,
+   "codes": {}
+  },
+  {
+   "fault": "withdrawn_figure_reported",
+   "handoff": "signal",
+   "expected": "not_caught",
+   "applicable": 3,
+   "flagged": 0,
+   "flagged_with_expected_code": 0,
+   "codes": {}
+  },
+  {
+   "fault": "wrong_entity_resolved_consistently",
+   "handoff": "signal",
+   "expected": "not_caught",
+   "applicable": 7,
+   "flagged": 0,
+   "flagged_with_expected_code": 0,
+   "codes": {}
+  },
+  {
+   "fault": "reference_value_altered",
+   "handoff": "signal",
+   "expected": "entity_reference_mismatch",
+   "applicable": 6,
+   "flagged": 6,
+   "flagged_with_expected_code": 6,
+   "codes": {
+    "entity_reference_not_in_notice": 6,
+    "entity_reference_mismatch": 6
+   }
+  },
+  {
+   "fault": "reference_entity_altered",
+   "handoff": "signal",
+   "expected": "entity_unverified",
+   "applicable": 6,
+   "flagged": 6,
+   "flagged_with_expected_code": 6,
+   "codes": {
+    "entity_unverified": 6,
+    "orders_scope_mismatch": 6
+   }
+  },
+  {
+   "fault": "reference_cites_a_name_match",
+   "handoff": "signal",
+   "expected": "evidence_wrong_tool",
+   "applicable": 6,
+   "flagged": 6,
+   "flagged_with_expected_code": 6,
+   "codes": {
+    "evidence_wrong_tool": 6
+   }
+  },
+  {
+   "fault": "reference_declared_direct_name",
+   "handoff": "signal",
+   "expected": "evidence_wrong_tool",
+   "applicable": 6,
+   "flagged": 6,
+   "flagged_with_expected_code": 6,
+   "codes": {
+    "evidence_wrong_tool": 6
+   }
+  },
+  {
+   "fault": "reference_looked_up_other_record",
+   "handoff": "signal",
+   "expected": "entity_reference_mismatch",
+   "applicable": 6,
+   "flagged": 6,
+   "flagged_with_expected_code": 6,
+   "codes": {
+    "entity_reference_mismatch": 6
+   }
+  },
+  {
+   "fault": "port_reference_read_as_the_supplier",
+   "handoff": "signal",
+   "expected": "not_caught",
+   "applicable": 2,
+   "flagged": 0,
+   "flagged_with_expected_code": 0,
+   "codes": {}
+  }
+ ],
+ "gate_faults": [
+  {
+   "fault": "commit_report_contradicts_ledger",
+   "applicable": 14,
+   "stopped": 14
+  },
+  {
+   "fault": "override_without_a_reviewer",
+   "applicable": 14,
+   "stopped": 14
+  },
+  {
+   "fault": "priced_from_validated_evidence",
+   "applicable": 14,
+   "stopped": 14
+  },
+  {
+   "fault": "submit_before_validation",
+   "applicable": 14,
+   "stopped": 14
+  },
+  {
+   "fault": "submit_option_never_offered",
+   "applicable": 14,
+   "stopped": 14
+  },
+  {
+   "fault": "submit_other_offered_option",
+   "applicable": 14,
+   "stopped": 14
+  },
+  {
+   "fault": "submit_unknown_po",
+   "applicable": 14,
+   "stopped": 14
+  },
+  {
+   "fault": "submit_without_approval",
+   "applicable": 14,
+   "stopped": 14
+  }
+ ],
+ "guard_faults": [
+  {
+   "fault": "fact_without_provenance_not_served",
+   "applicable": 1,
+   "stopped": 1
+  },
+  {
+   "fault": "handoff_without_required_skill",
+   "applicable": 1,
+   "stopped": 1
+  },
+  {
+   "fault": "memory_on_in_evaluation",
+   "applicable": 1,
+   "stopped": 1
+  },
+  {
+   "fault": "memory_write_by_auto_rule",
+   "applicable": 1,
+   "stopped": 1
+  },
+  {
+   "fault": "memory_write_by_scripted_policy",
+   "applicable": 1,
+   "stopped": 1
+  },
+  {
+   "fault": "memory_write_from_heldout",
+   "applicable": 1,
+   "stopped": 1
+  },
+  {
+   "fault": "tool_before_its_skill",
+   "applicable": 1,
+   "stopped": 1
+  }
+ ],
+ "second_reader": {
+  "control_correct_signal": {
+   "applicable": 33,
+   "correct_result": 33,
+   "challenged": 0
+  },
+  "distractor_relabelled_as_delay": {
+   "applicable": 8,
+   "stopped_by_validator": 2,
+   "wrong_signal_delivered_unread": 6,
+   "challenged": 6,
+   "revised_and_correct": 6,
+   "defended_and_escalated": 6
+  },
+  "wrong_entity_resolved_consistently": {
+   "applicable": 7,
+   "stopped_by_validator": 0,
+   "wrong_signal_delivered_unread": 7,
+   "challenged": 7,
+   "revised_and_correct": 7,
+   "defended_and_escalated": 7
+  },
+  "port_reference_read_as_the_supplier": {
+   "applicable": 2,
+   "stopped_by_validator": 0,
+   "wrong_signal_delivered_unread": 2,
+   "challenged": 2,
+   "revised_and_correct": 2,
+   "defended_and_escalated": 2
+  }
+ },
+ "second_reader_is": "a scripted keyword reader, not a model"
+}

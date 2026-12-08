@@ -1,0 +1,181 @@
+{
+ "system": "agents",
+ "split": "dev",
+ "scenario_id": "SCN-017",
+ "event_id": "EVT-017",
+ "run_id": "dev-SCN-017-agents-20261208T053046320",
+ "outcome": "mitigate",
+ "proposed_outcome": "mitigate",
+ "escalation": null,
+ "entity_type": "supplier",
+ "entity_id": "SUP-049",
+ "delay_days": 24,
+ "affected_po_ids": [
+  "PO-00458",
+  "PO-00486"
+ ],
+ "at_risk_po_ids": [
+  "PO-00458",
+  "PO-00486"
+ ],
+ "recommendations": [
+  {
+   "po_id": "PO-00458",
+   "sku_id": "SKU-0108",
+   "option": "alternate_supplier",
+   "supplier_id": "SUP-006",
+   "action_cost": 1082.31,
+   "total_cost": 1082.31,
+   "arrival_date": "2026-12-30",
+   "residual_shortage_days": 0,
+   "rationale": "Alternate supplier SUP-006 arrives 2026-12-30, before the 2027-01-17 stockout, at the lowest total cost of 1082.31 (ev-0006). The runner-up, waiting, would leave 2 shortage days for a total cost of 1660.61.",
+   "evidence_id": "ev-0006"
+  },
+  {
+   "po_id": "PO-00486",
+   "sku_id": "SKU-0074",
+   "option": "alternate_supplier",
+   "supplier_id": "SUP-010",
+   "action_cost": 6248.35,
+   "total_cost": 6248.35,
+   "arrival_date": "2027-01-05",
+   "residual_shortage_days": 0,
+   "rationale": "Alternate supplier SUP-010 arrives 2027-01-05, before the 2027-01-15 stockout, at the lowest total cost of 6248.35 (ev-0007). The runner-up, expediting with SUP-049, would cost 17324.84.",
+   "evidence_id": "ev-0007"
+  }
+ ],
+ "actions": [
+  {
+   "po_id": "PO-00458",
+   "sku_id": "SKU-0108",
+   "option": "alternate_supplier",
+   "supplier_id": "SUP-006",
+   "action_cost": 1082.31,
+   "total_cost": 1082.31,
+   "arrival_date": "2026-12-30",
+   "status": "recorded",
+   "approval": {
+    "po_id": "PO-00458",
+    "proposed": {
+     "option": "alternate_supplier",
+     "supplier_id": "SUP-006",
+     "action_cost": 1082.31,
+     "total_cost": 1082.31,
+     "arrival_date": "2026-12-30"
+    },
+    "threshold": 4100.0,
+    "decision": "auto_approved",
+    "final": {
+     "option": "alternate_supplier",
+     "supplier_id": "SUP-006",
+     "action_cost": 1082.31,
+     "total_cost": 1082.31,
+     "arrival_date": "2026-12-30"
+    },
+    "reviewer": "policy:cost_at_or_below_threshold",
+    "simulated": false
+   }
+  },
+  {
+   "po_id": "PO-00486",
+   "sku_id": "SKU-0074",
+   "option": "alternate_supplier",
+   "supplier_id": "SUP-010",
+   "action_cost": 6248.35,
+   "total_cost": 6248.35,
+   "arrival_date": "2027-01-05",
+   "status": "recorded",
+   "approval": {
+    "po_id": "PO-00486",
+    "proposed": {
+     "option": "alternate_supplier",
+     "supplier_id": "SUP-010",
+     "action_cost": 6248.35,
+     "total_cost": 6248.35,
+     "arrival_date": "2027-01-05"
+    },
+    "threshold": 4100.0,
+    "decision": "approved",
+    "final": {
+     "option": "alternate_supplier",
+     "supplier_id": "SUP-010",
+     "action_cost": 6248.35,
+     "total_cost": 6248.35,
+     "arrival_date": "2027-01-05"
+    },
+    "reviewer": "scripted:approve",
+    "simulated": true
+   }
+  }
+ ],
+ "validation": [
+  {
+   "stage": "signal",
+   "passed": true,
+   "findings": []
+  },
+  {
+   "stage": "risk",
+   "passed": true,
+   "findings": []
+  },
+  {
+   "stage": "plan",
+   "passed": true,
+   "findings": []
+  },
+  {
+   "stage": "commit",
+   "passed": true,
+   "findings": []
+  }
+ ],
+ "usage": [
+  {
+   "agent": "signal_monitor",
+   "model": "claude-opus-5-5",
+   "sessions": 1,
+   "num_turns": 5,
+   "tool_calls": 3,
+   "input_tokens": 8,
+   "output_tokens": 701,
+   "cache_creation_input_tokens": 5531,
+   "cache_read_input_tokens": 14960,
+   "cost_usd": 0.06153,
+   "wall_clock_s": 12.618,
+   "api_duration_s": 9.528
+  },
+  {
+   "agent": "risk_assessor",
+   "model": "claude-opus-5-5",
+   "sessions": 1,
+   "num_turns": 4,
+   "tool_calls": 2,
+   "input_tokens": 4,
+   "output_tokens": 795,
+   "cache_creation_input_tokens": 4986,
+   "cache_read_input_tokens": 4146,
+   "cost_usd": 0.056824,
+   "wall_clock_s": 7.894,
+   "api_duration_s": 7.732
+  },
+  {
+   "agent": "mitigation_planner",
+   "model": "claude-opus-5-5",
+   "sessions": 2,
+   "num_turns": 8,
+   "tool_calls": 4,
+   "input_tokens": 8,
+   "output_tokens": 1598,
+   "cache_creation_input_tokens": 10280,
+   "cache_read_input_tokens": 8063,
+   "cost_usd": 0.116267,
+   "wall_clock_s": 15.858,
+   "api_duration_s": 15.149
+  }
+ ],
+ "total_cost_usd": 0.234621,
+ "wall_clock_s": 36.375,
+ "trace_file": "results/traces/dev-SCN-017-agents-20261208T053046320.jsonl",
+ "error": null
+}

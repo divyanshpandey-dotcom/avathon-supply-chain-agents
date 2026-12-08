@@ -1,0 +1,58 @@
+{
+ "entity_type": null,
+ "entity_id": null,
+ "entity_reference": null,
+ "delay_days": null,
+ "delay_basis": null,
+ "affected_po_ids": null,
+ "at_risk_po_ids": null,
+ "recommendations": [],
+ "system": "rule",
+ "split": "dev",
+ "scenario_id": "SCN-038",
+ "event_id": "EVT-038",
+ "run_id": "run-3af24939f959",
+ "outcome": "escalate",
+ "proposed_outcome": "escalate",
+ "escalation": {
+  "source": "signal_monitor",
+  "code": "no_delay_stated",
+  "detail": "duration phrases found: []"
+ },
+ "claimed": {
+  "entity_type": null,
+  "entity_id": null,
+  "entity_reference": null,
+  "delay_days": null,
+  "delay_basis": null,
+  "affected_po_ids": null,
+  "at_risk_po_ids": null,
+  "recommendations": []
+ },
+ "actions": [],
+ "unresolved_po_ids": [],
+ "interactions": {
+  "revision_rounds": {
+   "signal": 0,
+   "risk": 0,
+   "plan": 0
+  },
+  "challenges": 0,
+  "challenge_resolution": null,
+  "skill_retries": 0,
+  "transient_retries": 0
+ },
+ "validation": [
+  {
+   "stage": "signal",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  }
+ ],
+ "usage": [],
+ "total_cost_usd": 0.0,
+ "wall_clock_s": 0.001,
+ "trace_file": null,
+ "error": null
+}

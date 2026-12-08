@@ -1,0 +1,170 @@
+{
+ "entity_type": "supplier",
+ "entity_id": "SUP-011",
+ "entity_reference": null,
+ "delay_days": 16,
+ "delay_basis": "date_shift",
+ "affected_po_ids": [
+  "PO-00418",
+  "PO-00436"
+ ],
+ "at_risk_po_ids": [
+  "PO-00418"
+ ],
+ "recommendations": [
+  {
+   "po_id": "PO-00418",
+   "sku_id": "SKU-0024",
+   "option": "wait",
+   "supplier_id": "SUP-011",
+   "action_cost": 0.0,
+   "total_cost": 2554.4,
+   "arrival_date": "2027-01-06",
+   "residual_shortage_days": 2,
+   "rationale": "wait via SUP-011: action cost 0.00, total cost 2,554.40, arrives 2027-01-06, 2 days of shortage remain. It has the lowest total cost of the 3 options.",
+   "alternatives_considered": [
+    {
+     "option": "expedite",
+     "supplier_id": "SUP-011",
+     "total_cost": 2901.31,
+     "why_not": "total cost is 346.91 higher (2,901.31)"
+    },
+    {
+     "option": "alternate_supplier",
+     "supplier_id": "SUP-018",
+     "total_cost": 4738.01,
+     "why_not": "total cost is 2,183.61 higher (4,738.01)"
+    }
+   ],
+   "approval_brief": "SKU-0024 runs out on 2027-01-04; the delayed delivery of PO-00418 lands on 2027-01-06, 2 days short. Proposed: wait via SUP-011 for 0.00, arriving 2027-01-06. If this is rejected and nothing else is done, the shortage lasts 2 days (estimated cost 2,554.40).",
+   "evidence_id": "ev-0006"
+  }
+ ],
+ "system": "oracle",
+ "split": "dev",
+ "scenario_id": "SCN-033",
+ "event_id": "EVT-033",
+ "run_id": "run-373aa1229a58",
+ "outcome": "mitigate",
+ "proposed_outcome": "mitigate",
+ "escalation": null,
+ "claimed": {
+  "entity_type": "supplier",
+  "entity_id": "SUP-011",
+  "entity_reference": null,
+  "delay_days": 16,
+  "delay_basis": "date_shift",
+  "affected_po_ids": [
+   "PO-00418",
+   "PO-00436"
+  ],
+  "at_risk_po_ids": [
+   "PO-00418"
+  ],
+  "recommendations": [
+   {
+    "po_id": "PO-00418",
+    "sku_id": "SKU-0024",
+    "option": "wait",
+    "supplier_id": "SUP-011",
+    "action_cost": 0.0,
+    "total_cost": 2554.4,
+    "arrival_date": "2027-01-06",
+    "residual_shortage_days": 2,
+    "rationale": "wait via SUP-011: action cost 0.00, total cost 2,554.40, arrives 2027-01-06, 2 days of shortage remain. It has the lowest total cost of the 3 options.",
+    "alternatives_considered": [
+     {
+      "option": "expedite",
+      "supplier_id": "SUP-011",
+      "total_cost": 2901.31,
+      "why_not": "total cost is 346.91 higher (2,901.31)"
+     },
+     {
+      "option": "alternate_supplier",
+      "supplier_id": "SUP-018",
+      "total_cost": 4738.01,
+      "why_not": "total cost is 2,183.61 higher (4,738.01)"
+     }
+    ],
+    "approval_brief": "SKU-0024 runs out on 2027-01-04; the delayed delivery of PO-00418 lands on 2027-01-06, 2 days short. Proposed: wait via SUP-011 for 0.00, arriving 2027-01-06. If this is rejected and nothing else is done, the shortage lasts 2 days (estimated cost 2,554.40).",
+    "evidence_id": "ev-0006"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "po_id": "PO-00418",
+   "sku_id": "SKU-0024",
+   "option": "wait",
+   "supplier_id": "SUP-011",
+   "action_cost": 0.0,
+   "total_cost": 2554.4,
+   "arrival_date": "2027-01-06",
+   "status": "recorded",
+   "approval": {
+    "po_id": "PO-00418",
+    "proposed": {
+     "option": "wait",
+     "supplier_id": "SUP-011",
+     "action_cost": 0.0,
+     "total_cost": 2554.4,
+     "arrival_date": "2027-01-06"
+    },
+    "threshold": 4100.0,
+    "decision": "auto_approved",
+    "final": {
+     "option": "wait",
+     "supplier_id": "SUP-011",
+     "action_cost": 0.0,
+     "total_cost": 2554.4,
+     "arrival_date": "2027-01-06"
+    },
+    "decided_by": "auto_approval_rule",
+    "reviewer": "rule:action_cost_at_or_below_threshold"
+   }
+  }
+ ],
+ "unresolved_po_ids": [],
+ "interactions": {
+  "revision_rounds": {
+   "signal": 0,
+   "risk": 0,
+   "plan": 0
+  },
+  "challenges": 0,
+  "challenge_resolution": null,
+  "skill_retries": 0,
+  "transient_retries": 0
+ },
+ "validation": [
+  {
+   "stage": "signal",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  },
+  {
+   "stage": "risk",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  },
+  {
+   "stage": "plan",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  },
+  {
+   "stage": "commit",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  }
+ ],
+ "usage": [],
+ "total_cost_usd": 0.0,
+ "wall_clock_s": 0.002,
+ "trace_file": null,
+ "error": null
+}

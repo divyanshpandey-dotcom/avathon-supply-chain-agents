@@ -1,0 +1,70 @@
+{
+ "entity_type": "region",
+ "entity_id": "Eastern Europe",
+ "entity_reference": null,
+ "delay_days": 7,
+ "delay_basis": "stated_hours",
+ "affected_po_ids": [
+  "PO-00387",
+  "PO-00392",
+  "PO-00429",
+  "PO-00487"
+ ],
+ "at_risk_po_ids": [],
+ "recommendations": [],
+ "system": "oracle",
+ "split": "dev",
+ "scenario_id": "SCN-003",
+ "event_id": "EVT-003",
+ "run_id": "run-8ee8ab079379",
+ "outcome": "monitor",
+ "proposed_outcome": "monitor",
+ "escalation": null,
+ "claimed": {
+  "entity_type": "region",
+  "entity_id": "Eastern Europe",
+  "entity_reference": null,
+  "delay_days": 7,
+  "delay_basis": "stated_hours",
+  "affected_po_ids": [
+   "PO-00387",
+   "PO-00392",
+   "PO-00429",
+   "PO-00487"
+  ],
+  "at_risk_po_ids": [],
+  "recommendations": []
+ },
+ "actions": [],
+ "unresolved_po_ids": [],
+ "interactions": {
+  "revision_rounds": {
+   "signal": 0,
+   "risk": 0,
+   "plan": 0
+  },
+  "challenges": 0,
+  "challenge_resolution": null,
+  "skill_retries": 0,
+  "transient_retries": 0
+ },
+ "validation": [
+  {
+   "stage": "signal",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  },
+  {
+   "stage": "risk",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  }
+ ],
+ "usage": [],
+ "total_cost_usd": 0.0,
+ "wall_clock_s": 0.003,
+ "trace_file": null,
+ "error": null
+}

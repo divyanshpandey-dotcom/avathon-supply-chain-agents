@@ -1,0 +1,245 @@
+{
+ "entity_type": "supplier",
+ "entity_id": "SUP-011",
+ "entity_reference": null,
+ "delay_days": 74,
+ "delay_basis": "stated_days",
+ "affected_po_ids": [
+  "PO-00418",
+  "PO-00436"
+ ],
+ "at_risk_po_ids": [
+  "PO-00418",
+  "PO-00436"
+ ],
+ "recommendations": [
+  {
+   "po_id": "PO-00418",
+   "sku_id": "SKU-0024",
+   "option": "alternate_supplier",
+   "supplier_id": "SUP-018",
+   "action_cost": 4738.01,
+   "total_cost": 4738.01,
+   "arrival_date": "2026-12-27",
+   "residual_shortage_days": 0,
+   "rationale": "alternate_supplier via SUP-018: action cost 4,738.01, total cost 4,738.01, arrives 2026-12-27, 0 days of shortage remain. It has the lowest total cost of the 3 options.",
+   "alternatives_considered": [
+    {
+     "option": "expedite",
+     "supplier_id": "SUP-011",
+     "total_cost": 68038.46,
+     "why_not": "total cost is 63,300.45 higher (68,038.46)"
+    },
+    {
+     "option": "wait",
+     "supplier_id": "SUP-011",
+     "total_cost": 76631.94,
+     "why_not": "total cost is 71,893.93 higher (76,631.94)"
+    }
+   ],
+   "approval_brief": "SKU-0024 runs out on 2027-01-04; the delayed delivery of PO-00418 lands on 2027-03-05, 60 days short. Proposed: alternate_supplier via SUP-018 for 4,738.01, arriving 2026-12-27. If this is rejected and nothing else is done, the shortage lasts 60 days (estimated cost 76,631.94).",
+   "evidence_id": "ev-0006"
+  },
+  {
+   "po_id": "PO-00436",
+   "sku_id": "SKU-0009",
+   "option": "expedite",
+   "supplier_id": "SUP-011",
+   "action_cost": 2305.2,
+   "total_cost": 109669.61,
+   "arrival_date": "2027-02-21",
+   "residual_shortage_days": 46,
+   "rationale": "expedite via SUP-011: action cost 2,305.20, total cost 109,669.61, arrives 2027-02-21, 46 days of shortage remain. It has the lowest total cost of the 2 options.",
+   "alternatives_considered": [
+    {
+     "option": "wait",
+     "supplier_id": "SUP-011",
+     "total_cost": 130704.5,
+     "why_not": "total cost is 21,034.89 higher (130,704.50)"
+    }
+   ],
+   "approval_brief": "SKU-0009 runs out on 2027-01-06; the delayed delivery of PO-00436 lands on 2027-03-03, 56 days short. Proposed: expedite via SUP-011 for 2,305.20, arriving 2027-02-21. If this is rejected and nothing else is done, the shortage lasts 56 days (estimated cost 130,704.50).",
+   "evidence_id": "ev-0007"
+  }
+ ],
+ "system": "rule",
+ "split": "dev",
+ "scenario_id": "SCN-033",
+ "event_id": "EVT-033",
+ "run_id": "run-9ac57d424401",
+ "outcome": "mitigate",
+ "proposed_outcome": "mitigate",
+ "escalation": null,
+ "claimed": {
+  "entity_type": "supplier",
+  "entity_id": "SUP-011",
+  "entity_reference": null,
+  "delay_days": 74,
+  "delay_basis": "stated_days",
+  "affected_po_ids": [
+   "PO-00418",
+   "PO-00436"
+  ],
+  "at_risk_po_ids": [
+   "PO-00418",
+   "PO-00436"
+  ],
+  "recommendations": [
+   {
+    "po_id": "PO-00418",
+    "sku_id": "SKU-0024",
+    "option": "alternate_supplier",
+    "supplier_id": "SUP-018",
+    "action_cost": 4738.01,
+    "total_cost": 4738.01,
+    "arrival_date": "2026-12-27",
+    "residual_shortage_days": 0,
+    "rationale": "alternate_supplier via SUP-018: action cost 4,738.01, total cost 4,738.01, arrives 2026-12-27, 0 days of shortage remain. It has the lowest total cost of the 3 options.",
+    "alternatives_considered": [
+     {
+      "option": "expedite",
+      "supplier_id": "SUP-011",
+      "total_cost": 68038.46,
+      "why_not": "total cost is 63,300.45 higher (68,038.46)"
+     },
+     {
+      "option": "wait",
+      "supplier_id": "SUP-011",
+      "total_cost": 76631.94,
+      "why_not": "total cost is 71,893.93 higher (76,631.94)"
+     }
+    ],
+    "approval_brief": "SKU-0024 runs out on 2027-01-04; the delayed delivery of PO-00418 lands on 2027-03-05, 60 days short. Proposed: alternate_supplier via SUP-018 for 4,738.01, arriving 2026-12-27. If this is rejected and nothing else is done, the shortage lasts 60 days (estimated cost 76,631.94).",
+    "evidence_id": "ev-0006"
+   },
+   {
+    "po_id": "PO-00436",
+    "sku_id": "SKU-0009",
+    "option": "expedite",
+    "supplier_id": "SUP-011",
+    "action_cost": 2305.2,
+    "total_cost": 109669.61,
+    "arrival_date": "2027-02-21",
+    "residual_shortage_days": 46,
+    "rationale": "expedite via SUP-011: action cost 2,305.20, total cost 109,669.61, arrives 2027-02-21, 46 days of shortage remain. It has the lowest total cost of the 2 options.",
+    "alternatives_considered": [
+     {
+      "option": "wait",
+      "supplier_id": "SUP-011",
+      "total_cost": 130704.5,
+      "why_not": "total cost is 21,034.89 higher (130,704.50)"
+     }
+    ],
+    "approval_brief": "SKU-0009 runs out on 2027-01-06; the delayed delivery of PO-00436 lands on 2027-03-03, 56 days short. Proposed: expedite via SUP-011 for 2,305.20, arriving 2027-02-21. If this is rejected and nothing else is done, the shortage lasts 56 days (estimated cost 130,704.50).",
+    "evidence_id": "ev-0007"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "po_id": "PO-00418",
+   "sku_id": "SKU-0024",
+   "option": "alternate_supplier",
+   "supplier_id": "SUP-018",
+   "action_cost": 4738.01,
+   "total_cost": 4738.01,
+   "arrival_date": "2026-12-27",
+   "status": "recorded",
+   "approval": {
+    "po_id": "PO-00418",
+    "proposed": {
+     "option": "alternate_supplier",
+     "supplier_id": "SUP-018",
+     "action_cost": 4738.01,
+     "total_cost": 4738.01,
+     "arrival_date": "2026-12-27"
+    },
+    "threshold": 4100.0,
+    "decision": "approved",
+    "final": {
+     "option": "alternate_supplier",
+     "supplier_id": "SUP-018",
+     "action_cost": 4738.01,
+     "total_cost": 4738.01,
+     "arrival_date": "2026-12-27"
+    },
+    "decided_by": "scripted_policy",
+    "reviewer": "scripted_policy:approve"
+   }
+  },
+  {
+   "po_id": "PO-00436",
+   "sku_id": "SKU-0009",
+   "option": "expedite",
+   "supplier_id": "SUP-011",
+   "action_cost": 2305.2,
+   "total_cost": 109669.61,
+   "arrival_date": "2027-02-21",
+   "status": "recorded",
+   "approval": {
+    "po_id": "PO-00436",
+    "proposed": {
+     "option": "expedite",
+     "supplier_id": "SUP-011",
+     "action_cost": 2305.2,
+     "total_cost": 109669.61,
+     "arrival_date": "2027-02-21"
+    },
+    "threshold": 4100.0,
+    "decision": "auto_approved",
+    "final": {
+     "option": "expedite",
+     "supplier_id": "SUP-011",
+     "action_cost": 2305.2,
+     "total_cost": 109669.61,
+     "arrival_date": "2027-02-21"
+    },
+    "decided_by": "auto_approval_rule",
+    "reviewer": "rule:action_cost_at_or_below_threshold"
+   }
+  }
+ ],
+ "unresolved_po_ids": [],
+ "interactions": {
+  "revision_rounds": {
+   "signal": 0,
+   "risk": 0,
+   "plan": 0
+  },
+  "challenges": 0,
+  "challenge_resolution": null,
+  "skill_retries": 0,
+  "transient_retries": 0
+ },
+ "validation": [
+  {
+   "stage": "signal",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  },
+  {
+   "stage": "risk",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  },
+  {
+   "stage": "plan",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  },
+  {
+   "stage": "commit",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  }
+ ],
+ "usage": [],
+ "total_cost_usd": 0.0,
+ "wall_clock_s": 0.004,
+ "trace_file": null,
+ "error": null
+}

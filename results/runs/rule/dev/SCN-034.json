@@ -1,0 +1,65 @@
+{
+ "entity_type": null,
+ "entity_id": null,
+ "entity_reference": null,
+ "delay_days": null,
+ "delay_basis": null,
+ "affected_po_ids": null,
+ "at_risk_po_ids": null,
+ "recommendations": [],
+ "system": "rule",
+ "split": "dev",
+ "scenario_id": "SCN-034",
+ "event_id": "EVT-034",
+ "run_id": "run-c7689d4af1ad",
+ "outcome": "escalate",
+ "proposed_outcome": "escalate",
+ "escalation": {
+  "source": "signal_monitor",
+  "code": "no_delay_stated",
+  "detail": "duration phrases found: []"
+ },
+ "claimed": {
+  "entity_type": null,
+  "entity_id": null,
+  "entity_reference": null,
+  "delay_days": null,
+  "delay_basis": null,
+  "affected_po_ids": null,
+  "at_risk_po_ids": null,
+  "recommendations": []
+ },
+ "actions": [],
+ "unresolved_po_ids": [],
+ "interactions": {
+  "revision_rounds": {
+   "signal": 0,
+   "risk": 0,
+   "plan": 0
+  },
+  "challenges": 0,
+  "challenge_resolution": null,
+  "skill_retries": 0,
+  "transient_retries": 0
+ },
+ "validation": [
+  {
+   "stage": "signal",
+   "passed": true,
+   "round": 0,
+   "findings": [
+    {
+     "code": "escalation_unsupported",
+     "message": "escalation no_delay_stated but the notice contains 72 hours",
+     "subject": null,
+     "level": "warning"
+    }
+   ]
+  }
+ ],
+ "usage": [],
+ "total_cost_usd": 0.0,
+ "wall_clock_s": 0.0,
+ "trace_file": null,
+ "error": null
+}

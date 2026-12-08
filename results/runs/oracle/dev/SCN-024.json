@@ -1,0 +1,65 @@
+{
+ "entity_type": null,
+ "entity_id": null,
+ "entity_reference": null,
+ "delay_days": null,
+ "delay_basis": null,
+ "affected_po_ids": null,
+ "at_risk_po_ids": null,
+ "recommendations": [],
+ "system": "oracle",
+ "split": "dev",
+ "scenario_id": "SCN-024",
+ "event_id": "EVT-024",
+ "run_id": "run-d18a4d379994",
+ "outcome": "escalate",
+ "proposed_outcome": "escalate",
+ "escalation": {
+  "source": "signal_monitor",
+  "code": "unknown_entity",
+  "detail": "key: unknown_supplier"
+ },
+ "claimed": {
+  "entity_type": null,
+  "entity_id": null,
+  "entity_reference": null,
+  "delay_days": null,
+  "delay_basis": null,
+  "affected_po_ids": null,
+  "at_risk_po_ids": null,
+  "recommendations": []
+ },
+ "actions": [],
+ "unresolved_po_ids": [],
+ "interactions": {
+  "revision_rounds": {
+   "signal": 0,
+   "risk": 0,
+   "plan": 0
+  },
+  "challenges": 0,
+  "challenge_resolution": null,
+  "skill_retries": 0,
+  "transient_retries": 0
+ },
+ "validation": [
+  {
+   "stage": "signal",
+   "passed": true,
+   "round": 0,
+   "findings": [
+    {
+     "code": "escalation_unsupported",
+     "message": "escalation unknown_entity but no resolve_entity call returned 'unknown' and no reference lookup failed as not found",
+     "subject": null,
+     "level": "warning"
+    }
+   ]
+  }
+ ],
+ "usage": [],
+ "total_cost_usd": 0.0,
+ "wall_clock_s": 0.0,
+ "trace_file": null,
+ "error": null
+}

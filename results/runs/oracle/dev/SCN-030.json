@@ -1,0 +1,60 @@
+{
+ "entity_type": "port",
+ "entity_id": "Hai Phong",
+ "entity_reference": null,
+ "delay_days": 3,
+ "delay_basis": "stated_days",
+ "affected_po_ids": [],
+ "at_risk_po_ids": [],
+ "recommendations": [],
+ "system": "oracle",
+ "split": "dev",
+ "scenario_id": "SCN-030",
+ "event_id": "EVT-030",
+ "run_id": "run-d67ea42746fb",
+ "outcome": "no_exposure",
+ "proposed_outcome": "no_exposure",
+ "escalation": null,
+ "claimed": {
+  "entity_type": "port",
+  "entity_id": "Hai Phong",
+  "entity_reference": null,
+  "delay_days": 3,
+  "delay_basis": "stated_days",
+  "affected_po_ids": [],
+  "at_risk_po_ids": [],
+  "recommendations": []
+ },
+ "actions": [],
+ "unresolved_po_ids": [],
+ "interactions": {
+  "revision_rounds": {
+   "signal": 0,
+   "risk": 0,
+   "plan": 0
+  },
+  "challenges": 0,
+  "challenge_resolution": null,
+  "skill_retries": 0,
+  "transient_retries": 0
+ },
+ "validation": [
+  {
+   "stage": "signal",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  },
+  {
+   "stage": "risk",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  }
+ ],
+ "usage": [],
+ "total_cost_usd": 0.0,
+ "wall_clock_s": 0.001,
+ "trace_file": null,
+ "error": null
+}

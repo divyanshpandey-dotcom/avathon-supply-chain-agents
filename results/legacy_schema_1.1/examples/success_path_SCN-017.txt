@@ -1,0 +1,223 @@
+[  1 +   0.00s] orchestrator       run_start
+      system=agents split=dev scenario=SCN-017 event=EVT-017 approval=scripted threshold=4100.0
+[  2 +   0.00s] signal_monitor     agent_start  model=claude-opus-5-5 phase=main tools=['read_notice', 'resolve_entity', 'find_affected_orders', 'duration_to_days', 'days_between']
+      prompt: Run dev-SCN-017-agents-20261208T053046320. A disruption notice has arrived with event id EVT-017. Read it and produce your hand-off for the Risk Assessor.
+[  3 +   4.12s] signal_monitor     session_init  model=claude-opus-5-5 tools_loaded=['StructuredOutput', 'mcp__scm__days_between', 'mcp__scm__duration_to_days', 'mcp__scm__find_affected_orders', 'mcp__scm__read_notice', 'mcp__scm__resolve_entity'] mcp=[{'name': 'scm', 'status': 'connected', 'source': 'sdk'}]
+[  4 +   5.22s] signal_monitor     assistant
+      calls read_notice {"event_id": "EVT-017"}
+[  5 +   5.23s] signal_monitor     tool_call  read_notice {"event_id": "EVT-017"}
+[  6 +   5.24s] signal_monitor     tool_result  read_notice
+      -> {"ok": true, "tool": "read_notice", "evidence_id": "ev-0001", "result": {"event_id": "EVT-017", "event_date": "2026-11-28", "source": "supplier_email", "notice_text": "VALDANE Electronics has placed outgoing lots on hold after a failed batch inspection. Every open order placed with VALDANE Electronics will be delayed by 24 days against the current schedule.", "as_of": "2026-12-01"}}
+[  7 +   6.31s] signal_monitor     assistant
+      calls resolve_entity {"name": "VALDANE Electronics"}
+[  8 +   6.31s] signal_monitor     tool_call  resolve_entity {"name": "VALDANE Electronics"}
+[  9 +   6.31s] signal_monitor     tool_result  resolve_entity
+      -> {"ok": true, "tool": "resolve_entity", "evidence_id": "ev-0002", "result": {"query": "VALDANE Electronics", "status": "matched", "entity_type": "supplier", "entity_id": "SUP-049", "name": "Valdane Electronics Co., Ltd.", "candidates": [], "similar_names": []}}
+[ 10 +   7.97s] signal_monitor     assistant
+      calls find_affected_orders {"entity_type": "supplier", "entity_id": "SUP-049"}
+[ 11 +   7.97s] signal_monitor     tool_call  find_affected_orders {"entity_type": "supplier", "entity_id": "SUP-049"}
+[ 12 +   7.98s] signal_monitor     tool_result  find_affected_orders
+      -> {"ok": true, "tool": "find_affected_orders", "evidence_id": "ev-0003", "result": {"entity_type": "supplier", "entity_id": "SUP-049", "suppliers_in_scope": ["SUP-049"], "orders": [{"po_id": "PO-00458", "sku_id": "SKU-0108", "supplier_id": "SUP-049", "quantity": 778, "origin_port": "Shenzhen", "current_eta": "2026-12-26"}, {"po_id": "PO-00486", "sku_id": "SKU-0074", "supplier_id": "SUP-049", "quantity": 1995, "origin_port": "Shenzhen", "current_eta": "2026-12-29"}]}}
+[ 13 +  12.09s] signal_monitor     assistant
+      calls StructuredOutput {"status": "ok", "event_id": "EVT-017", "summary": "VALDANE Electronics (SUP-049) has put outgoing lots on hold after a failed batch inspection, which delays all its open orders by 24 days. Two open POs are exposed: PO-00458 (SKU-0108) and PO-00486 (SKU-0074).", "entity": {"name_as_written": "VALDANE Electronics", "entity_type": "supplier", "entity_id": "SUP-049", "evidence_id": "ev-0002"}, "delay": {"delay_days": 24, "quote": "will be delayed by 24 days against the current schedule", "basis": "stated_days", "evidence_id": null}, "affected_orders": [{"po_id": "PO-00458", "sku_id": "SKU-0108", "supplier_id": "SUP-049"}, {"po_id": "PO-00486", "sku_id": "SKU-0074", "supplier_id": "SUP-049"}], "orders_evidence_id": "ev-0003"}
+[ 14 +  12.62s] signal_monitor     agent_end  result=success turns=5 tool_calls=3 in=8 out=701 cache_read=14960 cache_write=5531 cost=$0.0615296 wall=12.618s
+[ 15 +  12.62s] signal_monitor     handoff  signal_monitor -> risk_assessor  [signal] status=ok
+      {"status": "ok", "escalation": null, "event_id": "EVT-017", "entity": {"name_as_written": "VALDANE Electronics", "entity_type": "supplier", "entity_id": "SUP-049", "evidence_id": "ev-0002"}, "delay": {"delay_days": 24, "quote": "will be delayed by 24 days against the current schedule", "basis": "stated_days", "evidence_id": null}, "affected_orders": [{"po_id": "PO-00458", "sku_id": "SKU-0108", "supplier_id": "SUP-049"}, {"po_id": "PO-00486", "sku_id": "SKU-0074", "supplier_id": "SUP-049"}], "orders_evidence_id": "ev-0003", "summary": "VALDANE Electronics (SUP-049) has put outgoing lots on hold after a failed batch inspection, which delays all its open orders by 24 days. Two open POs are exposed: PO-00458 (SKU-0108) and PO-00486 (SKU-0074)."}
+[ 16 +  12.62s] validator          validation  stage=signal passed=True
+[ 17 +  12.62s] risk_assessor      agent_start  model=claude-opus-5-5 phase=main tools=['assess_order_risk', 'get_stock_position']
+      prompt: Assess every order in this hand-off from the Signal Monitor and produce your hand-off for the Mitigation Planner.
+
+Hand-off message (validated):
+{
+ "schema_version": "1.0",
+ "run_id": "dev-SCN-017-agents-20261208T053046320",
+ "message_id": "dev-SCN-017-agents-20261208T053046320:01:signal",
+ "sender": "signal_monitor",
+ "receiver": "risk_assessor",
+ "sent_at": "2026-12-08T05:30:58+00:00",
+ "kind": "signal",
+ "payload": {
+  "status": "ok",
+  "escalation": null,
+  "event_id": "EVT-017",
+  "entity": {
+   "name_as_written": "VALDANE Electronics",
+   "entity_type": "supplier",
+   "entity_id": "SUP-049",
+   "evidence_id": "ev-0002"
+  },
+  "delay": {
+   "delay_days": 24,
+   "quote": "will be delayed by 24 days against the current schedule",
+   "basis": "stated_days",
+   "evidence_id": null
+  },
+  "affected_orders": [
+   {
+    "po_id": "PO-00458",
+    "sku_id": "SKU-0108",
+    "supplier_id": "SUP-049"
+   },
+   {
+    "po_id": "PO-00486",
+    "sku_id": "SKU-0074",
+    "supplier_id": "SUP-049"
+   }
+  ],
+  "orders_evidence_id": "ev-0003",
+  "summary": "VALDANE Electronics (SUP-049) has put outgoing lots on hold after a failed batch inspection, which delays all its open orders by 24 days. Two open POs are exposed: PO-00458 (SKU-0108) and PO-00486 (SKU-0074)."
+ }
+}
+[ 18 +  12.80s] risk_assessor      session_init  model=claude-opus-5-5 tools_loaded=['StructuredOutput', 'mcp__scm__assess_order_risk', 'mcp__scm__get_stock_position'] mcp=[{'name': 'scm', 'status': 'connected', 'source': 'sdk'}]
+[ 19 +  14.92s] risk_assessor      assistant
+      calls assess_order_risk {"po_id": "PO-00458", "entity_type": "supplier", "entity_id": "SUP-049", "delay_days": 24}
+[ 20 +  14.93s] risk_assessor      tool_call  assess_order_risk {"po_id": "PO-00458", "entity_type": "supplier", "entity_id": "SUP-049", "delay_days": 24}
+[ 21 +  14.94s] risk_assessor      tool_result  assess_order_risk
+      -> {"ok": true, "tool": "assess_order_risk", "evidence_id": "ev-0004", "result": {"entity_type": "supplier", "entity_id": "SUP-049", "po_id": "PO-00458", "sku_id": "SKU-0108", "supplier_id": "SUP-049", "criticality": "medium", "quantity": 778, "on_hand": 2063, "daily_demand_mean": 43.2, "delay_days": 24, "cover_days": 47, "stockout_date": "2027-01-17", "current_eta": "2026-12-26", "new_eta": "2027-01-19", "at_risk": true, "days_short": 2, "spare_days": 0, "severity": "medium"}}
+[ 22 +  15.63s] risk_assessor      assistant
+      calls assess_order_risk {"po_id": "PO-00486", "entity_type": "supplier", "entity_id": "SUP-049", "delay_days": 24}
+[ 23 +  15.63s] risk_assessor      tool_call  assess_order_risk {"po_id": "PO-00486", "entity_type": "supplier", "entity_id": "SUP-049", "delay_days": 24}
+[ 24 +  15.64s] risk_assessor      tool_result  assess_order_risk
+      -> {"ok": true, "tool": "assess_order_risk", "evidence_id": "ev-0005", "result": {"entity_type": "supplier", "entity_id": "SUP-049", "po_id": "PO-00486", "sku_id": "SKU-0074", "supplier_id": "SUP-049", "criticality": "medium", "quantity": 1995, "on_hand": 3641, "daily_demand_mean": 79.8, "delay_days": 24, "cover_days": 45, "stockout_date": "2027-01-15", "current_eta": "2026-12-29", "new_eta": "2027-01-22", "at_risk": true, "days_short": 7, "spare_days": 0, "severity": "medium"}}
+[ 25 +  19.96s] risk_assessor      assistant
+      calls StructuredOutput {"status": "ok", "scope": {"entity_type": "supplier", "entity_id": "SUP-049", "delay_days": 24}, "assessments": [{"po_id": "PO-00458", "sku_id": "SKU-0108", "at_risk": true, "severity": "medium", "stockout_date": "2027-01-17", "new_eta": "2027-01-19", "days_short": 2, "spare_days": 0, "evidence_id": "ev-0004"}, {"po_id": "PO-00486", "sku_id": "SKU-0074", "at_risk": true, "severity": "medium", "stockout_date": "2027-01-15", "new_eta": "2027-01-22", "days_short": 7, "spare_days": 0, "evidence_id": "ev-0005"}], "summary": "Both exposed SUP-049 orders will run out of stock before the delayed delivery (24-day delay): PO-00458 (SKU-0108) is 2 days short, with stock running out on 2027-01-17 and the new ETA 2027-01-19 (ev-0004). PO-00486 (SKU-0074) is 7 days short, with stock running out on 2027-01-15 and the new ETA 2027-01-22 (ev-0005); both are medium severity."}
+[ 26 +  20.51s] risk_assessor      agent_end  result=success turns=4 tool_calls=2 in=4 out=795 cache_read=4146 cache_write=4986 cost=$0.056823700000000005 wall=7.894s
+[ 27 +  20.51s] risk_assessor      handoff  risk_assessor -> mitigation_planner  [risk] status=ok
+      {"status": "ok", "escalation": null, "scope": {"entity_type": "supplier", "entity_id": "SUP-049", "delay_days": 24}, "assessments": [{"po_id": "PO-00458", "sku_id": "SKU-0108", "at_risk": true, "severity": "medium", "stockout_date": "2027-01-17", "new_eta": "2027-01-19", "days_short": 2, "spare_days": 0, "evidence_id": "ev-0004"}, {"po_id": "PO-00486", "sku_id": "SKU-0074", "at_risk": true, "severity": "medium", "stockout_date": "2027-01-15", "new_eta": "2027-01-22", "days_short": 7, "spare_days": 0, "evidence_id": "ev-0005"}], "summary": "Both exposed SUP-049 orders will run out of stock before the delayed delivery (24-day delay): PO-00458 (SKU-0108) is 2 days short, with stock running out on 2027-01-17 and the new ETA 2027-01-19 (ev-0004). PO-00486 (SKU-0074) is 7 days short, with stock running out on 2027-01-15 and the new ETA 2027-01-22 (ev-0005); both are medium severity."}
+[ 28 +  20.52s] validator          validation  stage=risk passed=True
+[ 29 +  20.52s] mitigation_planner agent_start  model=claude-opus-5-5 phase=main tools=['get_mitigation_options']
+      prompt: Plan mitigations for the at-risk orders in this hand-off from the Risk Assessor and propose the outcome. This is the planning turn: do not submit anything.
+
+Hand-off message (validated):
+{
+ "schema_version": "1.0",
+ "run_id": "dev-SCN-017-agents-20261208T053046320",
+ "message_id": "dev-SCN-017-agents-20261208T053046320:02:risk",
+ "sender": "risk_assessor",
+ "receiver": "mitigation_planner",
+ "sent_at": "2026-12-08T05:31:06+00:00",
+ "kind": "risk",
+ "payload": {
+  "status": "ok",
+  "escalation": null,
+  "scope": {
+   "entity_type": "supplier",
+   "entity_id": "SUP-049",
+   "delay_days": 24
+  },
+  "assessments": [
+   {
+    "po_id": "PO-00458",
+    "sku_id": "SKU-0108",
+    "at_risk": true,
+    "severity": "medium",
+    "stockout_date": "2027-01-17",
+    "new_eta": "2027-01-19",
+    "days_short": 2,
+    "spare_days": 0,
+    "evidence_id": "ev-0004"
+   },
+   {
+    "po_id": "PO-00486",
+    "sku_id": "SKU-0074",
+    "at_risk": true,
+    "severity": "medium",
+    "stockout_date": "2027-01-15",
+    "new_eta": "2027-01-22",
+    "days_short": 7,
+    "spare_days": 0,
+    "evidence_id": "ev-0005"
+   }
+  ],
+  "summary": "Both exposed SUP-049 orders will run out of stock before the delayed delivery (24-day delay): PO-00458 (SKU-0108) is 2 days short, with stock running out on 2027-01-17 and the new ETA 2027-01-19 (ev-0004). PO-00486 (SKU-0074) is 7 days short, with stock running out on 2027-01-15 and the new ETA 2027-01-22 (ev-0005); both are medium severity."
+ }
+}
+[ 30 +  20.69s] mitigation_planner session_init  model=claude-opus-5-5 tools_loaded=['StructuredOutput', 'mcp__scm__get_mitigation_options'] mcp=[{'name': 'scm', 'status': 'connected', 'source': 'sdk'}]
+[ 31 +  22.85s] mitigation_planner assistant
+      calls get_mitigation_options {"po_id": "PO-00458", "entity_type": "supplier", "entity_id": "SUP-049", "delay_days": 24}
+[ 32 +  22.86s] mitigation_planner tool_call  get_mitigation_options {"po_id": "PO-00458", "entity_type": "supplier", "entity_id": "SUP-049", "delay_days": 24}
+[ 33 +  22.87s] mitigation_planner tool_result  get_mitigation_options
+      -> {"ok": true, "tool": "get_mitigation_options", "evidence_id": "ev-0006", "result": {"entity_type": "supplier", "entity_id": "SUP-049", "po_id": "PO-00458", "sku_id": "SKU-0108", "supplier_id": "SUP-049", "delay_days": 24, "at_risk": true, "stockout_date": "2027-01-17", "new_eta": "2027-01-19", "options": [{"rank": 1, "option": "alternate_supplier", "supplier_id": "SUP-006", "action_cost": 1082.31, "arrival_date": "2026-12-30", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 1082.31}, {"rank": 2, "option": "wait", "supplier_id": "SUP-049", "action_cost": 0.0, "arrival_date": "2027-01-19", "residual_shortage_days": 2, "shortage_penalty": 1660.61, "total_cost": 1660.61}, {"rank": 3, "option": "expedite", "supplier_id": "SUP-049", "action_cost": 1853.88, "arrival_date": "2027-01-14", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 1853.88}, {"rank": 4, "option": "alternate_supplier", "supplier_id": "SUP-022", "action_cost": 2764.65, "arrival_date": "2026-12-08", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 2764.65}], "excluded_alternates": []}}
+[ 34 +  23.60s] mitigation_planner assistant
+      calls get_mitigation_options {"po_id": "PO-00486", "entity_type": "supplier", "entity_id": "SUP-049", "delay_days": 24}
+[ 35 +  23.60s] mitigation_planner tool_call  get_mitigation_options {"po_id": "PO-00486", "entity_type": "supplier", "entity_id": "SUP-049", "delay_days": 24}
+[ 36 +  23.61s] mitigation_planner tool_result  get_mitigation_options
+      -> {"ok": true, "tool": "get_mitigation_options", "evidence_id": "ev-0007", "result": {"entity_type": "supplier", "entity_id": "SUP-049", "po_id": "PO-00486", "sku_id": "SKU-0074", "supplier_id": "SUP-049", "delay_days": 24, "at_risk": true, "stockout_date": "2027-01-15", "new_eta": "2027-01-22", "options": [{"rank": 1, "option": "alternate_supplier", "supplier_id": "SUP-010", "action_cost": 6248.35, "arrival_date": "2027-01-05", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 6248.35}, {"rank": 2, "option": "expedite", "supplier_id": "SUP-049", "action_cost": 17324.84, "arrival_date": "2027-01-13", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 17324.84}, {"rank": 3, "option": "alternate_supplier", "supplier_id": "SUP-032", "action_cost": 18335.66, "arrival_date": "2026-12-10", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 18335.66}, {"rank": 4, "option": "alternate_supplier", "supplier_id": "SUP-026", "action_cost": 19068.22, "arrival_date": "2026-12-08", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 19068.22}, {"rank": 5, "option": "alternate_supplier", "supplier_id": "SUP-059", "action_cost": 23321.16, "arrival_date": "2026-12-04", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 23321.16}, {"rank": 6, "option": "wait", "supplier_id": "SUP-049", "action_cost": 0.0, "arrival_date": "2027-01-22", "residual_shortage_days": 7, "shortage_penalty": 73064.88, "total_cost": 73064.88}], "excluded_alternates": []}}
+[ 37 +  25.00s] mitigation_planner assistant
+      (thinking, 0 chars)
+[ 38 +  29.26s] mitigation_planner assistant
+      calls StructuredOutput {"status": "ok", "proposed_outcome": "mitigate", "summary": "Both at-risk SUP-049 orders (24-day delay) are mitigated by switching to the rank-1 alternate supplier: PO-00458 to SUP-006 at 1082.31 (ev-0006) and PO-00486 to SUP-010 at 6248.35 (ev-0007). Neither recommendation leaves any shortage days.", "recommendations": [{"po_id": "PO-00458", "sku_id": "SKU-0108", "option": "alternate_supplier", "supplier_id": "SUP-006", "action_cost": 1082.31, "total_cost": 1082.31, "arrival_date": "2026-12-30", "residual_shortage_days": 0, "rationale": "Alternate supplier SUP-006 arrives 2026-12-30, before the 2027-01-17 stockout, at the lowest total cost of 1082.31 (ev-0006). The runner-up, waiting, would leave 2 shortage days for a total cost of 1660.61.", "evidence_id": "ev-0006"}, {"po_id": "PO-00486", "sku_id": "SKU-0074", "option": "alternate_supplier", "supplier_id": "SUP-010", "action_cost": 6248.35, "total_cost": 6248.35, "arrival_date": "2027-01-05", "residual_shortage_days": 0, "rationale": "Alternate supplier SUP-010 arrives 2027-01-05, before the 2027-01-15 stockout, at the lowest total cost of 6248.35 (ev-0007). The runner-up, expediting with SUP-049, would cost 17324.84.", "evidence_id": "ev-0007"}]}
+[ 39 +  29.79s] mitigation_planner agent_end  result=success turns=4 tool_calls=2 in=4 out=1006 cache_read=4110 cache_write=5795 cost=$0.0675177 wall=9.273s
+[ 40 +  29.79s] mitigation_planner handoff  mitigation_planner -> validator  [plan] status=ok
+      {"status": "ok", "escalation": null, "proposed_outcome": "mitigate", "recommendations": [{"po_id": "PO-00458", "sku_id": "SKU-0108", "option": "alternate_supplier", "supplier_id": "SUP-006", "action_cost": 1082.31, "total_cost": 1082.31, "arrival_date": "2026-12-30", "residual_shortage_days": 0, "rationale": "Alternate supplier SUP-006 arrives 2026-12-30, before the 2027-01-17 stockout, at the lowest total cost of 1082.31 (ev-0006). The runner-up, waiting, would leave 2 shortage days for a total cost of 1660.61.", "evidence_id": "ev-0006"}, {"po_id": "PO-00486", "sku_id": "SKU-0074", "option": "alternate_supplier", "supplier_id": "SUP-010", "action_cost": 6248.35, "total_cost": 6248.35, "arrival_date": "2027-01-05", "residual_shortage_days": 0, "rationale": "Alternate supplier SUP-010 arrives 2027-01-05, before the 2027-01-15 stockout, at the lowest total cost of 6248.35 (ev-0007). The runner-up, expediting with SUP-049, would cost 17324.84.", "evidence_id": "ev-0007"}], "summary": "Both at-risk SUP-049 orders (24-day delay) are mitigated by switching to the rank-1 alternate supplier: PO-00458 to SUP-006 at 1082.31 (ev-0006) and PO-00486 to SUP-010 at 6248.35 (ev-0007). Neither recommendation leaves any shortage days."}
+[ 41 +  29.79s] validator          validation  stage=plan passed=True
+[ 42 +  29.79s] mitigation_planner agent_start  model=claude-opus-5-5 phase=commit tools=['submit_action']
+      prompt: Commit turn. The plan below is yours and has passed validation. Call submit_action once for each recommendation, with exactly its po_id, option and supplier_id. A human reviewer may approve, replace or reject a costly action; if a call is refused or rejected, do not retry it. Then report, per order, whether it was recorded, rejected or failed.
+
+Hand-off message (validated):
+{
+ "schema_version": "1.0",
+ "run_id": "dev-SCN-017-agents-20261208T053046320",
+ "message_id": "dev-SCN-017-agents-20261208T053046320:03:plan",
+ "sender": "mitigation_planner",
+ "receiver": "validator",
+ "sent_at": "2026-12-08T05:31:16+00:00",
+ "kind": "plan",
+ "payload": {
+  "status": "ok",
+  "escalation": null,
+  "proposed_outcome": "mitigate",
+  "recommendations": [
+   {
+    "po_id": "PO-00458",
+    "sku_id": "SKU-0108",
+    "option": "alternate_supplier",
+    "supplier_id": "SUP-006",
+    "action_cost": 1082.31,
+    "total_cost": 1082.31,
+    "arrival_date": "2026-12-30",
+    "residual_shortage_days": 0,
+    "rationale": "Alternate supplier SUP-006 arrives 2026-12-30, before the 2027-01-17 stockout, at the lowest total cost of 1082.31 (ev-0006). The runner-up, waiting, would leave 2 shortage days for a total cost of 1660.61.",
+    "evidence_id": "ev-0006"
+   },
+   {
+    "po_id": "PO-00486",
+    "sku_id": "SKU-0074",
+    "option": "alternate_supplier",
+    "supplier_id": "SUP-010",
+    "action_cost": 6248.35,
+    "total_cost": 6248.35,
+    "arrival_date": "2027-01-05",
+    "residual_shortage_days": 0,
+    "rationale": "Alternate supplier SUP-010 arrives 2027-01-05, before the 2027-01-15 stockout, at the lowest total cost of 6248.35 (ev-0007). The runner-up, expediting with SUP-049, would cost 17324.84.",
+    "evidence_id": "ev-0007"
+   }
+  ],
+  "summary": "Both at-risk SUP-049 orders (24-day delay) are mitigated by switching to the rank-1 alternate supplier: PO-00458 to SUP-006 at 1082.31 (ev-0006) and PO-00486 to SUP-010 at 6248.35 (ev-0007). Neither recommendation leaves any shortage days."
+ }
+}
+[ 43 +  29.96s] mitigation_planner session_init  model=claude-opus-5-5 tools_loaded=['StructuredOutput', 'mcp__scm__submit_action'] mcp=[{'name': 'scm', 'status': 'connected', 'source': 'sdk'}]
+[ 44 +  32.03s] mitigation_planner assistant
+      calls submit_action {"po_id": "PO-00458", "option": "alternate_supplier", "supplier_id": "SUP-006"}
+[ 45 +  32.03s] mitigation_planner tool_call  submit_action {"po_id": "PO-00458", "option": "alternate_supplier", "supplier_id": "SUP-006"}
+[ 46 +  32.04s] human_reviewer     approval_decision  {"po_id": "PO-00458", "proposed": {"option": "alternate_supplier", "supplier_id": "SUP-006", "action_cost": 1082.31, "total_cost": 1082.31, "arrival_date": "2026-12-30"}, "threshold": 4100.0, "decision": "auto_approved", "final": {"option": "alternate_supplier", "supplier_id": "SUP-006", "action_cost": 1082.31, "total_cost": 1082.31, "arrival_date": "2026-12-30"}, "reviewer": "policy:cost_at_or_below_threshold", "simulated": false}
+[ 47 +  32.05s] mitigation_planner tool_result  submit_action
+      -> {"ok": true, "tool": "submit_action", "evidence_id": "ev-0008", "result": {"status": "recorded", "po_id": "PO-00458", "option": "alternate_supplier", "supplier_id": "SUP-006", "action_cost": 1082.31, "approval": "auto_approved", "overridden_by_human": false}}
+[ 48 +  32.58s] mitigation_planner assistant
+      calls submit_action {"po_id": "PO-00486", "option": "alternate_supplier", "supplier_id": "SUP-010"}
+[ 49 +  32.58s] mitigation_planner tool_call  submit_action {"po_id": "PO-00486", "option": "alternate_supplier", "supplier_id": "SUP-010"}
+[ 50 +  32.58s] human_reviewer     approval_request  {"status": "pending", "mode": "scripted", "alternatives": [{"rank": 1, "option": "alternate_supplier", "supplier_id": "SUP-010", "action_cost": 6248.35, "arrival_date": "2027-01-05", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 6248.35}, {"rank": 2, "option": "expedite", "supplier_id": "SUP-049", "action_cost": 17324.84, "arrival_date": "2027-01-13", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 17324.84}, {"rank": 3, "option": "alternate_supplier", "supplier_id": "SUP-032", "action_cost": 18335.66, "arrival_date": "2026-12-10", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 18335.66}, {"rank": 4, "option": "alternate_supplier", "supplier_id": "SUP-026", "action_cost": 19068.22, "arrival_date": "2026-12-08", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 19068.22}, {"rank": 5, "option": "alternate_supplier", "supplier_id": "SUP-059", "action_cost": 23321.16, "arrival_date": "2026-12-04", "residual_shortage_days": 0, "shortage_penalty": 0.0, "total_cost": 23321.16}, {"rank": 6, "option": "wait", "supplier_id": "SUP-049", "action_cost": 0.0, "arrival_date": "2027-01-22", "residual_shortage_days": 7, "shortage_penalty": 73064.88, "total_cost": 73064.88}], "po_id": "PO-00486", "proposed": {"option": "alternate_supplier", "supplier_id": "SUP-010", "action_cost": 6248.35, "total_cost": 6248.35, "arrival_date": "2027-01-05"}, "threshold": 4100.0}
+[ 51 +  32.58s] human_reviewer     approval_decision  {"po_id": "PO-00486", "proposed": {"option": "alternate_supplier", "supplier_id": "SUP-010", "action_cost": 6248.35, "total_cost": 6248.35, "arrival_date": "2027-01-05"}, "threshold": 4100.0, "decision": "approved", "final": {"option": "alternate_supplier", "supplier_id": "SUP-010", "action_cost": 6248.35, "total_cost": 6248.35, "arrival_date": "2027-01-05"}, "reviewer": "scripted:approve", "simulated": true}
+[ 52 +  32.59s] mitigation_planner tool_result  submit_action
+      -> {"ok": true, "tool": "submit_action", "evidence_id": "ev-0009", "result": {"status": "recorded", "po_id": "PO-00486", "option": "alternate_supplier", "supplier_id": "SUP-010", "action_cost": 6248.35, "approval": "approved", "overridden_by_human": false}}
+[ 53 +  35.85s] mitigation_planner assistant
+      calls StructuredOutput {"status": "ok", "submitted": [{"po_id": "PO-00458", "option": "alternate_supplier", "supplier_id": "SUP-006", "result": "recorded", "detail": "Auto-approved and recorded at action cost 1082.31 (ev-0008)."}, {"po_id": "PO-00486", "option": "alternate_supplier", "supplier_id": "SUP-010", "result": "recorded", "detail": "Approved by human reviewer without override and recorded at action cost 6248.35 (ev-0009)."}], "summary": "Both recommendations were recorded: PO-00458 switches to alternate supplier SUP-006, auto-approved (ev-0008), and PO-00486 switches to alternate supplier SUP-010, approved by a human reviewer (ev-0009). No action was rejected, failed or overridden."}
+[ 54 +  36.38s] mitigation_planner agent_end  result=success turns=4 tool_calls=2 in=4 out=592 cache_read=3953 cache_write=4485 cost=$0.0487494 wall=6.585s
+[ 55 +  36.38s] mitigation_planner handoff  mitigation_planner -> orchestrator  [commit] status=ok
+      {"status": "ok", "escalation": null, "submitted": [{"po_id": "PO-00458", "option": "alternate_supplier", "supplier_id": "SUP-006", "result": "recorded", "detail": "Auto-approved and recorded at action cost 1082.31 (ev-0008)."}, {"po_id": "PO-00486", "option": "alternate_supplier", "supplier_id": "SUP-010", "result": "recorded", "detail": "Approved by human reviewer without override and recorded at action cost 6248.35 (ev-0009)."}], "summary": "Both recommendations were recorded: PO-00458 switches to alternate supplier SUP-006, auto-approved (ev-0008), and PO-00486 switches to alternate supplier SUP-010, approved by a human reviewer (ev-0009). No action was rejected, failed or overridden."}
+[ 56 +  36.38s] validator          validation  stage=commit passed=True
+[ 57 +  36.38s] orchestrator       run_end
+      outcome=mitigate proposed=mitigate escalation=null
+      entity=supplier:SUP-049 delay=24 affected=['PO-00458', 'PO-00486'] at_risk=['PO-00458', 'PO-00486']
+      actions=[{"po_id": "PO-00458", "sku_id": "SKU-0108", "option": "alternate_supplier", "supplier_id": "SUP-006", "action_cost": 1082.31, "total_cost": 1082.31, "arrival_date": "2026-12-30", "status": "recorded", "approval": {"po_id": "PO-00458", "proposed": {"option": "alternate_supplier", "supplier_id": "SUP-006", "action_cost": 1082.31, "total_cost": 1082.31, "arrival_date": "2026-12-30"}, "threshold": 4100.0, "decision": "auto_approved", "final": {"option": "alternate_supplier", "supplier_id": "SUP-006", "action_cost": 1082.31, "total_cost": 1082.31, "arrival_date": "2026-12-30"}, "reviewer": "policy:cost_at_or_below_threshold", "simulated": false}}, {"po_id": "PO-00486", "sku_id": "SKU-0074", "option": "alternate_supplier", "supplier_id": "SUP-010", "action_cost": 6248.35, "total_cost": 6248.35, "arrival_date": "2027-01-05", "status": "recorded", "approval": {"po_id": "PO-00486", "proposed": {"option": "alternate_supplier", "supplier_id": "SUP-010", "action_cost": 6248.35, "total_cost": 6248.35, "arrival_date": "2027-01-05"}, "threshold": 4100.0, "decision": "approved", "final": {"option": "alternate_supplier", "supplier_id": "SUP-010", "action_cost": 6248.35, "total_cost": 6248.35, "arrival_date": "2027-01-05"}, "reviewer": "scripted:approve", "simulated": true}}]
+      cost=$0.234621 wall=36.375s

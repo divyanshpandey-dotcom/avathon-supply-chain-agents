@@ -1,0 +1,48 @@
+{
+ "system": "agents",
+ "split": "dev",
+ "scenario_id": "SCN-014",
+ "event_id": "EVT-014",
+ "run_id": "dev-SCN-014-agents-20261208T053131403",
+ "outcome": "escalate",
+ "proposed_outcome": "escalate",
+ "escalation": {
+  "source": "signal_monitor",
+  "code": "unknown_entity",
+  "detail": "'Osogod Castings Co., Ltd.' returned status unknown (ev-0002); the only look-alike is SUP-029 'Osgood Motion Systems Sdn. Bhd.', which is not a confirmed match. Please confirm the supplier's identity in master data, then re-run with the stated 30-day delay (ev-0001)."
+ },
+ "entity_type": null,
+ "entity_id": null,
+ "delay_days": null,
+ "affected_po_ids": null,
+ "at_risk_po_ids": null,
+ "recommendations": [],
+ "actions": [],
+ "validation": [
+  {
+   "stage": "signal",
+   "passed": true,
+   "findings": []
+  }
+ ],
+ "usage": [
+  {
+   "agent": "signal_monitor",
+   "model": "claude-opus-5-5",
+   "sessions": 1,
+   "num_turns": 4,
+   "tool_calls": 2,
+   "input_tokens": 6,
+   "output_tokens": 486,
+   "cache_creation_input_tokens": 1540,
+   "cache_read_input_tokens": 13704,
+   "cost_usd": 0.025038,
+   "wall_clock_s": 7.246,
+   "api_duration_s": 7.686
+  }
+ ],
+ "total_cost_usd": 0.025038,
+ "wall_clock_s": 7.247,
+ "trace_file": "results/traces/dev-SCN-014-agents-20261208T053131403.jsonl",
+ "error": null
+}

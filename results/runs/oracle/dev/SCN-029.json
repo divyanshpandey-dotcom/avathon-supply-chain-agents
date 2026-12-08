@@ -1,0 +1,66 @@
+{
+ "entity_type": "supplier",
+ "entity_id": "SUP-026",
+ "entity_reference": {
+  "kind": "po_reference",
+  "value": "PO-00060"
+ },
+ "delay_days": 10,
+ "delay_basis": "stated_weeks",
+ "affected_po_ids": [],
+ "at_risk_po_ids": [],
+ "recommendations": [],
+ "system": "oracle",
+ "split": "dev",
+ "scenario_id": "SCN-029",
+ "event_id": "EVT-029",
+ "run_id": "run-e0fd22ce75fc",
+ "outcome": "no_exposure",
+ "proposed_outcome": "no_exposure",
+ "escalation": null,
+ "claimed": {
+  "entity_type": "supplier",
+  "entity_id": "SUP-026",
+  "entity_reference": {
+   "kind": "po_reference",
+   "value": "PO-00060"
+  },
+  "delay_days": 10,
+  "delay_basis": "stated_weeks",
+  "affected_po_ids": [],
+  "at_risk_po_ids": [],
+  "recommendations": []
+ },
+ "actions": [],
+ "unresolved_po_ids": [],
+ "interactions": {
+  "revision_rounds": {
+   "signal": 0,
+   "risk": 0,
+   "plan": 0
+  },
+  "challenges": 0,
+  "challenge_resolution": null,
+  "skill_retries": 0,
+  "transient_retries": 0
+ },
+ "validation": [
+  {
+   "stage": "signal",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  },
+  {
+   "stage": "risk",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  }
+ ],
+ "usage": [],
+ "total_cost_usd": 0.0,
+ "wall_clock_s": 0.001,
+ "trace_file": null,
+ "error": null
+}

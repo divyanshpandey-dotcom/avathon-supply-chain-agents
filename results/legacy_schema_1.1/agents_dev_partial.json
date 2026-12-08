@@ -1,0 +1,310 @@
+{
+ "split": "dev",
+ "summary": {
+  "n_scenarios": 2,
+  "n_missing": 0,
+  "n_errors": 0,
+  "entity_accuracy": {
+   "value": 1.0,
+   "n": 1,
+   "d": 1
+  },
+  "delay_accuracy": {
+   "value": 1.0,
+   "n": 1,
+   "d": 1
+  },
+  "affected_set_match": {
+   "value": 1.0,
+   "n": 1,
+   "d": 1
+  },
+  "at_risk_precision": {
+   "value": 1.0,
+   "n": 2,
+   "d": 2
+  },
+  "at_risk_recall": {
+   "value": 1.0,
+   "n": 2,
+   "d": 2
+  },
+  "best_option_accuracy": {
+   "value": 1.0,
+   "n": 2,
+   "d": 2
+  },
+  "outcome_accuracy": {
+   "value": 1.0,
+   "n": 2,
+   "d": 2
+  },
+  "outcome_accuracy_by_expected": {
+   "escalate": {
+    "value": 1.0,
+    "n": 1,
+    "d": 1
+   },
+   "mitigate": {
+    "value": 1.0,
+    "n": 1,
+    "d": 1
+   }
+  },
+  "escalation_precision": {
+   "value": 1.0,
+   "n": 1,
+   "d": 1
+  },
+  "escalation_recall": {
+   "value": 1.0,
+   "n": 1,
+   "d": 1
+  },
+  "escalation_reason_accuracy": {
+   "value": 1.0,
+   "n": 1,
+   "d": 1
+  },
+  "validator_catches": {
+   "runs_escalated_by_validator": 0,
+   "real_errors": 0,
+   "false_alarms": 0,
+   "finding_codes": {}
+  },
+  "cost_usd_total": 0.2597,
+  "wall_clock_s_total": 43.62,
+  "usage_by_agent": {
+   "signal_monitor": {
+    "sessions": 2,
+    "num_turns": 9,
+    "tool_calls": 5,
+    "input_tokens": 14,
+    "output_tokens": 1187,
+    "cache_creation_input_tokens": 7071,
+    "cache_read_input_tokens": 28664,
+    "cost_usd": 0.0866,
+    "wall_clock_s": 19.864
+   },
+   "risk_assessor": {
+    "sessions": 1,
+    "num_turns": 4,
+    "tool_calls": 2,
+    "input_tokens": 4,
+    "output_tokens": 795,
+    "cache_creation_input_tokens": 4986,
+    "cache_read_input_tokens": 4146,
+    "cost_usd": 0.0568,
+    "wall_clock_s": 7.894
+   },
+   "mitigation_planner": {
+    "sessions": 2,
+    "num_turns": 8,
+    "tool_calls": 4,
+    "input_tokens": 8,
+    "output_tokens": 1598,
+    "cache_creation_input_tokens": 10280,
+    "cache_read_input_tokens": 8063,
+    "cost_usd": 0.1163,
+    "wall_clock_s": 15.858
+   }
+  },
+  "breakdowns": {
+   "by_wording": {
+    "shared": {
+     "n_scenarios": 2,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "escalated": 1
+    }
+   },
+   "by_entity_derivation": {
+    "direct name": {
+     "n_scenarios": 2,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "escalated": 1
+    }
+   },
+   "by_delay_format": {
+    "digits": {
+     "n_scenarios": 2,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "escalated": 1
+    }
+   },
+   "by_tests_rule": {}
+  }
+ },
+ "scenarios": [
+  {
+   "scenario_id": "SCN-014",
+   "event_id": "EVT-014",
+   "category": "data_fault",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "bulletin",
+   "delay_format": "digits",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [],
+   "missing": false,
+   "faulty_notice": true,
+   "expected_outcome": "escalate",
+   "outcome": "escalate",
+   "proposed_outcome": "escalate",
+   "outcome_correct": true,
+   "escalated": true,
+   "escalation_source": "signal_monitor",
+   "escalation_code": "unknown_entity",
+   "expected_escalation_code": "unknown_entity",
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.025038,
+   "wall_clock_s": 7.247,
+   "error": null,
+   "run_id": "dev-SCN-014-agents-20261208T053131403"
+  },
+  {
+   "scenario_id": "SCN-017",
+   "event_id": "EVT-017",
+   "category": "single_supplier",
+   "difficulty": "plain",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "digits",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [
+    {
+     "po_id": "PO-00458",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "alternate_supplier",
+      "SUP-006"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00486",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "alternate_supplier",
+      "SUP-010"
+     ],
+     "best_option_correct": true
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.234621,
+   "wall_clock_s": 36.375,
+   "error": null,
+   "run_id": "dev-SCN-017-agents-20261208T053046320",
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-049"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-049"
+   ],
+   "predicted_delay": 24,
+   "expected_delay": 24,
+   "at_risk_tp": 2,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 2,
+   "best_option_correct": 2
+  }
+ ],
+ "system": "agents",
+ "approval_mode": "scripted (simulated reviewer)",
+ "reviewer_policy": "approve",
+ "approval_threshold": 4100.0,
+ "models": {
+  "signal_monitor": "claude-opus-5-5",
+  "risk_assessor": "claude-opus-5-5",
+  "mitigation_planner": "claude-opus-5-5",
+  "single_llm": "claude-opus-5-5"
+ },
+ "partial": true,
+ "scenarios_scored": [
+  "SCN-014",
+  "SCN-017"
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "entity_type": "port",
+ "entity_id": "Valencia",
+ "entity_reference": null,
+ "delay_days": 19,
+ "delay_basis": "stated_weeks",
+ "affected_po_ids": [
+  "PO-00408",
+  "PO-00445",
+  "PO-00464"
+ ],
+ "at_risk_po_ids": [
+  "PO-00445"
+ ],
+ "recommendations": [
+  {
+   "po_id": "PO-00445",
+   "sku_id": "SKU-0013",
+   "option": "expedite",
+   "supplier_id": "SUP-016",
+   "action_cost": 123.48,
+   "total_cost": 123.48,
+   "arrival_date": "2026-12-20",
+   "residual_shortage_days": 0,
+   "rationale": "expedite via SUP-016: action cost 123.48, total cost 123.48, arrives 2026-12-20, 0 days of shortage remain. It has the lowest total cost of the 3 options.",
+   "alternatives_considered": [
+    {
+     "option": "alternate_supplier",
+     "supplier_id": "SUP-043",
+     "total_cost": 418.58,
+     "why_not": "total cost is 295.10 higher (418.58)"
+    },
+    {
+     "option": "wait",
+     "supplier_id": "SUP-016",
+     "total_cost": 311.61,
+     "why_not": "total cost is 188.13 higher (311.61)"
+    }
+   ],
+   "approval_brief": "SKU-0013 runs out on 2026-12-20; the delayed delivery of PO-00445 lands on 2026-12-22, 2 days short. Proposed: expedite via SUP-016 for 123.48, arriving 2026-12-20. If this is rejected and nothing else is done, the shortage lasts 2 days (estimated cost 311.61).",
+   "evidence_id": "ev-0007"
+  }
+ ],
+ "system": "oracle",
+ "split": "dev",
+ "scenario_id": "SCN-032",
+ "event_id": "EVT-032",
+ "run_id": "run-a01bc9d5c638",
+ "outcome": "mitigate",
+ "proposed_outcome": "mitigate",
+ "escalation": null,
+ "claimed": {
+  "entity_type": "port",
+  "entity_id": "Valencia",
+  "entity_reference": null,
+  "delay_days": 19,
+  "delay_basis": "stated_weeks",
+  "affected_po_ids": [
+   "PO-00408",
+   "PO-00445",
+   "PO-00464"
+  ],
+  "at_risk_po_ids": [
+   "PO-00445"
+  ],
+  "recommendations": [
+   {
+    "po_id": "PO-00445",
+    "sku_id": "SKU-0013",
+    "option": "expedite",
+    "supplier_id": "SUP-016",
+    "action_cost": 123.48,
+    "total_cost": 123.48,
+    "arrival_date": "2026-12-20",
+    "residual_shortage_days": 0,
+    "rationale": "expedite via SUP-016: action cost 123.48, total cost 123.48, arrives 2026-12-20, 0 days of shortage remain. It has the lowest total cost of the 3 options.",
+    "alternatives_considered": [
+     {
+      "option": "alternate_supplier",
+      "supplier_id": "SUP-043",
+      "total_cost": 418.58,
+      "why_not": "total cost is 295.10 higher (418.58)"
+     },
+     {
+      "option": "wait",
+      "supplier_id": "SUP-016",
+      "total_cost": 311.61,
+      "why_not": "total cost is 188.13 higher (311.61)"
+     }
+    ],
+    "approval_brief": "SKU-0013 runs out on 2026-12-20; the delayed delivery of PO-00445 lands on 2026-12-22, 2 days short. Proposed: expedite via SUP-016 for 123.48, arriving 2026-12-20. If this is rejected and nothing else is done, the shortage lasts 2 days (estimated cost 311.61).",
+    "evidence_id": "ev-0007"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "po_id": "PO-00445",
+   "sku_id": "SKU-0013",
+   "option": "expedite",
+   "supplier_id": "SUP-016",
+   "action_cost": 123.48,
+   "total_cost": 123.48,
+   "arrival_date": "2026-12-20",
+   "status": "recorded",
+   "approval": {
+    "po_id": "PO-00445",
+    "proposed": {
+     "option": "expedite",
+     "supplier_id": "SUP-016",
+     "action_cost": 123.48,
+     "total_cost": 123.48,
+     "arrival_date": "2026-12-20"
+    },
+    "threshold": 4100.0,
+    "decision": "auto_approved",
+    "final": {
+     "option": "expedite",
+     "supplier_id": "SUP-016",
+     "action_cost": 123.48,
+     "total_cost": 123.48,
+     "arrival_date": "2026-12-20"
+    },
+    "decided_by": "auto_approval_rule",
+    "reviewer": "rule:action_cost_at_or_below_threshold"
+   }
+  }
+ ],
+ "unresolved_po_ids": [],
+ "interactions": {
+  "revision_rounds": {
+   "signal": 0,
+   "risk": 0,
+   "plan": 0
+  },
+  "challenges": 0,
+  "challenge_resolution": null,
+  "skill_retries": 0,
+  "transient_retries": 0
+ },
+ "validation": [
+  {
+   "stage": "signal",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  },
+  {
+   "stage": "risk",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  },
+  {
+   "stage": "plan",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  },
+  {
+   "stage": "commit",
+   "passed": true,
+   "round": 0,
+   "findings": []
+  }
+ ],
+ "usage": [],
+ "total_cost_usd": 0.0,
+ "wall_clock_s": 0.003,
+ "trace_file": null,
+ "error": null
+}
