@@ -744,8 +744,7 @@ arithmetic goes through the tools, so it passes the same validator as an agent w
 
 All **measured** on `claude-opus-5-5`, scripted approval policy, memory off. Cost is the SDK's
 own estimate. Command: `.venv/bin/python -m eval.run_eval --system <name> --split dev
---confirm-llm-spend`; detail in `results/eval/<name>_dev.json`; one trace per run in
-`results/traces/`.
+--confirm-llm-spend`; detail in `results/eval/<name>_dev.json`.
 
 | System | Outcome | Entity | Delay | At-risk P / R | Best option | Escalation reason | Cost | Wall clock |
 |---|---|---|---|---|---|---|---|---|
@@ -796,7 +795,8 @@ in traces and results are relative.
   never fired in a live run. They show every control the system applies; they do not show a
   model's behaviour.
 
-Every live trace of the dev evaluation (120 runs) is tracked in `results/traces/` too.
+The other per-run traces of the dev evaluation are written to `results/traces/` and are
+git-ignored; re-running the evaluation regenerates them.
 
 ## Cost and latency
 
