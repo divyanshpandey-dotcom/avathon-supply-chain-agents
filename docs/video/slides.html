@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>slides</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0f1722}
+body{font-family:Helvetica,Arial,sans-serif;color:#e8edf3}
+.s{width:1920px;height:1080px;padding:70px 100px 60px;display:none;position:relative;overflow:hidden;background:#0f1722}
+.s.on{display:block}
+.k{font-size:26px;letter-spacing:3px;text-transform:uppercase;color:#5fb3ff;margin:0 0 14px;font-weight:700}
+h1{font-size:72px;line-height:1.08;margin:0 0 34px;font-weight:700}
+h2{font-size:58px;line-height:1.1;margin:0 0 36px;font-weight:700}
+p,li{font-size:38px;line-height:1.35;margin:0 0 20px}
+ul{margin:0;padding-left:44px}
+.dim{color:#9fb0c3}.a{color:#5fb3ff}.g{color:#5fd39a}.r{color:#ff8a7a}.y{color:#ffd166}
+.foot{position:absolute;left:100px;right:100px;bottom:28px;font-size:22px;color:#6f8196;display:flex;justify-content:space-between}
+.box{border:3px solid #33475e;border-radius:18px;padding:26px 30px;background:#16212f}
+.row{display:flex;gap:34px;align-items:stretch}
+.row>.box{flex:1}
+.box h3{font-size:38px;margin:0 0 12px;color:#5fb3ff}
+.box p{font-size:30px;margin:0 0 8px;color:#cfd9e4}
+.arrow{font-size:60px;color:#5fb3ff;align-self:center;flex:0}
+.note{font-family:Menlo,monospace;font-size:28px;line-height:1.45;background:#0a111a;border-left:8px solid #ffd166;padding:24px 30px;border-radius:8px;color:#e8edf3;margin:0 0 30px}
+pre{font-family:Menlo,monospace;font-size:24.5px;line-height:1.5;background:#0a111a;border-radius:12px;padding:26px 30px;margin:0;color:#cfd9e4;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:36px}
+th,td{padding:14px 20px;border-bottom:2px solid #33475e;text-align:left}
+th{color:#9fb0c3;font-weight:600;font-size:30px}
+td.n,th.n{text-align:right}
+.big{font-size:150px;font-weight:700;line-height:1}
+.two{display:flex;gap:50px}.two>div{flex:1}
+.pill{display:inline-block;border:2px solid #33475e;border-radius:40px;padding:8px 24px;font-size:28px;margin:0 10px 12px 0;color:#cfd9e4}
+</style></head><body>
+
+<section class="s" id="s1">
+  <div style="margin-top:170px">
+  <p class="k">Avathon AI Challenge · Track A · Agentic / Multi-Agent AI</p>
+  <h1>Disruption Response Agents<br>for Supply Chain Risk</h1>
+  <p class="dim" style="font-size:44px">Divyansh Pandey · Scenario S1</p>
+  <p class="a" style="font-size:32px;margin-top:60px">github.com/divyanshpandey-dotcom/avathon-supply-chain-agents</p>
+  </div>
+  <div class="foot"><span>Narration: my own voice, synthesised from my voice sample</span><span></span></div>
+</section>
+
+<section class="s" id="s2">
+  <p class="k">1 · The problem</p>
+  <h2>A free-text notice arrives. What do we do?</h2>
+  <div class="note">"Road and rail closures are in force across the Oceania region after extreme weather. All orders from suppliers in the Oceania region will arrive 13 days later than currently scheduled."</div>
+  <div class="row">
+    <div class="box"><h3>1. Which orders?</h3><p>Find the open purchase orders that are hit</p></div>
+    <div class="box"><h3>2. Who runs out?</h3><p>Stock-out date before the late delivery</p></div>
+    <div class="box"><h3>3. Cheapest fix</h3><p>Wait · expedite · switch supplier</p></div>
+    <div class="box" style="border-color:#ffd166"><h3 class="y">4. Or ask a person</h3><p>When the notice cannot be trusted</p></div>
+  </div>
+  <div class="foot"><span>Real notice from the development set (SCN-001), synthetic data</span><span>1</span></div>
+</section>
+
+<section class="s" id="s3">
+  <p class="k">1 · Why AI, why agents</p>
+  <h2>The hard part is reading</h2>
+  <div class="two">
+    <div>
+      <ul>
+        <li>Misspelt names: <span class="y">"Osogod Castings"</span></li>
+        <li>Indirect references: <span class="y">"the port used by the supplier of order X"</span></li>
+        <li>Delays as words, weeks, date shifts, corrections</li>
+        <li class="dim">Everything after the reading is exact arithmetic, kept in code</li>
+      </ul>
+    </div>
+    <div class="box" style="text-align:center;flex:0 0 620px">
+      <p class="dim" style="font-size:30px">Rules only, no language model</p>
+      <div class="big r">24<span style="font-size:80px">/40</span></div>
+      <p class="dim" style="font-size:30px;margin-top:14px">outcomes correct (measured, development set)</p>
+    </div>
+  </div>
+  <p style="margin-top:34px"><span class="a">Why agents:</span> look-ups depend on the notice · the system spends money · it must know when to escalate</p>
+  <div class="foot"><span>results/eval/rule_dev.json</span><span>2</span></div>
+</section>
+
+<section class="s" id="s4">
+  <p class="k">2 · The design</p>
+  <h2>Three agents, typed hand-offs, a human checkpoint</h2>
+  <div class="row" style="margin-top:10px">
+    <div class="box"><h3>Signal Monitor</h3><p>Reads the notice</p><p class="dim">Who is hit, by how many days</p></div>
+    <div class="arrow">→</div>
+    <div class="box"><h3>Risk Assessor</h3><p>Reads it a second time</p><p class="dim">Which orders are at risk</p></div>
+    <div class="arrow">→</div>
+    <div class="box"><h3>Mitigation Planner</h3><p>Picks the fix, commits it</p><p class="dim">Wait · expedite · switch</p></div>
+  </div>
+  <div class="row" style="margin-top:34px">
+    <div class="box" style="border-color:#5fd39a"><h3 class="g">Plain-code validator</h3><p>Checks every hand-off against recorded tool results</p></div>
+    <div class="box" style="border-color:#ffd166"><h3 class="y">Human checkpoint</h3><p>A person approves any action costing more than 4,100</p></div>
+    <div class="box"><h3>Trace</h3><p>One JSONL file per run: every message, tool call and decision</p></div>
+  </div>
+  <p class="dim" style="margin-top:30px;font-size:30px">Each agent is its own Claude Agent SDK session, with only its own tools and skills. Message schema 2.1 is documented in the README.</p>
+  <div class="foot"><span>src/scm_agents/orchestrator.py · schemas.py · validator.py · approval.py</span><span>3</span></div>
+</section>
+
+<section class="s" id="s5">
+  <p class="k">2 · Decision one</p>
+  <h2>Claude Agent SDK, not LangGraph</h2>
+  <div class="row">
+    <div class="box"><h3>Skills</h3><p>Each agent's procedure is a skill file, loaded only by its role</p></div>
+    <div class="box"><h3>Hooks</h3><p>Enforce which tools and skills a role may call, and write the trace</p></div>
+    <div class="box"><h3>Memory</h3><p>Holds only facts a human confirmed</p></div>
+  </div>
+  <p style="margin-top:40px">Built in here. In LangGraph, CrewAI or AutoGen I would have built all three myself.</p>
+  <p><span class="r">Trade-off accepted:</span> Claude models only, and each session starts a CLI process (1.1 to 1.3 s measured).</p>
+  <div class="foot"><span>agent_workspace/.claude/skills/ · src/scm_agents/sdk_runner.py</span><span>4</span></div>
+</section>
+
+<section class="s" id="s6">
+  <p class="k">2 · Decisions two and three</p>
+  <h2>What I ruled out</h2>
+  <div class="two">
+    <div class="box">
+      <h3>Python-sequenced sessions</h3>
+      <p><span class="r">Ruled out for now:</span> a lead agent with SDK subagents</p>
+      <p class="dim">Subagent results return as free text, which breaks typed hand-offs. It is my stated next step.</p>
+    </div>
+    <div class="box">
+      <h3>Three agents, not two or four</h3>
+      <p><span class="r">Two:</span> tested as an ablation</p>
+      <p><span class="r">A fourth "checker" agent:</span> rejected</p>
+      <p class="dim">Plain code caught <span class="g">536 of 536</span> tampered hand-offs at zero model cost</p>
+    </div>
+  </div>
+  <p style="margin-top:36px" class="dim">Also: all arithmetic lives in tools, not in the model. Loops are bounded: one revision, one challenge, then escalate.</p>
+  <div class="foot"><span>results/eval/fault_injection_dev.json · FUTURE_WORK.md</span><span>5</span></div>
+</section>
+
+<section class="s" id="s7">
+  <p class="k">Live trace · success path · claude-opus-5-5</p>
+  <h2 style="font-size:46px;margin-bottom:22px">SCN-001: 13-day regional delay, five orders at risk</h2>
+<pre>[  1 +  0.00s] orchestrator        run_start   scenario=SCN-001 threshold=4100.0
+[ 26 + 14.57s] signal_monitor      handoff     signal_monitor -> risk_assessor      [signal] ok
+[ 27 + 14.57s] <span class="g">validator           validation  stage=signal passed=True</span>
+[ 53 + 31.65s] risk_assessor       handoff     risk_assessor -> mitigation_planner  [risk] ok
+[ 54 + 31.65s] <span class="g">validator           validation  stage=risk passed=True</span>
+[ 80 + 63.35s] mitigation_planner  handoff     [plan] ok
+[ 81 + 63.35s] <span class="g">validator           validation  stage=plan passed=True</span>
+[ 90 + 67.81s] auto_approval_rule  PO-00389  expedite   cost  2,346.55  auto_approved
+[ 95 + 68.48s] <span class="y">scripted_policy     PO-00419  expedite   cost  6,116.68  approved</span>
+[100 + 69.20s] <span class="y">scripted_policy     PO-00425  expedite   cost 10,041.02  approved</span>
+[105 + 69.89s] <span class="y">scripted_policy     PO-00461  alternate  cost 38,152.15  approved</span>
+[109 + 70.44s] auto_approval_rule  PO-00481  expedite   cost  3,429.53  auto_approved
+[115 + 76.10s] <span class="g">validator           validation  stage=commit passed=True</span>
+[116 + 76.10s] orchestrator        run_end     outcome=mitigate   $0.41   76.1 s</pre>
+  <div class="foot"><span>results/traces/examples/success_path_SCN-001_live.txt (condensed; the reviewer is a scripted stand-in for a person)</span><span>6</span></div>
+</section>
+
+<section class="s" id="s8">
+  <p class="k">Live trace · failure path · claude-opus-5-5</p>
+  <h2 style="font-size:46px;margin-bottom:22px">Same notice, the reviewer rejects the costly actions</h2>
+<pre>[ 90 + 67.6s] auto_approval_rule  PO-00389  expedite   cost  2,346.55  auto_approved
+[ 95 + 68.3s] <span class="r">scripted_policy     PO-00419  expedite   cost  6,116.68  rejected</span>
+[ 99 + 69.0s] <span class="r">scripted_policy     PO-00425  expedite   cost 10,041.02  rejected</span>
+[103 + 69.7s] <span class="r">scripted_policy     PO-00461  alternate  cost 38,152.15  rejected</span>
+[106 + 70.3s] auto_approval_rule  PO-00481  expedite   cost  3,429.53  auto_approved
+[113 + 76.1s] orchestrator        run_end     outcome=mitigate
+
+  action PO-00389: recorded     action PO-00481: recorded
+  <span class="y">at-risk orders left without a recorded action:
+      PO-00419, PO-00425, PO-00461</span></pre>
+  <p style="margin-top:30px;font-size:34px">Edge case also traced live: <span class="y">SCN-008</span> gives two conflicting delays (27 and 15 days). The Signal Monitor escalates and nothing is committed.</p>
+  <div class="foot"><span>results/traces/examples/failure_path_SCN-001_human_rejects_live.txt · edge_path_SCN-008_escalation_live.txt (condensed)</span><span>7</span></div>
+</section>
+
+<section class="s" id="s9">
+  <p class="k">3 · Results · held-out set · 40 notices · claude-opus-5-5</p>
+  <h2>All three LLM systems tie at 40 / 40</h2>
+  <table>
+    <tr><th>System</th><th class="n">Outcome</th><th class="n">Best fix</th><th class="n">Cost</th><th class="n">Time</th></tr>
+    <tr><td>Three agents</td><td class="n g">40/40</td><td class="n">24/24</td><td class="n">$7.32</td><td class="n">1,390 s</td></tr>
+    <tr><td>One agent + plain code</td><td class="n g">40/40</td><td class="n">24/24</td><td class="n y">$3.11</td><td class="n">599 s</td></tr>
+    <tr><td>Single LLM, same tools</td><td class="n g">40/40</td><td class="n">24/24</td><td class="n">$7.27</td><td class="n">1,423 s</td></tr>
+    <tr><td class="dim">Rules only, no LLM</td><td class="n r">19/40</td><td class="n r">9/24</td><td class="n dim">$0</td><td class="n dim">n/a</td></tr>
+  </table>
+  <p style="margin-top:36px"><span class="y">Honest finding:</span> three agents gave no accuracy gain. One agent plus plain code matched them at 43% of the cost.</p>
+  <p class="dim" style="font-size:30px">Caveat: synthetic data, and the held-out set is not fully blind (its keys are in the repo; some wording was seen during development). Development set: the same 40/40 tie.</p>
+  <div class="foot"><span>Measured, one run per notice, cost as reported by the SDK · results/eval/*_heldout.json</span><span>8</span></div>
+</section>
+
+<section class="s" id="s10">
+  <p class="k">3 · What didn't work, and what did</p>
+  <h2>Where the checks earned their place</h2>
+  <div class="row">
+    <div class="box" style="border-color:#ff8a7a"><h3 class="r">Risk Assessor: 0 challenges</h3><p>In 120 live runs of the three-agent system it never challenged a reading. Its value is unmeasured.</p></div>
+    <div class="box" style="border-color:#5fd39a"><h3 class="g">Validator: caught a real error</h3><p>Held-out SCN-031: the Planner chose <b>wait</b> (3,588.72) when <b>expedite</b> was cheaper (2,585.93). Rejected, revised, correct.</p></div>
+  </div>
+  <div class="box" style="margin-top:34px;border-color:#ffd166">
+    <h3 class="y">Main silent failure: a wrong reading that is fully grounded</h3>
+    <p>Example: an unrelated duration quoted as the delay. <b>18 of 20</b> such injected faults pass the validator. Only the second reader or the human reviewer can catch them.</p>
+  </div>
+  <div class="foot"><span>results/eval/agents_heldout.json · results/eval/fault_injection_dev.json</span><span>9</span></div>
+</section>
+
+<section class="s" id="s11">
+  <p class="k">3 · Cost · smaller model on the Signal Monitor · development set</p>
+  <h2>Haiku reads as accurately as Opus here</h2>
+  <table>
+    <tr><th>System</th><th>Signal Monitor model</th><th class="n">Outcome</th><th class="n">Total cost</th></tr>
+    <tr><td>Three agents</td><td>claude-opus-5-5</td><td class="n g">40/40</td><td class="n">$7.17</td></tr>
+    <tr><td>Three agents</td><td class="y">claude-haiku-5-5</td><td class="n g">40/40</td><td class="n">$4.22</td></tr>
+    <tr><td>One agent + plain code</td><td>claude-opus-5-5</td><td class="n g">40/40</td><td class="n">$3.08</td></tr>
+    <tr><td>One agent + plain code</td><td class="y">claude-haiku-5-5</td><td class="n g">40/40</td><td class="n y">$0.11</td></tr>
+  </table>
+  <p style="margin-top:36px">Signal Monitor cost over 40 notices: <span class="r">$3.09</span> → <span class="g">$0.12</span></p>
+  <p class="dim" style="font-size:30px">The revision loop fired in 5 of these 80 runs: the validator rejected an evidence-format error and the corrected hand-off passed.</p>
+  <div class="foot"><span>Measured · results/haiku_signal_monitor/eval/ · results/eval/*_dev.json</span><span>10</span></div>
+</section>
+
+<section class="s" id="s12">
+  <p class="k">4 · With more time</p>
+  <h2>What I would do next</h2>
+  <ul>
+    <li>Test on <span class="a">real notices labelled by planners</span>, not synthetic ones</li>
+    <li>Measure how often the second reader catches a <span class="y">grounded misreading</span></li>
+    <li>Move to a <span class="a">lead agent with SDK subagents</span>, keeping typed hand-offs through a schema-checked tool</li>
+  </ul>
+  <p class="a" style="font-size:34px;margin-top:70px">github.com/divyanshpandey-dotcom/avathon-supply-chain-agents</p>
+  <p class="dim" style="font-size:32px">Divyansh Pandey · Track A · Thank you</p>
+  <div class="foot"><span>FUTURE_WORK.md · docs/writeup.pdf</span><span>11</span></div>
+</section>
+
+<script>var n=new URLSearchParams(location.search).get('s');var e=document.getElementById('s'+n);if(e)e.classList.add('on');</script>
+</body></html>

@@ -36,3 +36,6 @@ Avathon_AI_Hiring_Challenge_v2.pdf
 # smaller-model experiment: keep the score files, not the per-run output
 results/haiku_signal_monitor/traces/
 results/haiku_signal_monitor/runs/
+
+# walkthrough video file (uploaded separately; link in README)
+docs/video/*.mp4
