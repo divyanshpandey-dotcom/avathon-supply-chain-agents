@@ -1,0 +1,711 @@
+{
+ "split": "dev",
+ "summary": {
+  "n_scenarios": 4,
+  "n_missing": 0,
+  "n_errors": 0,
+  "entity_accuracy": {
+   "value": 1.0,
+   "n": 4,
+   "d": 4
+  },
+  "delay_accuracy": {
+   "value": 1.0,
+   "n": 4,
+   "d": 4
+  },
+  "affected_set_match": {
+   "value": 1.0,
+   "n": 4,
+   "d": 4
+  },
+  "at_risk_precision": {
+   "value": 1.0,
+   "n": 5,
+   "d": 5
+  },
+  "at_risk_recall": {
+   "value": 1.0,
+   "n": 5,
+   "d": 5
+  },
+  "best_option_accuracy": {
+   "value": 1.0,
+   "n": 5,
+   "d": 5
+  },
+  "outcome_accuracy": {
+   "value": 1.0,
+   "n": 4,
+   "d": 4
+  },
+  "outcome_accuracy_by_expected": {
+   "mitigate": {
+    "value": 1.0,
+    "n": 1,
+    "d": 1
+   },
+   "monitor": {
+    "value": 1.0,
+    "n": 1,
+    "d": 1
+   },
+   "no_exposure": {
+    "value": 1.0,
+    "n": 2,
+    "d": 2
+   }
+  },
+  "escalation_precision": {
+   "value": null,
+   "n": 0,
+   "d": 0
+  },
+  "escalation_recall": {
+   "value": null,
+   "n": 0,
+   "d": 0
+  },
+  "escalation_reason_accuracy": {
+   "value": null,
+   "n": 0,
+   "d": 0
+  },
+  "validator_catches": {
+   "runs_escalated_by_validator": 0,
+   "real_errors": 0,
+   "false_alarms": 0,
+   "finding_codes": {}
+  },
+  "cost_usd_total": 0.8438,
+  "wall_clock_s_total": 128.88,
+  "usage_by_agent": {
+   "signal_monitor": {
+    "sessions": 4,
+    "num_turns": 40,
+    "tool_calls": 14,
+    "input_tokens": 62,
+    "output_tokens": 3737,
+    "cache_creation_input_tokens": 22100,
+    "cache_read_input_tokens": 191840,
+    "cost_usd": 0.2907,
+    "wall_clock_s": 48.139
+   },
+   "risk_assessor": {
+    "sessions": 4,
+    "num_turns": 22,
+    "tool_calls": 6,
+    "input_tokens": 28,
+    "output_tokens": 3345,
+    "cache_creation_input_tokens": 24404,
+    "cache_read_input_tokens": 53857,
+    "cost_usd": 0.2744,
+    "wall_clock_s": 37.347
+   },
+   "mitigation_planner": {
+    "sessions": 2,
+    "num_turns": 18,
+    "tool_calls": 10,
+    "input_tokens": 16,
+    "output_tokens": 5205,
+    "cache_creation_input_tokens": 20955,
+    "cache_read_input_tokens": 30608,
+    "cost_usd": 0.2788,
+    "wall_clock_s": 43.37
+   }
+  },
+  "breakdowns": {
+   "by_wording": {
+    "dev": {
+     "n_scenarios": 2,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "escalated": 0
+    },
+    "shared": {
+     "n_scenarios": 2,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "escalated": 0
+    }
+   },
+   "by_entity_derivation": {
+    "direct name": {
+     "n_scenarios": 3,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 3,
+      "d": 3
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 3,
+      "d": 3
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 3,
+      "d": 3
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 3,
+      "d": 3
+     },
+     "escalated": 0
+    },
+    "reference (all kinds)": {
+     "n_scenarios": 1,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "escalated": 0
+    },
+    "reference: port_of_supplier": {
+     "n_scenarios": 1,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "escalated": 0
+    }
+   },
+   "by_delay_format": {
+    "digits": {
+     "n_scenarios": 2,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "escalated": 0
+    },
+    "sum": {
+     "n_scenarios": 1,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "escalated": 0
+    },
+    "words": {
+     "n_scenarios": 1,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "escalated": 0
+    }
+   },
+   "by_tests_rule": {
+    "alternate_hit_by_event": {
+     "at_risk_label": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "best_option": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     }
+    }
+   }
+  },
+  "claimed": {
+   "entity_accuracy": {
+    "value": 1.0,
+    "n": 4,
+    "d": 4
+   },
+   "delay_accuracy": {
+    "value": 1.0,
+    "n": 4,
+    "d": 4
+   },
+   "affected_set_match": {
+    "value": 1.0,
+    "n": 4,
+    "d": 4
+   },
+   "at_risk_precision": {
+    "value": 1.0,
+    "n": 5,
+    "d": 5
+   },
+   "at_risk_recall": {
+    "value": 1.0,
+    "n": 5,
+    "d": 5
+   },
+   "best_option_accuracy": {
+    "value": 1.0,
+    "n": 5,
+    "d": 5
+   }
+  },
+  "interactions": {
+   "runs_with_a_revision": 0,
+   "runs_with_a_challenge": 0,
+   "challenge_resolutions": {},
+   "skill_retries": 0,
+   "transient_retries": 0,
+   "runs_with_unresolved_orders": 0
+  },
+  "actions_decided_by": {
+   "auto_approval_rule": 2,
+   "scripted_policy": 3
+  }
+ },
+ "scenarios": [
+  {
+   "scenario_id": "SCN-001",
+   "event_id": "EVT-001",
+   "category": "multi_supplier",
+   "difficulty": "plain",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "digits",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [
+    "alternate_hit_by_event"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00389",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "expedite",
+      "SUP-001"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00419",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "expedite",
+      "SUP-001"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00425",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "expedite",
+      "SUP-035"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00461",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "alternate_supplier",
+      "SUP-052"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00481",
+     "tests_rule": [
+      "alternate_hit_by_event"
+     ],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "expedite",
+      "SUP-035"
+     ],
+     "best_option_correct": true
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.473846,
+   "wall_clock_s": 70.954,
+   "error": null,
+   "run_id": "run-c44b8562684b",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [
+    "auto_approval_rule",
+    "scripted_policy"
+   ],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "region",
+    "Oceania"
+   ],
+   "expected_entity": [
+    "region",
+    "Oceania"
+   ],
+   "predicted_delay": 13,
+   "expected_delay": 13,
+   "at_risk_tp": 5,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 5,
+   "best_option_correct": 5
+  },
+  {
+   "scenario_id": "SCN-007",
+   "event_id": "EVT-007",
+   "category": "no_exposure",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "digits",
+   "reference_kind": "port_of_supplier",
+   "predicted_reference": {
+    "kind": "port_of_supplier",
+    "value": "Eastlake Motion Systems JSC"
+   },
+   "tests_rule": [],
+   "skus": [],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "no_exposure",
+   "outcome": "no_exposure",
+   "proposed_outcome": "no_exposure",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.130813,
+   "wall_clock_s": 21.216,
+   "error": null,
+   "run_id": "run-780fcef47c9f",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "port",
+    "Ho Chi Minh City"
+   ],
+   "expected_entity": [
+    "port",
+    "Ho Chi Minh City"
+   ],
+   "predicted_delay": 12,
+   "expected_delay": 12,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-021",
+   "event_id": "EVT-021",
+   "category": "single_supplier",
+   "difficulty": "hard",
+   "wording": "dev",
+   "style": "plain",
+   "delay_format": "sum",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [
+    {
+     "po_id": "PO-00448",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "monitor",
+   "outcome": "monitor",
+   "proposed_outcome": "monitor",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.127313,
+   "wall_clock_s": 19.461,
+   "error": null,
+   "run_id": "run-648d93bb71bb",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-038"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-038"
+   ],
+   "predicted_delay": 10,
+   "expected_delay": 10,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-028",
+   "event_id": "EVT-028",
+   "category": "no_exposure",
+   "difficulty": "hard",
+   "wording": "dev",
+   "style": "memo",
+   "delay_format": "words",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "no_exposure",
+   "outcome": "no_exposure",
+   "proposed_outcome": "no_exposure",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.111859,
+   "wall_clock_s": 17.253,
+   "error": null,
+   "run_id": "run-3e4a37c9e920",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "region",
+    "Middle East"
+   ],
+   "expected_entity": [
+    "region",
+    "Middle East"
+   ],
+   "predicted_delay": 4,
+   "expected_delay": 4,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  }
+ ],
+ "system": "agents",
+ "approval_mode": "scripted policy (no human)",
+ "memory_mode": "off",
+ "reviewer_policy": "approve",
+ "approval_threshold": 4100.0,
+ "models": {
+  "signal_monitor": "claude-opus-5-5",
+  "risk_assessor": "claude-opus-5-5",
+  "mitigation_planner": "claude-opus-5-5",
+  "single_llm": "claude-opus-5-5"
+ },
+ "partial": true,
+ "scenarios_scored": [
+  "SCN-001",
+  "SCN-007",
+  "SCN-021",
+  "SCN-028"
+ ]
+}

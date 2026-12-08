@@ -10,6 +10,21 @@ __pycache__/
 agent_workspace/.claude/settings.local.json
 memory/confirmed_facts.jsonl
 
+# results. Tracked: the scored summaries (results/eval/), the scripted example
+# traces (results/traces/examples/), the legacy runs, and the live traces the
+# README cites by name (listed below). Not tracked: per-run output, which is
+# rewritten by every run.
+results/runs/
+results/traces/*.jsonl
+!results/traces/dev-SCN-001-agents-20261208T065442520.jsonl
+!results/traces/dev-SCN-007-agents-20261208T065553476.jsonl
+!results/traces/dev-SCN-014-agents-20261208T065411609.jsonl
+!results/traces/dev-SCN-021-agents-20261208T065614693.jsonl
+!results/traces/dev-SCN-028-agents-20261208T065634155.jsonl
+!results/traces/dev-SCN-001-agents-20261208T073509281.jsonl
+!results/traces/dev-SCN-014-agents-20261208T073726312.jsonl
+!results/traces/dev-SCN-028-agents-20261208T074016248.jsonl
+
 # credentials are never stored in this project
 .env
 .env.*
