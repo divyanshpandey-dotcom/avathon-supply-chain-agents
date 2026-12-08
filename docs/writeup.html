@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Disruption Response Agents: Technical Write-Up</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.24; color: #111; margin: 0; }
+  h1 { font-size: 15pt; margin: 0 0 1pt; }
+  .by { margin: 0 0 5pt; }
+  h2 { font-size: 11.5pt; margin: 7pt 0 2pt; border-bottom: 0.6pt solid #666; }
+  p { margin: 0 0 3.5pt; }
+  ul { margin: 0 0 3.5pt; padding-left: 13pt; }
+  li { margin: 0 0 1.5pt; }
+  table { border-collapse: collapse; width: 100%; margin: 3pt 0 4pt; font-size: 11pt; }
+  th, td { border: 0.5pt solid #888; padding: 1.5pt 4pt; text-align: left; }
+  th { background: #eee; }
+  td.n, th.n { text-align: right; }
+</style>
+</head>
+<body>
+<h1>Disruption Response Agents for Supply Chain Risk</h1>
+<p class="by"><b>Divyansh Pandey · Track A (Agentic / Multi-Agent AI) · Scenario S1</b> ·
+github.com/divyanshpandey-dotcom/avathon-supply-chain-agents</p>
+
+<h2>1. Problem and domain</h2>
+<p>A disruption notice arrives as free text: a supplier, port or region is delayed. A planner must
+find which open orders are hit, which products run out before the late delivery, and the cheapest
+fix for each (wait, expedite, or switch supplier), or hand the notice to a person when it cannot
+be trusted. The hard part is reading. Notices misspell names, refer to things indirectly ("the
+port used by the supplier of order X") and state delays as words, weeks, date shifts or
+corrections. Everything after the reading is exact arithmetic over a database. A rules-only
+baseline that cannot read gets 24 of 40 outcomes right, so a language model is needed; a
+classical ML model does not fit because there is no label history and the answer is a
+calculation, not a prediction. Agents fit because the number of look-ups depends on the notice,
+the system spends money, and it must know when to stop and ask.</p>
+
+<h2>2. Approach and decisions</h2>
+<p>Three agents, each its own Claude Agent SDK session, pass typed messages (schema 2.1,
+documented with payloads in the README). A plain-code validator checks every hand-off, and a
+person approves any action costing more than 4,100.</p>
+<ul>
+<li><b>Agents, not one LLM or classical ML.</b> I built the alternatives and measured them. A
+single LLM with the same tools matches the agents on accuracy (table). I keep the agents for
+separation of duties: the reader cannot commit an action, the planner cannot change the reading,
+and each hand-off is checked on its own. Accuracy does not justify them on this data.</li>
+<li><b>Claude Agent SDK, not LangGraph, CrewAI or AutoGen.</b> Skills, hooks and memory are
+built in: each agent's procedure is a skill file, hooks enforce which tools and skills a role may
+call and write the trace, and memory holds facts a human confirmed. In LangGraph I would have
+built all three. Trade-offs accepted: Claude models only; each session starts the Claude Code
+binary (1.1 to 1.3 s measured); some built-in commands cannot be hidden, so isolation is
+enforced at call time and not by visibility.</li>
+<li><b>Python-sequenced sessions, not a lead agent with SDK subagents.</b> Subagent results
+return as free text and routing is the model's choice, which breaks typed hand-offs and a fixed
+order. The native pattern is the stated next step, with hand-offs submitted through a
+schema-checked tool.</li>
+<li><b>Three agents, not two or four.</b> They map to three judgements: read the notice (Signal
+Monitor), re-read it and work out exposure (Risk Assessor), choose and commit fixes (Mitigation
+Planner). Two was tested as an ablation (one agent plus code). A fourth "checker" agent was
+rejected: plain code caught 536 of 536 tampered hand-offs with no model cost or variance.</li>
+<li><b>Arithmetic in tools, not in the model.</b> Stock-out dates and costs come from the same
+rule code as the answer key, so scores measure reading and judgement, not sums.</li>
+<li><b>Bounded loops.</b> One revision after a validator rejection and one challenge between
+agents, then escalate. Unbounded debate was rejected for cost and unclear ownership.</li>
+</ul>
+<p><b>Where it can fail silently.</b> (a) <i>Invented tool calls or figures:</i> hooks deny
+tools outside the role, every figure in a hand-off must match a recorded tool result, and the
+committed action must equal the validated plan. (b) <i>Conflicting agent outputs:</i> one
+challenge round, then a person decides. (c) <i>A wrong reading that is fully grounded,</i> for
+example an unrelated duration quoted as the delay: plain code cannot see this, and 18 of 20 such
+injected faults pass the validator. The defences are the Risk Assessor's second reading and the
+approval packet, which shows the notice text beside the figures. This is the system's main
+residual risk.</p>
+
+<h2>3. Results and error analysis</h2>
+<table>
+<tr><th>System (40 development notices)</th><th class="n">Outcome</th><th class="n">Best fix</th><th class="n">Cost</th><th class="n">Time</th></tr>
+<tr><td>Three agents</td><td class="n">40/40</td><td class="n">23/23</td><td class="n">$7.17</td><td class="n">1,329 s</td></tr>
+<tr><td>One agent (Signal Monitor) + plain code</td><td class="n">40/40</td><td class="n">23/23</td><td class="n">$3.08</td><td class="n">548 s</td></tr>
+<tr><td>Single LLM, same tools and skills</td><td class="n">40/40</td><td class="n">23/23</td><td class="n">$7.25</td><td class="n">1,378 s</td></tr>
+<tr><td>Rules only, no LLM</td><td class="n">24/40</td><td class="n">16/23</td><td class="n">$0</td><td class="n">n/a</td></tr>
+</table>
+<p>All measured on <code>claude-opus-5-5</code>, one run per notice; cost is the SDK's own
+estimate (<code>results/eval/*_dev.json</code>). <b>Held-out set (40 notices, different seed and
+wording): not run with a model at the time of writing,</b> so these are development figures on
+the notices the prompts were written against, and should be read as an upper bound.</p>
+<ul>
+<li><b>The three-agent design shows no accuracy gain.</b> One agent plus code matches it at 43%
+of the cost. The benchmark is saturated at this model strength.</li>
+<li><b>The feedback loops never fired with a real model:</b> 0 revisions, 0 challenges and 0
+validator escalations in 40 runs. Their behaviour is shown only by fault injection and scripted
+tests, so the Risk Assessor's value is unmeasured.</li>
+<li><b>Where it fails:</b> fully grounded misreadings (above); and wording shift, which a
+template parser fitted on development notices shows is real (39/40 on development, 18/40 on
+held-out).</li>
+<li><b>Failure path, live:</b> when the reviewer rejects the costly actions, the run ends with
+those orders unactioned and recorded as rejected by a human
+(<code>results/traces/examples/</code>, with a live success path and edge case).</li>
+</ul>
+
+<h2>4. Production and limitations</h2>
+<p><b>Production.</b> Run one notice per queue job with the commit keyed by run id, so a retry
+cannot act twice. Every trace records the hash of each skill file and the schema version, so a
+new prompt or skill can be rolled out to a share of notices and compared without taking the
+system offline. Watch three rates: escalations, validator rejections and human overrides. The
+cost lever is model size: the Signal Monitor is 43% of spend, and a smaller model there is the
+next experiment, which would also show whether the second reader catches a weaker reader's
+errors.</p>
+<p><b>Limitation.</b> The data is synthetic and the held-out set is not blind: its answer keys
+are in the repository and some of its wording was seen during development. Before deployment the
+system needs real notices labelled by planners, and a measured catch rate for grounded
+misreadings. Demand is also taken at its average and safety stock is ignored.</p>
+</body>
+</html>

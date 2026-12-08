@@ -31,8 +31,8 @@ Every number in this file is labelled **measured** (with the command that prints
 | What plain code catches and what it cannot | **measured offline**: fault injection on dev (below) |
 | Scorer and tools are consistent with the answer key | **measured offline**: oracle 40/40 on dev |
 | The pipeline completes with a real model; the model loads its skills without being forced; what a live session lists and loads | **measured, smoke test only**: eight single-scenario runs of `agents` on dev (below) |
-| How well the agents read notices (any accuracy figure); how often the Risk Assessor challenges and whether its challenges help; cost and latency over the dev set | **not yet measured.** No dev evaluation has been run. |
-| `hybrid` and `single_llm` | **not yet measured.** Neither has ever been run with a model. |
+| How well the three LLM systems read notices on dev; cost and latency over the dev set | **measured**: `agents`, `hybrid` and `single_llm` each ran all 40 dev scenarios once on 2026-12-08 (see "Results: with a model") |
+| Whether the Risk Assessor's challenges help; whether the revision loop works with a real model | **not yet measured.** No challenge, revision or validator escalation occurred in the 120 dev runs, so there was nothing for them to act on |
 | Any held-out result of an LLM system | **not yet measured.** No LLM system has ever been run on `heldout`. |
 
 **Live runs so far (2026-12-08, model `claude-opus-5-5`, scripted approval policy, memory off).**
@@ -132,8 +132,8 @@ answer it, not to assume the answer. Three systems run behind one interface and 
 | `hybrid` | Signal Monitor agent, then plain code for risk, plan and commit. **It has no second read of the notice and no Planner**: two things are removed at once | only the two together: a gap to `agents` cannot be attributed to the second reading or to the later agents' judgement separately. The variant that would separate them (Signal Monitor + second reader, then code) does not exist; describing the existing one accurately was the cheaper fix and is what was done |
 | `single_llm` | one session with every tool and every skill; the same validator (through a `propose_plan` tool) and the same approval checkpoint stand before `submit_action` | whether separation helps once the single session gets the same checks (see "How comparable `single_llm` is" below) |
 
-`agents` has the smoke test above; `hybrid` and `single_llm` are **not yet measured** with a
-model, so no comparison exists yet. What the design gives the multi-agent system that one
+All three were run on the whole dev set and **tie at 40/40** (see "Results: with a model"),
+so on this data the comparison shows no accuracy difference. What the design gives the multi-agent system that one
 session cannot have is structural, and is tested offline:
 
 * a **second reader with a fresh context** (the Risk Assessor does not see the Signal Monitor's
@@ -154,15 +154,19 @@ by construction: it has no fresh-context second reader (it re-reads its own work
 every validator verdict as a tool result inside one context, where an agent gets a typed
 revision request in a new session; its tool-call cap is one figure sized for the whole job
 (the notice step's cap plus three per-order steps for the largest scope in the database)
-rather than one per stage; and the factor four is derived from the pipeline's shape, not from a measured
-run, because this system has never been run with a model.
+rather than one per stage; and the factor four is derived from the pipeline's shape, not from a
+measurement made before the limit was set (the later dev run of `single_llm` took 1,378 s for
+40 scenarios, measured, `results/eval/single_llm_dev.json`).
 
-If the measurements show `hybrid` or `single_llm` matching `agents`, the honest conclusion will
-be that the split is not earning its cost on this task. Stated plainly, before any measurement:
+This was written before any measurement: "if the measurements show `hybrid` or `single_llm`
+matching `agents`, the honest conclusion will be that the split is not earning its cost on this
+task." **They do match on dev (40/40 each), so that is the conclusion for accuracy on this
+data.** The reasons were stated in advance:
 
 * **The Risk Assessor's only decision of its own is whether to challenge the signal.** Its
-  per-order risk figures come from `assess_order_risk`; code computes the same. Its challenge
-  rate and the value of its challenges are not yet measured.
+  per-order risk figures come from `assess_order_risk`; code computes the same. It raised
+  no challenge in 33 dev sessions (measured), all on signals that were correct, so the value
+  of a challenge is not yet measured.
 * **The Planner's choice is determined by a documented rule** (lowest total cost, ties by
   earliest arrival: rule 8 in section 3 of `data/DATA_CARD.md`, given to the agents as
   convention 7 of `agent_workspace/CLAUDE.md`), and when it picks otherwise the validator's
@@ -710,7 +714,7 @@ reader (2 were stopped by the validator first), all 15 were challenged, all 15 e
 correct result when the Signal Monitor revised and in an escalation with both positions when
 it defended; 0 false challenges on 33 correct signals. That proves the **protocol**. The
 reader is a handful of keyword rules written knowing which mistakes are injected; it says
-nothing about whether a real model notices them. The eight live runs so far ended on the
+nothing about whether a real model notices them. The 40 dev runs of `agents` ended on the
 expected outcome with no challenge raised, so this is **not yet measured**. The opposite risk is not
 measured either: a wrong challenge that the first reader gives in to replaces a correct signal
 with a wrong one, and the offline control (0 false challenges on 33 correct signals) is of the
@@ -736,11 +740,34 @@ The oracle's delay claim is honest: its quote is the notice's own span for the d
 arithmetic goes through the tools, so it passes the same validator as an agent would.
 `run_eval` exits non-zero when any run has an error or is missing.
 
-### With a model
+### Results: with a model (dev, 40 scenarios, one run each, 2026-12-08)
 
-Only the smoke test in the first section: eight single-scenario runs of `agents` on dev, all
-ending on the expected outcome. That is **not an evaluation** and no accuracy is claimed from
-it. Still to run: the three LLM systems on all of dev; `heldout` once, at the end.
+All **measured** on `claude-opus-5-5`, scripted approval policy, memory off. Cost is the SDK's
+own estimate. Command: `.venv/bin/python -m eval.run_eval --system <name> --split dev
+--confirm-llm-spend`; detail in `results/eval/<name>_dev.json`; one trace per run in
+`results/traces/`.
+
+| System | Outcome | Entity | Delay | At-risk P / R | Best option | Escalation reason | Cost | Wall clock |
+|---|---|---|---|---|---|---|---|---|
+| `agents` | 40/40 | 33/33 | 33/33 | 23/23, 23/23 | 23/23 | 7/7 | $7.17 | 1,329 s |
+| `hybrid` | 40/40 | 33/33 | 33/33 | 23/23, 23/23 | 23/23 | 7/7 | $3.08 | 548 s |
+| `single_llm` | 40/40 | 33/33 | 33/33 | 23/23, 23/23 | 23/23 | 7/7 | $7.25 | 1,378 s |
+
+`agents` by stage: Signal Monitor $3.09 (40 sessions), Risk Assessor $2.21 (33), Planner $1.88
+(28). Actions were decided by the auto-approval rule 15 times and by the scripted reviewer 8
+times.
+
+How to read this:
+
+* **The three systems tie.** The three-agent design shows no accuracy gain over one agent plus
+  plain code, which costs 43% as much (derived: 3.08 / 7.17). On this data the two later agents
+  add cost and structural checks, not accuracy.
+* **The feedback loops never fired:** 0 revisions, 0 challenges, 0 validator escalations in the
+  40 `agents` runs. Their behaviour is shown only offline (fault injection, scripted tests).
+* **Dev is the set the prompts and skills were written against**, so these figures are an upper
+  bound, and the benchmark is saturated at this model strength. A smaller model on the Signal
+  Monitor is the experiment that could separate the systems (`FUTURE_WORK.md`, ruling 2).
+* **Held-out: not yet run with any LLM system.**
 
 ## Observability
 
@@ -754,13 +781,22 @@ report with its revision round, routing decisions, approval requests (with the r
 and decisions (the `agent` column names what decided), memory reads and writes, errors. Paths
 in traces and results are relative.
 
-**Example traces.** `results/traces/examples/` holds three traces in the current schema,
-produced by `.venv/bin/python -m eval.example_traces` with scripted models on the fake SDK
-(`system = "agents_scripted"` in `run_start`): a success path (`SCN-001`), a revision path
-(`SCN-001` with one wrong cost: validator finding, revision request, corrected plan) and an
-edge path (`SCN-028`: wrong delay, challenge, revision). They show every message and every
-control the system applies; they do not show a model's behaviour. The traces from a real model
-are the eight live ones listed in the first section, which are tracked too.
+**Example traces.** `results/traces/examples/` (see its `README.md`) holds:
+
+* **three live traces from a real model** (`claude-opus-5-5`, `system = "agents"`), each with a
+  rendered `.txt`: a **success path** (`success_path_SCN-001_live`: five at-risk orders, three
+  approvals at the checkpoint, all actions recorded), an **edge case**
+  (`edge_path_SCN-008_escalation_live`: two conflicting unconfirmed delays, escalated by the
+  Signal Monitor, no action) and a **failure path**
+  (`failure_path_SCN-001_human_rejects_live`: the reviewer rejects the three costly actions;
+  the run commits only the two auto-approved ones and reports three at-risk orders left without
+  an action);
+* **three scripted traces** (`*_scripted`, fake SDK, `system = "agents_scripted"`, produced by
+  `.venv/bin/python -m eval.example_traces`) that show the revision and challenge loops, which
+  never fired in a live run. They show every control the system applies; they do not show a
+  model's behaviour.
+
+Every live trace of the dev evaluation (120 runs) is tracked in `results/traces/` too.
 
 ## Cost and latency
 
@@ -783,7 +819,9 @@ are the eight live ones listed in the first section, which are tracked too.
   a human is excluded. `single_llm` gets 4 x this (derived from the pipeline's shape, never
   measured). Constants and derivation: `src/scm_agents/config.py`;
   `tests/test_recheck_findings.py` re-reads the figures from the five traces.
-* **A dev-wide cost or latency figure: not yet measured.**
+* **Measured, whole dev set** (40 scenarios, one run each, 2026-12-08): `agents` $7.17 and
+  1,329 s; `hybrid` $3.08 and 548 s; `single_llm` $7.25 and 1,378 s (`results/eval/*_dev.json`).
+  Derived per scenario: $0.18 / 33 s, $0.08 / 14 s, $0.18 / 34 s (totals divided by 40).
 * **Retries** are each bounded at 1 (schema, revision, challenge, skill, transient). One is a
   judgement: no failure rate has been observed to tune it against. A transient retry happens
   only while nothing has been committed.
@@ -863,8 +901,9 @@ prompts and never uses memory.
 
 | Path | Contents |
 |---|---|
-| `results/traces/<split>-<scenario>-<system>-<utc>.jsonl` | trace of one run (git-ignored, except the eight live traces this file cites) |
-| `results/traces/examples/` | three scripted-model traces in the current schema (tracked) |
+| `results/traces/<split>-<scenario>-<system>-<utc>.jsonl` | trace of one run (tracked for the cited smoke-test runs and the dev evaluation) |
+| `results/traces/examples/` | three live traces (success, edge case, failure path) and three scripted-model traces (tracked) |
+| `docs/writeup.pdf` | the 1-2 page technical write-up (source `docs/writeup.html`) |
 | `results/runs/<system>/<split>/<scenario>.json` | `RunResult` of the latest run (what the scorer reads; git-ignored, rewritten by every run) |
 | `results/eval/<system>_<split>.json` | summary and per-scenario detail (tracked) |
 | `results/eval/fault_injection_<split>.json` | fault-injection counts |
@@ -899,9 +938,9 @@ prompts and never uses memory.
 ## Limitations
 
 * No evaluation of the current system with a model: eight smoke-test runs, no dev run, no
-  held-out run, and `hybrid` / `single_llm` never run (see the first table).
-* The Risk Assessor's only decision of its own is whether to challenge; its challenge rate and
-  the value of its challenges are not yet measured. A wrong challenge the first reader gives in
+  held-out run of an LLM system (see the first table).
+* The Risk Assessor's only decision of its own is whether to challenge; it raised no challenge on dev,
+  so the value of its challenges is not yet measured. A wrong challenge the first reader gives in
   to can make a correct signal worse.
 * The Planner's choice is determined by a documented rule and the validator names the cheaper
   option on revision; `hybrid` cannot separate the Planner's contribution from the second
