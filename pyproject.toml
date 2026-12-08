@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scm-disruption"
+version = "2.0.0"
+description = "Multi-agent supplier-disruption response (Claude Agent SDK) with rules, tools, evaluation and a deterministic synthetic-data generator"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.3.2",
+    "claude-agent-sdk==0.2.190",
+    "pydantic==2.14.4",
+]
+
+[project.optional-dependencies]
+test = ["pytest==8.4.2", "jsonschema==4.26.0"]
+
+[project.scripts]
+scm-datagen = "scm_datagen.cli:main"
+scm-agents = "scm_agents.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
