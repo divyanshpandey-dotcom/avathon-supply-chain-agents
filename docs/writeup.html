@@ -82,9 +82,14 @@ one run per notice; cost is the SDK's own estimate (<code>results/eval/*_heldout
 Entity, delay, affected orders and escalation reason were also all correct for the three LLM
 systems. The development set gave the same 40/40 tie.</p>
 <ul>
-<li><b>The three-agent design shows no accuracy gain.</b> One agent plus code matches it at 43% of
-the cost. The benchmark is saturated at this model strength, so it cannot separate the
-systems.</li>
+<li><b>At this task complexity, one agent plus code beats the multi-agent design.</b> Same
+accuracy at 43% of the cost and time. The workflow is a fixed line of three steps, and two of
+them are arithmetic that code does exactly, so extra agents have nothing to add. The benchmark
+is saturated at this model strength and cannot separate the systems.</li>
+<li><b>Expectation, not a result:</b> multi-agent should pull ahead as the workflow grows, for
+example when later steps need judgement (negotiating with suppliers, trading off several
+disruptions at once) or when one context can no longer hold every tool and procedure. I did
+not test this.</li>
 <li><b>The validator caught one real model error.</b> On held-out <code>SCN-031</code> the
 Planner chose to wait (total 3,588.72) when expediting was cheaper (2,585.93). Plain code
 rejected the plan and the single revision was correct. The plain-code planner of the one-agent

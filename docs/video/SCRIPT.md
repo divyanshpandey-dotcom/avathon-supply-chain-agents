@@ -36,7 +36,7 @@ And this is the failure path. The reviewer rejects the three costly actions. The
 
 ## 3. Results (slide 8)
 
-Results. On the held-out set, forty notices with a different seed and different wording, all three language-model systems scored forty out of forty. The rules baseline scored nineteen. So here is the honest finding. Three agents gave no accuracy gain. One agent plus plain code matched them at less than half the cost. One caveat: the held-out set is synthetic, and it is not fully blind.
+Results. On the held-out set, forty notices with a different seed and different wording, all three language-model systems scored forty out of forty. The rules baseline scored nineteen. So here is the honest finding. At this level of task complexity, one agent plus plain code beat the multi-agent design: the same accuracy, at less than half the cost. If the workflow gets more complex, I expect multiple agents to pull ahead, but that is not tested yet. One caveat: the held-out set is synthetic, and it is not fully blind.
 
 ## 3. What didn't work (slide 9)
 

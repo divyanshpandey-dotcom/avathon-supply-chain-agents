@@ -176,7 +176,8 @@ td.n,th.n{text-align:right}
     <tr><td>Single LLM, same tools</td><td class="n g">40/40</td><td class="n">24/24</td><td class="n">$7.27</td><td class="n">1,423 s</td></tr>
     <tr><td class="dim">Rules only, no LLM</td><td class="n r">19/40</td><td class="n r">9/24</td><td class="n dim">$0</td><td class="n dim">n/a</td></tr>
   </table>
-  <p style="margin-top:36px"><span class="y">Honest finding:</span> three agents gave no accuracy gain. One agent plus plain code matched them at 43% of the cost.</p>
+  <p style="margin-top:30px"><span class="y">Honest finding:</span> at this task complexity, one agent plus plain code beat the multi-agent design: same accuracy at 43% of the cost.</p>
+  <p style="font-size:34px"><span class="a">Expectation, not yet tested:</span> as the workflow gets more complex, multi-agent can pull ahead.</p>
   <p class="dim" style="font-size:30px">Caveat: synthetic data, and the held-out set is not fully blind (its keys are in the repo; some wording was seen during development). Development set: the same 40/40 tie.</p>
   <div class="foot"><span>Measured, one run per notice, cost as reported by the SDK · results/eval/*_heldout.json</span><span>8</span></div>
 </section>

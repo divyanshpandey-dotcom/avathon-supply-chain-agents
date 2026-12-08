@@ -794,6 +794,14 @@ held-out.
 | `single_llm` | 40/40 | 33/33 | 33/33 | 24/24, 24/24 | 24/24 | 7/7 | $7.27 | 1,423 s |
 | `rule` (no LLM) | 19/40 | 12/33 | 12/33 | 9/12, 9/24 | 9/24 | n/a | $0 | n/a |
 
+* **Reading of the comparison: at this task complexity, one agent plus code is the better
+  system.** `hybrid` matches `agents` and `single_llm` on every measure at 43% of the cost and
+  time. The workflow is a fixed line of three steps and two of them are arithmetic that code
+  does exactly, so the extra agents have nothing to add.
+* **Expectation, not a result:** a multi-agent design should pull ahead as the workflow grows,
+  for example when later steps need judgement rather than a rule (negotiating with suppliers,
+  trading off several disruptions at once), or when one context can no longer hold every tool
+  and procedure. Nothing in this repository tests that.
 * **The tie holds on held-out.** No accuracy difference between the three LLM systems; `hybrid`
   costs 43% of `agents` (derived: 3.11 / 7.32).
 * **One real model error, caught by plain code.** On `SCN-031` the Planner chose `wait` (total
