@@ -96,14 +96,16 @@ td.n,th.n{text-align:right}
 
 <section class="s" id="s5">
   <p class="k">2 · Decision one</p>
-  <h2>Claude Agent SDK, not LangGraph</h2>
+  <h2>Claude Agent SDK, not LangGraph or pi</h2>
   <div class="row">
     <div class="box"><h3>Skills</h3><p>Each agent's procedure is a skill file, loaded only by its role</p></div>
     <div class="box"><h3>Hooks</h3><p>Enforce which tools and skills a role may call, and write the trace</p></div>
     <div class="box"><h3>Memory</h3><p>Holds only facts a human confirmed</p></div>
   </div>
   <p style="margin-top:40px">Built in here. In LangGraph, CrewAI or AutoGen I would have built all three myself.</p>
-  <p><span class="r">Trade-off accepted:</span> Claude models only, and each session starts a CLI process (1.1 to 1.3 s measured).</p>
+  <p><span class="g">Not tied to Claude models:</span> an LLM gateway can route the same agents to Gemini <span class="dim">(not tested here)</span>.</p>
+  <p><span class="a">Other option considered:</span> the pi agent runtime, model-agnostic by default.</p>
+  <p class="dim" style="font-size:30px"><span class="r">Trade-off accepted:</span> each session starts a CLI process (1.1 to 1.3 s measured).</p>
   <div class="foot"><span>agent_workspace/.claude/skills/ · src/scm_agents/sdk_runner.py</span><span>4</span></div>
 </section>
 

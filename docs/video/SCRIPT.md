@@ -1,6 +1,6 @@
 # Walkthrough video: script
 
-The video is `avathon_trackA_walkthrough.mp4` (3 min 24 s, 1920x1080; not tracked in git, see the link in the main README). Slides: `slides.html` (open with `?s=1` to `?s=12`). The narration is the author's own voice, synthesised from his voice sample; the title slide says so.
+The video is `avathon_trackA_walkthrough.mp4` (about 3.5 minutes, 1920x1080; not tracked in git, see the link in the main README). Slides: `slides.html` (open with `?s=1` to `?s=12`). The narration is the author's own voice, synthesised from his voice sample; the title slide says so.
 
 ## Title
 
@@ -20,7 +20,7 @@ Here is the design. Three agents, each in its own session. The Signal Monitor re
 
 ## 2. Decision one: framework (slide 4)
 
-Decision one: the framework. I chose the Claude Agent SDK over LangGraph, because skills, hooks and memory are built in. Each agent's procedure is a skill file. Hooks enforce which tools a role may call, and they write the trace. In LangGraph I would have built all three myself. The trade-off is that I'm tied to Claude models.
+Decision one: the framework. I chose the Claude Agent SDK over LangGraph, because skills, hooks and memory are built in. Each agent's procedure is a skill file. Hooks enforce which tools a role may call, and they write the trace. In LangGraph I would have built all three myself. And I am not tied to Claude models. Through an LLM gateway, the same agents can run on Gemini. The other option I considered was the Pi runtime.
 
 ## 2. Decisions two and three (slide 5)
 

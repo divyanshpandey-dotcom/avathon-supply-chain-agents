@@ -217,9 +217,19 @@ claim.
 
 **Trade-offs accepted:**
 
-* **Provider lock-in.** Skills, hooks and the permission flow are Claude-specific. The tools,
-  schemas, validator and scorer are plain Python and would survive a change of framework; the
-  agent runner (`sdk_runner.py`), the skills and the fake SDK would be rewritten.
+* **Framework lock-in, not model lock-in.** The SDK speaks the Anthropic API format, and its
+  base URL is configurable, so an LLM gateway that translates that format (LiteLLM, for
+  example) can route each agent's calls to another provider's model such as Gemini. Model
+  choice is already per agent in the config file. **Not tested here:** every measurement in
+  this repository is on Claude models, and whether another model follows the skills and the
+  structured-output contract as well is unknown. What is Claude-specific is the framework
+  layer: skills, hooks and the permission flow. The tools, schemas, validator and scorer are
+  plain Python and would survive a change of framework; the agent runner (`sdk_runner.py`),
+  the skills and the fake SDK would be rewritten.
+* **The other harness considered was the pi agent runtime**, which is model-agnostic without a
+  gateway. I stayed with the Agent SDK because the per-tool permission callback and hooks that
+  the human checkpoint and role enforcement rest on are built in, and because I had hands-on
+  experience with it. This is a design judgement; I did not build the system on pi.
 * **Hand-rolled orchestration.** Typed hand-offs and sequencing are my code, with my bugs, and
   none of the persistence or visualisation a graph framework ships.
 * **A CLI subprocess per session.** The SDK drives a bundled Claude Code CLI. That is a process

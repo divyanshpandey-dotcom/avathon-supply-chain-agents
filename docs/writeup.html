@@ -46,10 +46,7 @@ separation of duties: the reader cannot commit an action, the planner cannot cha
 and each hand-off is checked on its own. Accuracy does not justify them on this data.</li>
 <li><b>Claude Agent SDK, not LangGraph, CrewAI or AutoGen.</b> Skills, hooks and memory are
 built in: each agent's procedure is a skill file, hooks enforce which tools and skills a role may
-call and write the trace, and memory holds facts a human confirmed. In LangGraph I would have
-built all three. Trade-offs accepted: Claude models only; each session starts the Claude Code
-binary (1.1 to 1.3 s measured); some built-in commands cannot be hidden, so isolation is
-enforced at call time and not by visibility.</li>
+call and write the trace, and memory holds facts a human confirmed. In LangGraph I would have built all three. The other harness considered was the pi runtime, which is model-agnostic by default. The SDK does not tie me to Claude models: an LLM gateway can route the same agents to Gemini (not tested here; all results are on Claude). Trade-offs accepted: each session starts the Claude Code binary (1.1 to 1.3 s measured), and some built-in commands cannot be hidden, so isolation is enforced at call time.</li>
 <li><b>Python-sequenced sessions, not a lead agent with SDK subagents.</b> Subagent results
 return as free text and routing is the model's choice, which breaks typed hand-offs and a fixed
 order. The native pattern is the stated next step, with hand-offs submitted through a
