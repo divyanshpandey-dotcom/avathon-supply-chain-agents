@@ -901,7 +901,7 @@ prompts and never uses memory.
 
 | Path | Contents |
 |---|---|
-| `results/traces/<split>-<scenario>-<system>-<utc>.jsonl` | trace of one run (tracked for the cited smoke-test runs and the dev evaluation) |
+| `results/traces/<split>-<scenario>-<system>-<utc>.jsonl` | trace of one run (git-ignored, except the eight live smoke-test traces this file cites) |
 | `results/traces/examples/` | three live traces (success, edge case, failure path) and three scripted-model traces (tracked) |
 | `docs/writeup.pdf` | the 1-2 page technical write-up (source `docs/writeup.html`) |
 | `results/runs/<system>/<split>/<scenario>.json` | `RunResult` of the latest run (what the scorer reads; git-ignored, rewritten by every run) |
