@@ -1,0 +1,459 @@
+"""Skills, hooks and memory: the three SDK features the design leans on.
+
+All offline. The fake SDK models skill discovery the way the SDK documents
+it (``Skill`` in ``tools``, the name in ``skills``, a SKILL.md under
+``<cwd>/.claude/skills`` with the ``project`` setting source). What a real
+model does with a skill, and whether it chooses to load one unprompted, is
+not something these tests can show.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+import re
+import sqlite3
+from collections import Counter
+
+import pytest
+
+from _support import costly, direct, events, honest, pick, reading, run, scenario_for
+from eval.scorer import load_key
+from scm_agents import memory, prompts, skills, testing, validator
+from scm_agents.config import AGENT_WORKSPACE, PROJECT_ROOT, RunConfig, load_config
+from scm_agents.memory import MemoryStore, MemoryWriteRefused
+from scm_agents.orchestrator import run_multi_agent
+from scm_agents.schemas import SignalPayload
+from scm_agents.sdk_runner import IsolationError, skill_name
+from scm_agents.testing import FakeSDK, honest_signal
+from scm_agents.toolbox import (
+    FIND_AFFECTED_ORDERS, RECALL_FACTS, RESOLVE_ENTITY, TOOL_SPECS, role_tools,
+)
+
+
+@pytest.fixture(scope="module")
+def key():
+    return load_key("dev")
+
+
+@pytest.fixture()
+def cfg(tmp_path):
+    return load_config(split="dev", results_dir=tmp_path, approval_threshold=0.0,
+                       memory_file=tmp_path / "memory" / "facts.jsonl")
+
+
+def go(cfg, ks, behaviours, **kw):
+    sdk = FakeSDK(behaviours)
+    return run(run_multi_agent(cfg, scenario_for(cfg, ks), query_fn=sdk, **kw)), sdk
+
+
+# ====================================================================== skills
+
+
+def test_every_skill_is_one_self_contained_file_with_valid_frontmatter():
+    on_disk = sorted(p.name for p in skills.SKILLS_DIR.iterdir() if p.is_dir())
+    assert on_disk == sorted(skills.ALL_SKILLS)
+    for name in skills.ALL_SKILLS:
+        folder = skills.SKILLS_DIR / name
+        # supporting files could only be read with Read / Bash, which no agent has
+        assert [p.name for p in folder.iterdir()] == ["SKILL.md"]
+        meta = skills.frontmatter(name)
+        assert meta["name"] == name and len(meta["description"]) > 20
+        assert re.fullmatch(r"[a-z0-9-]+", name)
+
+
+def test_each_role_sees_only_its_own_skills_and_every_role_can_escalate():
+    roles = {r: set(s) for r, s in skills.ROLE_SKILLS.items() if r != "single_llm"}
+    assert set().union(*roles.values()) == set(skills.ALL_SKILLS)
+    shared = set.intersection(*roles.values())
+    assert shared == {skills.ESCALATION_POLICY}
+    for a in roles:
+        for b in roles:
+            if a != b:
+                assert roles[a] & roles[b] == shared
+    # required skills are loadable by the role that needs them
+    for (agent, _phase), required in skills.REQUIRED_SKILLS.items():
+        assert set(required) <= set(skills.ROLE_SKILLS[agent])
+    # every gated tool is gated by a skill its role can load
+    for role, tools in (("signal_monitor", role_tools("signal_monitor")),
+                        ("risk_assessor", role_tools("risk_assessor")),
+                        ("mitigation_planner", role_tools("mitigation_planner")
+                         + role_tools("mitigation_planner:commit"))):
+        for tool in tools:
+            if tool in skills.TOOL_SKILL:
+                assert skills.TOOL_SKILL[tool] in skills.ROLE_SKILLS[role], tool
+
+
+def test_system_prompts_are_short_and_name_the_skills_instead_of_repeating_them():
+    for agent, template in (("signal_monitor", prompts.SIGNAL_MONITOR_PROMPT),
+                            ("risk_assessor", prompts.RISK_ASSESSOR_PROMPT),
+                            ("mitigation_planner", prompts.MITIGATION_PLANNER_PROMPT)):
+        prompt = prompts.system_prompt(template, skills.ROLE_SKILLS[agent])
+        bodies = [skills.skill_file(n).read_text(encoding="utf-8") for n in skills.ROLE_SKILLS[agent]]
+        assert all(name in prompt for name in skills.ROLE_SKILLS[agent])
+        assert len(prompt) < sum(len(b) for b in bodies)
+        assert "Skill" in prompt and "system reminder" in prompt.lower()
+
+
+def test_trace_records_which_agent_loaded_which_skill_and_when(cfg, key):
+    ks = pick(key, "mitigate", costly)
+    result, sdk = go(cfg, ks, honest(cfg, ks))
+    trace = events(cfg, result)
+    loaded = [(e["agent"], e["data"]["phase"], e["data"]["skill"]) for e in trace
+              if e["type"] == "skill_loaded"]
+    called = [(s["options"].system_prompt and s["role"], args["skill"])
+              for s in sdk.sessions for name, args in s["calls"] if name == "Skill"]
+    assert len(loaded) == len(called) > 0
+    assert ("signal_monitor", "main", skills.READING_NOTICES) in loaded
+    assert ("risk_assessor", "main", skills.ASSESSING_RISK) in loaded
+    assert ("mitigation_planner", "commit", skills.PLANNING_MITIGATION) in loaded
+    assert all(e["t_rel_s"] >= 0 and e["seq"] > 0 for e in trace if e["type"] == "skill_loaded")
+    # one check per hand-off: required vs loaded, by the validator
+    checks = [e for e in trace if e["type"] == "skill_check"]
+    assert len(checks) == len(sdk.sessions) and all(e["data"]["passed"] for e in checks)
+    assert all(e["agent"] == "validator" for e in checks)
+    # per-session summary on agent_end, and the SDK's own list on session_init
+    ends = [e["data"]["skills_loaded"] for e in trace if e["type"] == "agent_end"]
+    assert all(ends)
+    inits = [e["data"]["skills"] for e in trace if e["type"] == "session_init"]
+    assert inits[0] == list(skills.ROLE_SKILLS["signal_monitor"])
+
+
+def test_hook_refuses_a_domain_tool_until_its_skill_is_loaded(cfg, key):
+    ks = pick(key, "mitigate", costly)
+    seen = {}
+
+    async def eager(prompt, call):
+        seen["early"] = await call(RESOLVE_ENTITY, {"name": "anything"})
+        return await honest(cfg, ks)["signal"](prompt, call)
+
+    result, _ = go(cfg, ks, {**honest(cfg, ks), "signal": eager})
+    assert "Load the skill scm-reading-notices" in seen["early"]["denied"]
+    denied = next(e for e in events(cfg, result) if e["type"] == "tool_denied")
+    assert denied["data"]["tool"] == "resolve_entity" and "has not been loaded" in denied["data"]["reason"]
+    # the refused call never reached the tool: nothing in the evidence ledger for it
+    calls = [e["data"]["tool"] for e in events(cfg, result) if e["type"] == "tool_call"]
+    assert calls[0] == "read_notice"
+    assert result.outcome == "mitigate"
+
+
+def test_handoff_without_the_required_skill_is_retried_once_then_escalated(cfg, key):
+    ks = pick(key, "mitigate", costly)
+    case_signal = {}
+
+    async def capture(prompt, call):
+        case_signal["v"] = await honest(cfg, ks)["signal"](prompt, call)
+        return case_signal["v"]
+    go(cfg, ks, {**honest(cfg, ks), "signal": capture})
+
+    prompts_seen = []
+
+    async def from_memory(prompt, _call):
+        """A well-formed hand-off produced without loading any skill."""
+        prompts_seen.append(prompt)
+        return case_signal["v"]
+
+    result, sdk = go(cfg, ks, {**honest(cfg, ks), "signal": from_memory})
+    assert result.outcome == "escalate" and result.escalation["code"] == "skill_not_loaded"
+    assert result.escalation["source"] == "signal_monitor"
+    assert len(sdk.sessions) == 1 + cfg.skill_retries == 2
+    assert result.interactions["skill_retries"] == 1
+    assert "scm-reading-notices" in prompts_seen[1] and prompts_seen[1] != prompts_seen[0]
+    checks = [e["data"] for e in events(cfg, result) if e["type"] == "skill_check"]
+    assert [c["passed"] for c in checks] == [False, False] and checks[0]["missing"]
+    assert result.entity_id is None                       # nothing delivered
+
+    attempts = {"n": 0}
+
+    async def learns(prompt, call):
+        attempts["n"] += 1
+        if attempts["n"] == 1:
+            return case_signal["v"]
+        return await honest(cfg, ks)["signal"](prompt, call)
+
+    result, sdk = go(cfg, ks, {**honest(cfg, ks), "signal": learns})
+    assert result.outcome == "mitigate" and result.interactions["skill_retries"] == 1
+
+
+def test_isolation_preflight_fails_closed(tmp_path, cfg, key, monkeypatch):
+    assert skills.isolation_problems() == []              # the checked-in workspace is clean
+    settings = json.loads((AGENT_WORKSPACE / ".claude" / "settings.json").read_text())
+    assert settings["autoMemoryEnabled"] is False
+    assert any("CLAUDE.md" in g for g in settings["claudeMdExcludes"])
+    assert not (AGENT_WORKSPACE / ".claude" / "settings.local.json").exists()
+
+    workspace = tmp_path / "outer" / "inner" / "agent_workspace"
+    (workspace / ".claude" / "skills").mkdir(parents=True)
+    problems = skills.isolation_problems(workspace)
+    assert any("CLAUDE.md" in p for p in problems) and any("missing" in p for p in problems)
+    for name in skills.ALL_SKILLS:
+        (workspace / ".claude" / "skills" / name).mkdir()
+        (workspace / ".claude" / "skills" / name / "SKILL.md").write_text("---\nname: x\n---\n")
+    (workspace / "CLAUDE.md").write_text("conventions")
+    assert skills.isolation_problems(workspace) == []
+    (tmp_path / "outer" / "CLAUDE.md").write_text("someone else's instructions")
+    problems = skills.isolation_problems(workspace)
+    assert len(problems) == 1 and "would be loaded into every agent session" in problems[0]
+
+    # a session refuses to start rather than run with foreign instructions
+    monkeypatch.setattr(skills, "isolation_problems", lambda *_: ["x/CLAUDE.md would be loaded"])
+    ks = pick(key, "mitigate")
+    result, sdk = go(cfg, ks, honest(cfg, ks))
+    assert sdk.sessions == [] and result.outcome == "escalate"
+    assert IsolationError.__name__ in result.error and result.escalation["code"] == "internal_error"
+
+
+def test_skill_tool_input_is_read_under_any_documented_key():
+    assert skill_name({"skill": "a"}) == skill_name({"name": "a"}) == skill_name({"command": "/a"}) == "a"
+    assert skill_name(None) == "" and skill_name({}) == ""
+
+
+def _split_shingles(split: str, n: int = 4) -> Counter:
+    db = load_config(split=split).database
+    conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    counts: Counter = Counter()
+    for (text,) in conn.execute("SELECT notice_text FROM disruption_events"):
+        words = re.findall(r"[a-z]+", text.lower())
+        counts.update({" ".join(words[i:i + n]) for i in range(len(words) - n + 1)})
+    conn.close()
+    return counts
+
+
+def test_nothing_the_agents_read_carries_wording_only_the_heldout_split_uses():
+    """Held-out-only phrasing = a four-word run found in at least two held-out
+    notices and in no dev notice. None may appear in a prompt, a skill, a
+    tool description or the workspace conventions. (The failure message
+    gives a count, never the phrases.)"""
+    dev, heldout = _split_shingles("dev"), _split_shingles("heldout")
+    only = {s for s, n in heldout.items() if n >= 2 and s not in dev}
+    assert only, "the held-out split is expected to have phrasing of its own"
+    texts = [(AGENT_WORKSPACE / "CLAUDE.md").read_text(encoding="utf-8")]
+    texts += [skills.skill_file(n).read_text(encoding="utf-8") for n in skills.ALL_SKILLS]
+    texts += [v for k, v in vars(prompts).items() if isinstance(v, str) and k.isupper()]
+    texts += [spec.description + json.dumps(spec.input_schema) for spec in TOOL_SPECS.values()]
+    # all code except the notice generator itself, which has to contain the templates
+    texts += [p.read_text(encoding="utf-8") for p in (PROJECT_ROOT / "src").rglob("*.py")
+              if "scm_datagen" not in p.parts]
+    texts += [p.read_text(encoding="utf-8") for folder in ("tests", "eval")
+              for p in (PROJECT_ROOT / folder).glob("*.py")]
+    leaked = 0
+    for text in texts:
+        words = re.findall(r"[a-z]+", text.lower())
+        leaked += len({" ".join(words[i:i + 4]) for i in range(len(words) - 3)} & only)
+    assert leaked == 0, f"{leaked} held-out-only four-word runs appear in agent-visible text"
+
+
+# ======================================================================= hooks
+
+
+def test_hooks_enforce_and_observe_and_a_crashing_hook_blocks_the_call(cfg, key):
+    ks = pick(key, "mitigate", costly)
+    result, sdk = go(cfg, ks, honest(cfg, ks))
+    options = sdk.sessions[0]["options"]
+    assert set(options.hooks) == {"PreToolUse", "PostToolUse", "PostToolUseFailure"}
+    for matchers in options.hooks.values():
+        assert len(matchers) == 1 and matchers[0].matcher is None        # every tool
+        if hasattr(matchers[0], "on_failure"):
+            assert matchers[0].on_failure == "block"
+    # observation: every tool call of the fake model is in the trace, with its result
+    trace = events(cfg, result)
+    n_calls = sum(1 for s in sdk.sessions for name, _ in s["calls"] if name != "Skill")
+    assert len([e for e in trace if e["type"] == "tool_call"]) == n_calls
+    assert len([e for e in trace if e["type"] in ("tool_result", "tool_failure")]) == n_calls
+
+
+# ====================================================================== memory
+
+
+HUMAN = {"decision": "approved", "decided_by": "human", "reviewer": "human:terminal"}
+
+
+def _store(tmp_path, emitted=None, **over):
+    emit = (lambda type_, agent=None, **data: emitted.append((type_, agent, data))) \
+        if emitted is not None else None
+    return MemoryStore(tmp_path / "facts.jsonl", **{
+        "mode": "on", "run_id": "run-abc", "event_id": "EVT-1", "split": "dev", "emit": emit,
+        **over})
+
+
+def test_memory_is_written_only_on_a_human_decision_with_full_provenance(tmp_path):
+    emitted = []
+    store = _store(tmp_path, emitted)
+    for decision in ({**HUMAN, "decided_by": "scripted_policy"},
+                     {**HUMAN, "decided_by": "auto_approval_rule"},
+                     {**HUMAN, "decided_by": "system_refusal"},
+                     {**HUMAN, "decided_by": "signal_monitor"},          # an agent's own conclusion
+                     {**HUMAN, "decision": "rejected"},
+                     {"decision": "approved"}):
+        with pytest.raises(MemoryWriteRefused):
+            store.remember("alias_confirmation", "Acme Ltd", {"entity_id": "SUP-1"}, decision)
+    with pytest.raises(MemoryWriteRefused):
+        store.remember("free_text_note", "x", {}, HUMAN)
+    assert memory.read_facts(store.path) == []
+    assert [e[0] for e in emitted] == ["memory_write_refused"] * 7
+
+    fact = store.remember("alias_confirmation", "  ACME   Ltd ", {"entity_id": "SUP-1"}, HUMAN)
+    assert fact["key"] == "acme ltd" and memory.has_provenance(fact)
+    assert fact["provenance"]["confirmed_by"] == "human:terminal"
+    assert (fact["provenance"]["run_id"], fact["provenance"]["event_id"]) == ("run-abc", "EVT-1")
+    assert emitted[-1][0] == "memory_write" and memory.read_facts(store.path) == [fact]
+
+
+def test_memory_is_never_written_from_the_heldout_split_or_an_evaluation(tmp_path):
+    with pytest.raises(MemoryWriteRefused, match="heldout"):
+        _store(tmp_path, split="heldout").remember("alias_confirmation", "x", {}, HUMAN)
+    with pytest.raises(ValueError, match="evaluation"):
+        _store(tmp_path, evaluation=True)
+    with pytest.raises(ValueError, match="memory must be off"):
+        RunConfig(evaluation=True, memory_mode="on")
+    with pytest.raises(ValueError, match="memory must be off"):
+        load_config(memory_mode="on", evaluation=True)
+    off = _store(tmp_path, mode="off", evaluation=True)
+    assert off.remember("alias_confirmation", "x", {}, HUMAN) is None
+    assert not (tmp_path / "facts.jsonl").exists()
+    assert RunConfig().memory_mode == "off"               # off unless asked for
+
+
+def test_recall_serves_only_facts_with_provenance_and_is_always_traced(tmp_path):
+    emitted = []
+    store = _store(tmp_path, emitted)
+    good = store.remember("alias_confirmation", "Acme", {"entity_id": "SUP-1"}, HUMAN)
+    with open(store.path, "a", encoding="utf-8") as handle:
+        handle.write(json.dumps({"fact_id": "fact-x", "kind": "alias_confirmation", "key": "acme",
+                                 "value": {"entity_id": "SUP-2"}}) + "\n")
+        handle.write(json.dumps({"fact_id": "fact-y", "kind": "alias_confirmation", "key": "acme",
+                                 "value": {"entity_id": "SUP-3"},
+                                 "provenance": {"confirmed_by": "signal_monitor", "run_id": "r",
+                                                "event_id": "e", "decision": "approved",
+                                                "recorded_at": "t"}}) + "\n")
+    out = store.recall("alias_confirmation", "ACME", agent="signal_monitor")
+    assert out["facts"] == [good] and out["dropped_without_provenance"] == 2
+    assert "not evidence" in out["note"]
+    read = emitted[-1]
+    assert read[0] == "memory_read" and read[1] == "signal_monitor"
+    assert read[2]["fact_ids"] == [good["fact_id"]] and read[2]["dropped_without_provenance"] == 2
+
+
+def test_memory_reset_restores_the_fixed_checked_in_state(tmp_path):
+    assert memory.INITIAL_STATE.is_file() and memory.read_facts(memory.INITIAL_STATE) == []
+    store = _store(tmp_path)
+    store.remember("alias_confirmation", "Acme", {"entity_id": "SUP-1"}, HUMAN)
+    assert len(memory.read_facts(store.path)) == 1
+    assert memory.reset(store.path) == 0 and memory.read_facts(store.path) == []
+
+
+def test_memory_end_to_end_human_writes_agent_reads_validator_wants_fresh_evidence(cfg, key):
+    ks = pick(key, "mitigate", lambda s: costly(s) and direct(s))
+    on = dataclasses.replace(cfg, memory_mode="on", approval_mode="interactive")
+    written = ks["scope"]["name_as_written"]
+
+    # memory off (the default): no recall tool at all, nothing written
+    result, sdk = go(cfg, ks, honest(cfg, ks))
+    assert all("recall_confirmed_facts" not in " ".join(s["options"].allowed_tools)
+               for s in sdk.sessions)
+    assert not cfg.memory_file.exists()
+    assert not any(e["type"].startswith("memory") for e in events(cfg, result))
+
+    # a scripted policy "approval" confirms nothing
+    scripted = dataclasses.replace(cfg, memory_mode="on")
+    result, _ = go(scripted, ks, honest(scripted, ks))
+    assert result.outcome == "mitigate" and memory.read_facts(cfg.memory_file) == []
+
+    # a human approval at the checkpoint does, with who / which run
+    result, sdk = go(on, ks, honest(on, ks), input_fn=lambda _p: "a", print_fn=lambda *_: None)
+    facts = memory.read_facts(cfg.memory_file)
+    assert facts and all(memory.has_provenance(f) for f in facts)
+    alias = next(f for f in facts if f["kind"] == "alias_confirmation")
+    assert alias["key"] == memory.key_of(written)
+    assert alias["value"]["entity_id"] == ks["scope"]["entity_id"]
+    assert alias["provenance"]["run_id"] == result.run_id
+    assert alias["provenance"]["confirmed_by"] == "human:terminal"
+    writes = [e for e in events(on, result) if e["type"] == "memory_write"]
+    assert len(writes) == len(facts)
+    # who may read: the monitor and the planner; never the second reader
+    by_role = {s["role"]: " ".join(s["options"].allowed_tools) for s in sdk.sessions}
+    assert RECALL_FACTS in by_role["signal"] and RECALL_FACTS in by_role["plan"]
+    assert RECALL_FACTS not in by_role["risk"] and RECALL_FACTS not in by_role["commit"]
+
+    # next run: the monitor recalls the fact (traced) and still resolves the entity itself
+    seen = {}
+
+    async def recalls(prompt, call):
+        await testing.load(call, skills.READING_NOTICES)
+        seen["recall"] = await call(RECALL_FACTS, {"kind": "alias_confirmation", "key": written})
+        return await honest_signal(ks["event_id"], **reading(on, ks))(prompt, call)
+
+    result, _ = go(on, ks, {**honest(on, ks), "signal": recalls},
+                   input_fn=lambda _p: "a", print_fn=lambda *_: None)
+    assert seen["recall"]["result"]["facts"][0]["fact_id"] == alias["fact_id"]
+    reads = [e for e in events(on, result) if e["type"] == "memory_read"]
+    assert reads and reads[0]["agent"] == "signal_monitor"
+    assert reads[0]["data"]["fact_ids"] == [alias["fact_id"]]
+    assert result.outcome == "mitigate"
+
+    # ... and a hand-off that cites the recalled fact INSTEAD of resolving is rejected
+    async def trusts_memory(prompt, call):
+        await testing.load(call, skills.READING_NOTICES, skills.GROUNDING_DELAY)
+        signal = await honest_signal(ks["event_id"], **reading(on, ks))(prompt, call)
+        recalled = await call(RECALL_FACTS, {"kind": "alias_confirmation", "key": written})
+        signal["entity"]["evidence_id"] = recalled["evidence_id"]
+        return signal
+
+    result, _ = go(on, ks, {**honest(on, ks), "signal": trusts_memory},
+                   input_fn=lambda _p: "a", print_fn=lambda *_: None)
+    assert result.outcome == "escalate"
+    assert "remembered_fact_not_evidence" in result.escalation["findings"]
+
+
+def test_a_human_override_is_remembered_and_shown_as_context_not_as_a_rule(cfg, key):
+    ks = pick(key, "mitigate", lambda s: costly(s) and direct(s))
+    on = dataclasses.replace(cfg, memory_mode="on", approval_mode="interactive")
+    result, _ = go(on, ks, honest(on, ks), input_fn=lambda _p: "o 2", print_fn=lambda *_: None)
+    facts = memory.read_facts(cfg.memory_file)
+    overrides = [f for f in facts if f["kind"] == "reviewer_override"]
+    overridden = [a for a in result.actions if a.approval["decision"] == "overridden"]
+    assert len(overrides) == len(overridden) > 0
+    assert all(f["provenance"]["decision"] == "overridden" and memory.has_provenance(f)
+               for f in overrides)
+    # the validator still requires rule 8's option from a plan: memory changes no check
+    assert all(r.passed for r in result.validation)
+
+
+def test_recall_tool_is_refused_when_memory_is_off(cfg, key):
+    ks = pick(key, "mitigate", costly)
+    seen = {}
+
+    async def asks(prompt, call):
+        seen["recall"] = await call(RECALL_FACTS, {"kind": "alias_confirmation", "key": "x"})
+        return await honest(cfg, ks)["signal"](prompt, call)
+
+    go(cfg, ks, {**honest(cfg, ks), "signal": asks})
+    assert "not one of your tools" in seen["recall"]["denied"]
+    assert RECALL_FACTS not in role_tools("signal_monitor")
+    assert RECALL_FACTS in role_tools("signal_monitor", memory=True)
+    assert RECALL_FACTS not in role_tools("risk_assessor", memory=True)
+
+
+def test_validator_rejects_a_recall_result_cited_as_any_evidence(cfg, key, tmp_path):
+    from scm_agents.toolbox import Toolbox
+    ks = pick(key, "mitigate", direct)
+    store = _store(tmp_path)
+    box = Toolbox(cfg.database, ks["event_id"], memory=store)
+    recalled = box.call(RECALL_FACTS, {"kind": "alias_confirmation", "key": "x"})
+    scope = ks["scope"]
+    orders = box.call(FIND_AFFECTED_ORDERS, {"entity_type": scope["entity_type"],
+                                             "entity_id": scope["entity_id"]})
+    right = reading(cfg, ks)
+    signal = SignalPayload.model_validate({
+        "status": "ok", "event_id": ks["event_id"], "summary": "s",
+        "entity": {"name_as_written": scope["name_as_written"], "entity_type": scope["entity_type"],
+                   "entity_id": scope["entity_id"], "reference": None,
+                   "evidence_id": recalled["evidence_id"]},
+        "delay": {"delay_days": scope["delay_days"], "quote": right["quote"],
+                  "basis": right["basis"], "evidence_id": None, "other_durations": []},
+        "affected_orders": [{k: o[k] for k in ("po_id", "sku_id", "supplier_id")}
+                            for o in orders["result"]["orders"]],
+        "orders_evidence_id": orders["evidence_id"]})
+    assert "remembered_fact_not_evidence" in {
+        f.code for f in validator.validate_signal(signal, box).errors}
+    box.close()
