@@ -1,0 +1,7 @@
+# Smaller-model experiment: the Signal Monitor on claude-haiku-5-5, the other
+# agents unchanged. Results go to their own folder so the default-model
+# results are not overwritten.
+results_dir = "results/haiku_signal_monitor"
+
+[agents.signal_monitor]
+model = "claude-haiku-5-5"

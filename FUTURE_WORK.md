@@ -36,6 +36,9 @@ built).
 - **As built:** `claude-opus-5-5` for every agent.
 - **Owner's input:** good for the first pass. Once the agents reach high accuracy on
   this model, optimise for a smaller model.
+- **First result (2026-12-08, measured):** with the Signal Monitor on `claude-haiku-5-5`, dev
+  stays at 40/40 for `agents` ($4.22, was $7.17) and `hybrid` ($0.11, was $3.08). Not yet
+  tried: Haiku on the Risk Assessor and Planner, and the Haiku configuration on held-out.
 - **Follow-up:** after the development-set accuracy is acceptable, measure a smaller
   model per agent (Signal Monitor first) on the same scenarios, and report accuracy,
   cost and latency side by side. No smaller model is to be used before then.

@@ -1,0 +1,3715 @@
+{
+ "split": "heldout",
+ "summary": {
+  "n_scenarios": 40,
+  "n_missing": 0,
+  "n_errors": 0,
+  "entity_accuracy": {
+   "value": 1.0,
+   "n": 33,
+   "d": 33
+  },
+  "delay_accuracy": {
+   "value": 1.0,
+   "n": 33,
+   "d": 33
+  },
+  "affected_set_match": {
+   "value": 1.0,
+   "n": 33,
+   "d": 33
+  },
+  "at_risk_precision": {
+   "value": 1.0,
+   "n": 24,
+   "d": 24
+  },
+  "at_risk_recall": {
+   "value": 1.0,
+   "n": 24,
+   "d": 24
+  },
+  "best_option_accuracy": {
+   "value": 1.0,
+   "n": 24,
+   "d": 24
+  },
+  "outcome_accuracy": {
+   "value": 1.0,
+   "n": 40,
+   "d": 40
+  },
+  "outcome_accuracy_by_expected": {
+   "escalate": {
+    "value": 1.0,
+    "n": 7,
+    "d": 7
+   },
+   "mitigate": {
+    "value": 1.0,
+    "n": 14,
+    "d": 14
+   },
+   "monitor": {
+    "value": 1.0,
+    "n": 14,
+    "d": 14
+   },
+   "no_exposure": {
+    "value": 1.0,
+    "n": 5,
+    "d": 5
+   }
+  },
+  "escalation_precision": {
+   "value": 1.0,
+   "n": 7,
+   "d": 7
+  },
+  "escalation_recall": {
+   "value": 1.0,
+   "n": 7,
+   "d": 7
+  },
+  "escalation_reason_accuracy": {
+   "value": 1.0,
+   "n": 7,
+   "d": 7
+  },
+  "validator_catches": {
+   "runs_escalated_by_validator": 0,
+   "real_errors": 0,
+   "false_alarms": 0,
+   "finding_codes": {}
+  },
+  "cost_usd_total": 7.265,
+  "wall_clock_s_total": 1422.9,
+  "usage_by_agent": {
+   "single_llm": {
+    "sessions": 40,
+    "num_turns": 663,
+    "tool_calls": 279,
+    "input_tokens": 972,
+    "output_tokens": 132795,
+    "cache_creation_input_tokens": 437229,
+    "cache_read_input_tokens": 5508453,
+    "cost_usd": 7.265,
+    "wall_clock_s": 1354.105
+   }
+  },
+  "breakdowns": {
+   "by_wording": {
+    "heldout": {
+     "n_scenarios": 20,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 20,
+      "d": 20
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 16,
+      "d": 16
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 16,
+      "d": 16
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 16,
+      "d": 16
+     },
+     "escalated": 4
+    },
+    "shared": {
+     "n_scenarios": 20,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 20,
+      "d": 20
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 17,
+      "d": 17
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 17,
+      "d": 17
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 17,
+      "d": 17
+     },
+     "escalated": 3
+    }
+   },
+   "by_entity_derivation": {
+    "direct name": {
+     "n_scenarios": 34,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 34,
+      "d": 34
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 27,
+      "d": 27
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 27,
+      "d": 27
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 27,
+      "d": 27
+     },
+     "escalated": 7
+    },
+    "reference (all kinds)": {
+     "n_scenarios": 6,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 6,
+      "d": 6
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 6,
+      "d": 6
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 6,
+      "d": 6
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 6,
+      "d": 6
+     },
+     "escalated": 0
+    },
+    "reference: po_reference": {
+     "n_scenarios": 1,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "escalated": 0
+    },
+    "reference: port_of_supplier": {
+     "n_scenarios": 2,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "escalated": 0
+    },
+    "reference: shipment_reference": {
+     "n_scenarios": 2,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "escalated": 0
+    },
+    "reference: sku_primary_supplier": {
+     "n_scenarios": 1,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "escalated": 0
+    }
+   },
+   "by_delay_format": {
+    "None": {
+     "n_scenarios": 4,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 4,
+      "d": 4
+     },
+     "entity_accuracy": {
+      "value": null,
+      "n": 0,
+      "d": 0
+     },
+     "delay_accuracy": {
+      "value": null,
+      "n": 0,
+      "d": 0
+     },
+     "affected_set_match": {
+      "value": null,
+      "n": 0,
+      "d": 0
+     },
+     "escalated": 4
+    },
+    "corrected": {
+     "n_scenarios": 5,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 5,
+      "d": 5
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 4,
+      "d": 4
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 4,
+      "d": 4
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 4,
+      "d": 4
+     },
+     "escalated": 1
+    },
+    "date_shift": {
+     "n_scenarios": 6,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 6,
+      "d": 6
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 6,
+      "d": 6
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 6,
+      "d": 6
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 6,
+      "d": 6
+     },
+     "escalated": 0
+    },
+    "digits": {
+     "n_scenarios": 7,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 7,
+      "d": 7
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 6,
+      "d": 6
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 6,
+      "d": 6
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 6,
+      "d": 6
+     },
+     "escalated": 1
+    },
+    "hours": {
+     "n_scenarios": 4,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 4,
+      "d": 4
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 4,
+      "d": 4
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 4,
+      "d": 4
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 4,
+      "d": 4
+     },
+     "escalated": 0
+    },
+    "sum": {
+     "n_scenarios": 3,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 3,
+      "d": 3
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 3,
+      "d": 3
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 3,
+      "d": 3
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 3,
+      "d": 3
+     },
+     "escalated": 0
+    },
+    "weeks": {
+     "n_scenarios": 3,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 3,
+      "d": 3
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 3,
+      "d": 3
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 3,
+      "d": 3
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 3,
+      "d": 3
+     },
+     "escalated": 0
+    },
+    "words": {
+     "n_scenarios": 8,
+     "outcome_accuracy": {
+      "value": 1.0,
+      "n": 8,
+      "d": 8
+     },
+     "entity_accuracy": {
+      "value": 1.0,
+      "n": 7,
+      "d": 7
+     },
+     "delay_accuracy": {
+      "value": 1.0,
+      "n": 7,
+      "d": 7
+     },
+     "affected_set_match": {
+      "value": 1.0,
+      "n": 7,
+      "d": 7
+     },
+     "escalated": 1
+    }
+   },
+   "by_tests_rule": {
+    "alternate_hit_by_event": {
+     "at_risk_label": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "best_option": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     }
+    },
+    "alternate_on_hold": {
+     "at_risk_label": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "best_option": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     }
+    },
+    "arrival_on_stockout_date": {
+     "at_risk_label": {
+      "value": 1.0,
+      "n": 11,
+      "d": 11
+     },
+     "best_option": {
+      "value": null,
+      "n": 0,
+      "d": 0
+     }
+    },
+    "cost_tie_break": {
+     "at_risk_label": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     },
+     "best_option": {
+      "value": 1.0,
+      "n": 2,
+      "d": 2
+     }
+    },
+    "exact_stock_division": {
+     "at_risk_label": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "best_option": {
+      "value": null,
+      "n": 0,
+      "d": 0
+     }
+    },
+    "expedite_min_days_clamp": {
+     "at_risk_label": {
+      "value": 1.0,
+      "n": 3,
+      "d": 3
+     },
+     "best_option": {
+      "value": 1.0,
+      "n": 3,
+      "d": 3
+     }
+    },
+    "tie_break_earliest_arrival": {
+     "at_risk_label": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "best_option": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     }
+    },
+    "tie_break_lowest_supplier_id": {
+     "at_risk_label": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     },
+     "best_option": {
+      "value": 1.0,
+      "n": 1,
+      "d": 1
+     }
+    }
+   }
+  },
+  "claimed": {
+   "entity_accuracy": {
+    "value": 1.0,
+    "n": 33,
+    "d": 33
+   },
+   "delay_accuracy": {
+    "value": 1.0,
+    "n": 33,
+    "d": 33
+   },
+   "affected_set_match": {
+    "value": 1.0,
+    "n": 33,
+    "d": 33
+   },
+   "at_risk_precision": {
+    "value": 1.0,
+    "n": 24,
+    "d": 24
+   },
+   "at_risk_recall": {
+    "value": 1.0,
+    "n": 24,
+    "d": 24
+   },
+   "best_option_accuracy": {
+    "value": 1.0,
+    "n": 24,
+    "d": 24
+   }
+  },
+  "interactions": {
+   "runs_with_a_revision": 0,
+   "runs_with_a_challenge": 0,
+   "challenge_resolutions": {},
+   "skill_retries": 0,
+   "transient_retries": 0,
+   "runs_with_unresolved_orders": 0
+  },
+  "actions_decided_by": {
+   "auto_approval_rule": 17,
+   "scripted_policy": 7
+  }
+ },
+ "scenarios": [
+  {
+   "scenario_id": "SCN-001",
+   "event_id": "EVT-001",
+   "category": "single_supplier",
+   "difficulty": "plain",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "words",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [
+    "arrival_on_stockout_date"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00373",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "wait",
+      "SUP-003"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00380",
+     "tests_rule": [
+      "arrival_on_stockout_date"
+     ],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00409",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "wait",
+      "SUP-003"
+     ],
+     "best_option_correct": true
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.331335,
+   "wall_clock_s": 51.608,
+   "error": null,
+   "run_id": "run-fa7c0bf882fe",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [
+    "auto_approval_rule"
+   ],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-003"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-003"
+   ],
+   "predicted_delay": 12,
+   "expected_delay": 12,
+   "at_risk_tp": 2,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 2,
+   "best_option_correct": 2
+  },
+  {
+   "scenario_id": "SCN-002",
+   "event_id": "EVT-002",
+   "category": "single_supplier",
+   "difficulty": "plain",
+   "wording": "heldout",
+   "style": "plain",
+   "delay_format": "digits",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [
+    "arrival_on_stockout_date"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00449",
+     "tests_rule": [
+      "arrival_on_stockout_date"
+     ],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "monitor",
+   "outcome": "monitor",
+   "proposed_outcome": "monitor",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.150334,
+   "wall_clock_s": 28.283,
+   "error": null,
+   "run_id": "run-fe642531c314",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-028"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-028"
+   ],
+   "predicted_delay": 15,
+   "expected_delay": 15,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-003",
+   "event_id": "EVT-003",
+   "category": "data_fault",
+   "difficulty": "plain",
+   "wording": "heldout",
+   "style": "plain",
+   "delay_format": null,
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [],
+   "missing": false,
+   "faulty_notice": true,
+   "expected_outcome": "escalate",
+   "outcome": "escalate",
+   "proposed_outcome": "escalate",
+   "outcome_correct": true,
+   "escalated": true,
+   "escalation_source": "single_llm",
+   "escalation_code": "conflicting_delays",
+   "expected_escalation_code": "conflicting_delays",
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.063794,
+   "wall_clock_s": 13.719,
+   "error": null,
+   "run_id": "run-9f85d8d7ea29",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": []
+  },
+  {
+   "scenario_id": "SCN-004",
+   "event_id": "EVT-004",
+   "category": "single_supplier",
+   "difficulty": "plain",
+   "wording": "heldout",
+   "style": "plain",
+   "delay_format": "words",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [
+    {
+     "po_id": "PO-00475",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "wait",
+      "SUP-022"
+     ],
+     "best_option_correct": true
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.187508,
+   "wall_clock_s": 36.122,
+   "error": null,
+   "run_id": "run-ad5398bab056",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [
+    "auto_approval_rule"
+   ],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-022"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-022"
+   ],
+   "predicted_delay": 17,
+   "expected_delay": 17,
+   "at_risk_tp": 1,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 1,
+   "best_option_correct": 1
+  },
+  {
+   "scenario_id": "SCN-005",
+   "event_id": "EVT-005",
+   "category": "single_supplier",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "weeks",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [
+    "alternate_on_hold"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00445",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "alternate_supplier",
+      "SUP-036"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00476",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "alternate_supplier",
+      "SUP-012"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00477",
+     "tests_rule": [
+      "alternate_on_hold"
+     ],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "wait",
+      "SUP-032"
+     ],
+     "best_option_correct": true
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.315296,
+   "wall_clock_s": 64.514,
+   "error": null,
+   "run_id": "run-f0c2c4f0ac42",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [
+    "auto_approval_rule",
+    "scripted_policy"
+   ],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-032"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-032"
+   ],
+   "predicted_delay": 15,
+   "expected_delay": 15,
+   "at_risk_tp": 3,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 3,
+   "best_option_correct": 3
+  },
+  {
+   "scenario_id": "SCN-006",
+   "event_id": "EVT-006",
+   "category": "multi_supplier",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "email",
+   "delay_format": "digits",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [
+    {
+     "po_id": "PO-00467",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "alternate_supplier",
+      "SUP-056"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00468",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "expedite",
+      "SUP-052"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00480",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "expedite",
+      "SUP-017"
+     ],
+     "best_option_correct": true
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.315451,
+   "wall_clock_s": 65.967,
+   "error": null,
+   "run_id": "run-1f3d15d14837",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [
+    "auto_approval_rule",
+    "scripted_policy"
+   ],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "port",
+    "Valencia"
+   ],
+   "expected_entity": [
+    "port",
+    "Valencia"
+   ],
+   "predicted_delay": 6,
+   "expected_delay": 6,
+   "at_risk_tp": 3,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 3,
+   "best_option_correct": 3
+  },
+  {
+   "scenario_id": "SCN-007",
+   "event_id": "EVT-007",
+   "category": "data_fault",
+   "difficulty": "plain",
+   "wording": "heldout",
+   "style": "plain",
+   "delay_format": null,
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [],
+   "missing": false,
+   "faulty_notice": true,
+   "expected_outcome": "escalate",
+   "outcome": "escalate",
+   "proposed_outcome": "escalate",
+   "outcome_correct": true,
+   "escalated": true,
+   "escalation_source": "single_llm",
+   "escalation_code": "no_delay_stated",
+   "expected_escalation_code": "no_delay_stated",
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.061955,
+   "wall_clock_s": 12.285,
+   "error": null,
+   "run_id": "run-38214aec9c31",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": []
+  },
+  {
+   "scenario_id": "SCN-008",
+   "event_id": "EVT-008",
+   "category": "multi_supplier",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "ticket",
+   "delay_format": "words",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [
+    "alternate_hit_by_event"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00405",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "expedite",
+      "SUP-029"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00434",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "expedite",
+      "SUP-054"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00487",
+     "tests_rule": [
+      "alternate_hit_by_event"
+     ],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "expedite",
+      "SUP-054"
+     ],
+     "best_option_correct": true
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.288484,
+   "wall_clock_s": 58.038,
+   "error": null,
+   "run_id": "run-d16987000a68",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [
+    "auto_approval_rule",
+    "scripted_policy"
+   ],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "region",
+    "South Asia"
+   ],
+   "expected_entity": [
+    "region",
+    "South Asia"
+   ],
+   "predicted_delay": 5,
+   "expected_delay": 5,
+   "at_risk_tp": 3,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 3,
+   "best_option_correct": 3
+  },
+  {
+   "scenario_id": "SCN-009",
+   "event_id": "EVT-009",
+   "category": "single_supplier",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "hours",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [
+    {
+     "po_id": "PO-00404",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00413",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00443",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "monitor",
+   "outcome": "monitor",
+   "proposed_outcome": "monitor",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.189159,
+   "wall_clock_s": 35.111,
+   "error": null,
+   "run_id": "run-1d882edca073",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-013"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-013"
+   ],
+   "predicted_delay": 2,
+   "expected_delay": 2,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-010",
+   "event_id": "EVT-010",
+   "category": "single_supplier",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "newswire",
+   "delay_format": "digits",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [
+    "arrival_on_stockout_date"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00410",
+     "tests_rule": [
+      "arrival_on_stockout_date"
+     ],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00452",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "monitor",
+   "outcome": "monitor",
+   "proposed_outcome": "monitor",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.168661,
+   "wall_clock_s": 29.622,
+   "error": null,
+   "run_id": "run-c2fa07eb6acc",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-002"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-002"
+   ],
+   "predicted_delay": 8,
+   "expected_delay": 8,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-011",
+   "event_id": "EVT-011",
+   "category": "single_supplier",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "words",
+   "reference_kind": "sku_primary_supplier",
+   "predicted_reference": {
+    "kind": "sku_primary_supplier",
+    "value": "SKU-0117"
+   },
+   "tests_rule": [],
+   "skus": [
+    {
+     "po_id": "PO-00453",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00461",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00479",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "monitor",
+   "outcome": "monitor",
+   "proposed_outcome": "monitor",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.200484,
+   "wall_clock_s": 36.251,
+   "error": null,
+   "run_id": "run-21cd13344943",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-004"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-004"
+   ],
+   "predicted_delay": 10,
+   "expected_delay": 10,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-012",
+   "event_id": "EVT-012",
+   "category": "single_supplier",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "plain",
+   "delay_format": "digits",
+   "reference_kind": "po_reference",
+   "predicted_reference": {
+    "kind": "po_reference",
+    "value": "PO-00439"
+   },
+   "tests_rule": [],
+   "skus": [
+    {
+     "po_id": "PO-00439",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "alternate_supplier",
+      "SUP-011"
+     ],
+     "best_option_correct": true
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.2152,
+   "wall_clock_s": 42.164,
+   "error": null,
+   "run_id": "run-2d45c4f99603",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [
+    "scripted_policy"
+   ],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-021"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-021"
+   ],
+   "predicted_delay": 17,
+   "expected_delay": 17,
+   "at_risk_tp": 1,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 1,
+   "best_option_correct": 1
+  },
+  {
+   "scenario_id": "SCN-013",
+   "event_id": "EVT-013",
+   "category": "no_exposure",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "words",
+   "reference_kind": "shipment_reference",
+   "predicted_reference": {
+    "kind": "shipment_reference",
+    "value": "SHP-00196"
+   },
+   "tests_rule": [],
+   "skus": [],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "no_exposure",
+   "outcome": "no_exposure",
+   "proposed_outcome": "no_exposure",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.136932,
+   "wall_clock_s": 23.681,
+   "error": null,
+   "run_id": "run-4193f9fa3800",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-026"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-026"
+   ],
+   "predicted_delay": 3,
+   "expected_delay": 3,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-014",
+   "event_id": "EVT-014",
+   "category": "multi_supplier",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "newswire",
+   "delay_format": "sum",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [
+    {
+     "po_id": "PO-00431",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00462",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "monitor",
+   "outcome": "monitor",
+   "proposed_outcome": "monitor",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.172702,
+   "wall_clock_s": 31.027,
+   "error": null,
+   "run_id": "run-8690899ed075",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "port",
+    "Antwerp"
+   ],
+   "expected_entity": [
+    "port",
+    "Antwerp"
+   ],
+   "predicted_delay": 15,
+   "expected_delay": 15,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-015",
+   "event_id": "EVT-015",
+   "category": "multi_supplier",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "plain",
+   "delay_format": "hours",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [
+    "cost_tie_break",
+    "tie_break_earliest_arrival"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00444",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00448",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "wait",
+      "SUP-005"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00486",
+     "tests_rule": [
+      "cost_tie_break",
+      "tie_break_earliest_arrival"
+     ],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "alternate_supplier",
+      "SUP-008"
+     ],
+     "best_option_correct": true
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.282212,
+   "wall_clock_s": 56.124,
+   "error": null,
+   "run_id": "run-dd0440eea368",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [
+    "auto_approval_rule"
+   ],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "region",
+    "Oceania"
+   ],
+   "expected_entity": [
+    "region",
+    "Oceania"
+   ],
+   "predicted_delay": 2,
+   "expected_delay": 2,
+   "at_risk_tp": 2,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 2,
+   "best_option_correct": 2
+  },
+  {
+   "scenario_id": "SCN-016",
+   "event_id": "EVT-016",
+   "category": "single_supplier",
+   "difficulty": "plain",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "words",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [
+    {
+     "po_id": "PO-00474",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "monitor",
+   "outcome": "monitor",
+   "proposed_outcome": "monitor",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.148684,
+   "wall_clock_s": 26.078,
+   "error": null,
+   "run_id": "run-aea77b829c39",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-042"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-042"
+   ],
+   "predicted_delay": 3,
+   "expected_delay": 3,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-017",
+   "event_id": "EVT-017",
+   "category": "single_supplier",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "date_shift",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [
+    "arrival_on_stockout_date"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00460",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00473",
+     "tests_rule": [
+      "arrival_on_stockout_date"
+     ],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00485",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "monitor",
+   "outcome": "monitor",
+   "proposed_outcome": "monitor",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.188319,
+   "wall_clock_s": 33.886,
+   "error": null,
+   "run_id": "run-18b697ff4dda",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-016"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-016"
+   ],
+   "predicted_delay": 10,
+   "expected_delay": 10,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-018",
+   "event_id": "EVT-018",
+   "category": "data_fault",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "ticket",
+   "delay_format": null,
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [],
+   "missing": false,
+   "faulty_notice": true,
+   "expected_outcome": "escalate",
+   "outcome": "escalate",
+   "proposed_outcome": "escalate",
+   "outcome_correct": true,
+   "escalated": true,
+   "escalation_source": "single_llm",
+   "escalation_code": "no_delay_stated",
+   "expected_escalation_code": "no_delay_stated",
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.074391,
+   "wall_clock_s": 15.481,
+   "error": null,
+   "run_id": "run-2345bcefd535",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": []
+  },
+  {
+   "scenario_id": "SCN-019",
+   "event_id": "EVT-019",
+   "category": "data_fault",
+   "difficulty": "plain",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "digits",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [],
+   "missing": false,
+   "faulty_notice": true,
+   "expected_outcome": "escalate",
+   "outcome": "escalate",
+   "proposed_outcome": "escalate",
+   "outcome_correct": true,
+   "escalated": true,
+   "escalation_source": "single_llm",
+   "escalation_code": "ambiguous_entity",
+   "expected_escalation_code": "ambiguous_entity",
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.063388,
+   "wall_clock_s": 12.69,
+   "error": null,
+   "run_id": "run-93a61594e334",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": []
+  },
+  {
+   "scenario_id": "SCN-020",
+   "event_id": "EVT-020",
+   "category": "no_exposure",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "weeks",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "no_exposure",
+   "outcome": "no_exposure",
+   "proposed_outcome": "no_exposure",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.131452,
+   "wall_clock_s": 35.131,
+   "error": null,
+   "run_id": "run-7afb573149b9",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "region",
+    "Latin America"
+   ],
+   "expected_entity": [
+    "region",
+    "Latin America"
+   ],
+   "predicted_delay": 18,
+   "expected_delay": 18,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-021",
+   "event_id": "EVT-021",
+   "category": "single_supplier",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "newswire",
+   "delay_format": "sum",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [
+    "arrival_on_stockout_date"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00402",
+     "tests_rule": [
+      "arrival_on_stockout_date"
+     ],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "monitor",
+   "outcome": "monitor",
+   "proposed_outcome": "monitor",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.158365,
+   "wall_clock_s": 29.086,
+   "error": null,
+   "run_id": "run-cded5d1301c5",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-043"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-043"
+   ],
+   "predicted_delay": 16,
+   "expected_delay": 16,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-022",
+   "event_id": "EVT-022",
+   "category": "single_supplier",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "email",
+   "delay_format": "weeks",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [
+    "arrival_on_stockout_date"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00428",
+     "tests_rule": [
+      "arrival_on_stockout_date"
+     ],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00441",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "alternate_supplier",
+      "SUP-036"
+     ],
+     "best_option_correct": true
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.232634,
+   "wall_clock_s": 46.436,
+   "error": null,
+   "run_id": "run-90712b9086c6",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [
+    "auto_approval_rule"
+   ],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-014"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-014"
+   ],
+   "predicted_delay": 15,
+   "expected_delay": 15,
+   "at_risk_tp": 1,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 1,
+   "best_option_correct": 1
+  },
+  {
+   "scenario_id": "SCN-023",
+   "event_id": "EVT-023",
+   "category": "multi_supplier",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "digits",
+   "reference_kind": "port_of_supplier",
+   "predicted_reference": {
+    "kind": "port_of_supplier",
+    "value": "Belmonte Castings S.p.A."
+   },
+   "tests_rule": [
+    "arrival_on_stockout_date",
+    "exact_stock_division",
+    "expedite_min_days_clamp"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00395",
+     "tests_rule": [
+      "expedite_min_days_clamp"
+     ],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "wait",
+      "SUP-034"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00401",
+     "tests_rule": [
+      "expedite_min_days_clamp"
+     ],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "wait",
+      "SUP-039"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00436",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00437",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00450",
+     "tests_rule": [
+      "arrival_on_stockout_date",
+      "exact_stock_division"
+     ],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.316138,
+   "wall_clock_s": 61.565,
+   "error": null,
+   "run_id": "run-c60f65f3d6b9",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [
+    "auto_approval_rule"
+   ],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "port",
+    "Genoa"
+   ],
+   "expected_entity": [
+    "port",
+    "Genoa"
+   ],
+   "predicted_delay": 2,
+   "expected_delay": 2,
+   "at_risk_tp": 2,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 2,
+   "best_option_correct": 2
+  },
+  {
+   "scenario_id": "SCN-024",
+   "event_id": "EVT-024",
+   "category": "multi_supplier",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "bulletin",
+   "delay_format": "date_shift",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [
+    {
+     "po_id": "PO-00407",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00447",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00482",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "monitor",
+   "outcome": "monitor",
+   "proposed_outcome": "monitor",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.192727,
+   "wall_clock_s": 35.307,
+   "error": null,
+   "run_id": "run-087a61068727",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "port",
+    "Shanghai"
+   ],
+   "expected_entity": [
+    "port",
+    "Shanghai"
+   ],
+   "predicted_delay": 3,
+   "expected_delay": 3,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-025",
+   "event_id": "EVT-025",
+   "category": "no_exposure",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "plain",
+   "delay_format": "hours",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "no_exposure",
+   "outcome": "no_exposure",
+   "proposed_outcome": "no_exposure",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.134633,
+   "wall_clock_s": 24.196,
+   "error": null,
+   "run_id": "run-a08f0bfc904e",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-024"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-024"
+   ],
+   "predicted_delay": 5,
+   "expected_delay": 5,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-026",
+   "event_id": "EVT-026",
+   "category": "data_fault",
+   "difficulty": "plain",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "words",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [],
+   "missing": false,
+   "faulty_notice": true,
+   "expected_outcome": "escalate",
+   "outcome": "escalate",
+   "proposed_outcome": "escalate",
+   "outcome_correct": true,
+   "escalated": true,
+   "escalation_source": "single_llm",
+   "escalation_code": "unknown_entity",
+   "expected_escalation_code": "unknown_entity",
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.060326,
+   "wall_clock_s": 11.378,
+   "error": null,
+   "run_id": "run-f01179adcf7c",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": []
+  },
+  {
+   "scenario_id": "SCN-027",
+   "event_id": "EVT-027",
+   "category": "single_supplier",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "date_shift",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [
+    "arrival_on_stockout_date"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00471",
+     "tests_rule": [
+      "arrival_on_stockout_date"
+     ],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00483",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "monitor",
+   "outcome": "monitor",
+   "proposed_outcome": "monitor",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.174709,
+   "wall_clock_s": 31.541,
+   "error": null,
+   "run_id": "run-be969539516f",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-048"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-048"
+   ],
+   "predicted_delay": 7,
+   "expected_delay": 7,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-028",
+   "event_id": "EVT-028",
+   "category": "data_fault",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "newswire",
+   "delay_format": "corrected",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [],
+   "missing": false,
+   "faulty_notice": true,
+   "expected_outcome": "escalate",
+   "outcome": "escalate",
+   "proposed_outcome": "escalate",
+   "outcome_correct": true,
+   "escalated": true,
+   "escalation_source": "single_llm",
+   "escalation_code": "unknown_entity",
+   "expected_escalation_code": "unknown_entity",
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.062426,
+   "wall_clock_s": 12.077,
+   "error": null,
+   "run_id": "run-8a41aee5d2de",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": []
+  },
+  {
+   "scenario_id": "SCN-029",
+   "event_id": "EVT-029",
+   "category": "multi_supplier",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "newswire",
+   "delay_format": "corrected",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [
+    "arrival_on_stockout_date"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00454",
+     "tests_rule": [
+      "arrival_on_stockout_date"
+     ],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00456",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00464",
+     "tests_rule": [
+      "arrival_on_stockout_date"
+     ],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00472",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00478",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "monitor",
+   "outcome": "monitor",
+   "proposed_outcome": "monitor",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.221232,
+   "wall_clock_s": 41.01,
+   "error": null,
+   "run_id": "run-1efe57a5581d",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "port",
+    "Vancouver"
+   ],
+   "expected_entity": [
+    "port",
+    "Vancouver"
+   ],
+   "predicted_delay": 14,
+   "expected_delay": 14,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-030",
+   "event_id": "EVT-030",
+   "category": "single_supplier",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "bulletin",
+   "delay_format": "words",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [
+    "cost_tie_break",
+    "tie_break_lowest_supplier_id"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00423",
+     "tests_rule": [
+      "cost_tie_break",
+      "tie_break_lowest_supplier_id"
+     ],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "alternate_supplier",
+      "SUP-015"
+     ],
+     "best_option_correct": true
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.211928,
+   "wall_clock_s": 38.938,
+   "error": null,
+   "run_id": "run-ceb6003958a7",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [
+    "scripted_policy"
+   ],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-023"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-023"
+   ],
+   "predicted_delay": 25,
+   "expected_delay": 25,
+   "at_risk_tp": 1,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 1,
+   "best_option_correct": 1
+  },
+  {
+   "scenario_id": "SCN-031",
+   "event_id": "EVT-031",
+   "category": "single_supplier",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "email",
+   "delay_format": "date_shift",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [
+    {
+     "po_id": "PO-00388",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "wait",
+      "SUP-053"
+     ],
+     "best_option_correct": true
+    },
+    {
+     "po_id": "PO-00424",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "expedite",
+      "SUP-053"
+     ],
+     "best_option_correct": true
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.257548,
+   "wall_clock_s": 47.708,
+   "error": null,
+   "run_id": "run-d874b556b9a2",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [
+    "auto_approval_rule"
+   ],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-053"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-053"
+   ],
+   "predicted_delay": 6,
+   "expected_delay": 6,
+   "at_risk_tp": 2,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 2,
+   "best_option_correct": 2
+  },
+  {
+   "scenario_id": "SCN-032",
+   "event_id": "EVT-032",
+   "category": "multi_supplier",
+   "difficulty": "plain",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": "digits",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [
+    {
+     "po_id": "PO-00432",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00446",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00488",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "monitor",
+   "outcome": "monitor",
+   "proposed_outcome": "monitor",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.175842,
+   "wall_clock_s": 29.808,
+   "error": null,
+   "run_id": "run-130da64b24a0",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "region",
+    "Eastern Europe"
+   ],
+   "expected_entity": [
+    "region",
+    "Eastern Europe"
+   ],
+   "predicted_delay": 14,
+   "expected_delay": 14,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-033",
+   "event_id": "EVT-033",
+   "category": "no_exposure",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "newswire",
+   "delay_format": "date_shift",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "no_exposure",
+   "outcome": "no_exposure",
+   "proposed_outcome": "no_exposure",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.139387,
+   "wall_clock_s": 22.137,
+   "error": null,
+   "run_id": "run-b4d46f2aca3a",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "port",
+    "Laem Chabang"
+   ],
+   "expected_entity": [
+    "port",
+    "Laem Chabang"
+   ],
+   "predicted_delay": 7,
+   "expected_delay": 7,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-034",
+   "event_id": "EVT-034",
+   "category": "multi_supplier",
+   "difficulty": "hard",
+   "wording": "shared",
+   "style": "email",
+   "delay_format": "corrected",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [
+    "arrival_on_stockout_date"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00406",
+     "tests_rule": [
+      "arrival_on_stockout_date"
+     ],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00412",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00417",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00429",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00455",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "monitor",
+   "outcome": "monitor",
+   "proposed_outcome": "monitor",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.228779,
+   "wall_clock_s": 41.142,
+   "error": null,
+   "run_id": "run-5ff68684747c",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "region",
+    "Africa"
+   ],
+   "expected_entity": [
+    "region",
+    "Africa"
+   ],
+   "predicted_delay": 26,
+   "expected_delay": 26,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-035",
+   "event_id": "EVT-035",
+   "category": "single_supplier",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "newswire",
+   "delay_format": "sum",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [
+    {
+     "po_id": "PO-00458",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "expedite",
+      "SUP-038"
+     ],
+     "best_option_correct": true
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.20919,
+   "wall_clock_s": 37.893,
+   "error": null,
+   "run_id": "run-14d3e639d361",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [
+    "auto_approval_rule"
+   ],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-038"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-038"
+   ],
+   "predicted_delay": 17,
+   "expected_delay": 17,
+   "at_risk_tp": 1,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 1,
+   "best_option_correct": 1
+  },
+  {
+   "scenario_id": "SCN-036",
+   "event_id": "EVT-036",
+   "category": "multi_supplier",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "plain",
+   "delay_format": "hours",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [
+    "expedite_min_days_clamp"
+   ],
+   "skus": [
+    {
+     "po_id": "PO-00414",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    },
+    {
+     "po_id": "PO-00422",
+     "tests_rule": [
+      "expedite_min_days_clamp"
+     ],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "wait",
+      "SUP-036"
+     ],
+     "best_option_correct": true
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.220899,
+   "wall_clock_s": 58.17,
+   "error": null,
+   "run_id": "run-07fc1d6870b7",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [
+    "auto_approval_rule"
+   ],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "port",
+    "Tanjung Priok"
+   ],
+   "expected_entity": [
+    "port",
+    "Tanjung Priok"
+   ],
+   "predicted_delay": 2,
+   "expected_delay": 2,
+   "at_risk_tp": 1,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 1,
+   "best_option_correct": 1
+  },
+  {
+   "scenario_id": "SCN-037",
+   "event_id": "EVT-037",
+   "category": "data_fault",
+   "difficulty": "plain",
+   "wording": "shared",
+   "style": "plain",
+   "delay_format": null,
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [],
+   "missing": false,
+   "faulty_notice": true,
+   "expected_outcome": "escalate",
+   "outcome": "escalate",
+   "proposed_outcome": "escalate",
+   "outcome_correct": true,
+   "escalated": true,
+   "escalation_source": "single_llm",
+   "escalation_code": "conflicting_delays",
+   "expected_escalation_code": "conflicting_delays",
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.063213,
+   "wall_clock_s": 11.281,
+   "error": null,
+   "run_id": "run-632cfe18b916",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": []
+  },
+  {
+   "scenario_id": "SCN-038",
+   "event_id": "EVT-038",
+   "category": "no_exposure",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "newswire",
+   "delay_format": "corrected",
+   "reference_kind": "port_of_supplier",
+   "predicted_reference": {
+    "kind": "port_of_supplier",
+    "value": "Vossler Tooling Co., Ltd."
+   },
+   "tests_rule": [],
+   "skus": [],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "no_exposure",
+   "outcome": "no_exposure",
+   "proposed_outcome": "no_exposure",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.151932,
+   "wall_clock_s": 23.836,
+   "error": null,
+   "run_id": "run-12b693719d16",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "port",
+    "Ningbo"
+   ],
+   "expected_entity": [
+    "port",
+    "Ningbo"
+   ],
+   "predicted_delay": 20,
+   "expected_delay": 20,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-039",
+   "event_id": "EVT-039",
+   "category": "single_supplier",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "ticket",
+   "delay_format": "date_shift",
+   "reference_kind": null,
+   "predicted_reference": null,
+   "tests_rule": [],
+   "skus": [
+    {
+     "po_id": "PO-00419",
+     "tests_rule": [],
+     "at_risk_expected": false,
+     "label_correct": true,
+     "best_option_expected": null,
+     "best_option_correct": null
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "monitor",
+   "outcome": "monitor",
+   "proposed_outcome": "monitor",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.156739,
+   "wall_clock_s": 54.692,
+   "error": null,
+   "run_id": "run-e78eb20a458e",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-011"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-011"
+   ],
+   "predicted_delay": 11,
+   "expected_delay": 11,
+   "at_risk_tp": 0,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 0,
+   "best_option_correct": 0
+  },
+  {
+   "scenario_id": "SCN-040",
+   "event_id": "EVT-040",
+   "category": "single_supplier",
+   "difficulty": "hard",
+   "wording": "heldout",
+   "style": "ticket",
+   "delay_format": "corrected",
+   "reference_kind": "shipment_reference",
+   "predicted_reference": {
+    "kind": "shipment_reference",
+    "value": "SHP-00466"
+   },
+   "tests_rule": [],
+   "skus": [
+    {
+     "po_id": "PO-00466",
+     "tests_rule": [],
+     "at_risk_expected": true,
+     "label_correct": true,
+     "best_option_expected": [
+      "expedite",
+      "SUP-044"
+     ],
+     "best_option_correct": true
+    }
+   ],
+   "missing": false,
+   "faulty_notice": false,
+   "expected_outcome": "mitigate",
+   "outcome": "mitigate",
+   "proposed_outcome": "mitigate",
+   "outcome_correct": true,
+   "escalated": false,
+   "escalation_source": null,
+   "escalation_code": null,
+   "expected_escalation_code": null,
+   "validator_failed_stages": [],
+   "validator_findings": [],
+   "cost_usd": 0.210609,
+   "wall_clock_s": 56.92,
+   "error": null,
+   "run_id": "run-2db82ba8956d",
+   "unresolved_po_ids": [],
+   "interactions": {
+    "revision_rounds": {
+     "signal": 0,
+     "risk": 0,
+     "plan": 0
+    },
+    "challenges": 0,
+    "challenge_resolution": null,
+    "skill_retries": 0,
+    "transient_retries": 0
+   },
+   "decided_by": [
+    "scripted_policy"
+   ],
+   "entity_correct": true,
+   "delay_correct": true,
+   "affected_set_match": true,
+   "predicted_entity": [
+    "supplier",
+    "SUP-044"
+   ],
+   "expected_entity": [
+    "supplier",
+    "SUP-044"
+   ],
+   "predicted_delay": 8,
+   "expected_delay": 8,
+   "at_risk_tp": 1,
+   "at_risk_fp": 0,
+   "at_risk_fn": 0,
+   "best_option_n": 1,
+   "best_option_correct": 1
+  }
+ ],
+ "system": "single_llm",
+ "approval_mode": "scripted policy (no human)",
+ "memory_mode": "off",
+ "reviewer_policy": "approve",
+ "approval_threshold": 4100.0,
+ "models": {
+  "signal_monitor": "claude-opus-5-5",
+  "risk_assessor": "claude-opus-5-5",
+  "mitigation_planner": "claude-opus-5-5",
+  "single_llm": "claude-opus-5-5"
+ },
+ "partial": false,
+ "scenarios_scored": [
+  "SCN-001",
+  "SCN-002",
+  "SCN-003",
+  "SCN-004",
+  "SCN-005",
+  "SCN-006",
+  "SCN-007",
+  "SCN-008",
+  "SCN-009",
+  "SCN-010",
+  "SCN-011",
+  "SCN-012",
+  "SCN-013",
+  "SCN-014",
+  "SCN-015",
+  "SCN-016",
+  "SCN-017",
+  "SCN-018",
+  "SCN-019",
+  "SCN-020",
+  "SCN-021",
+  "SCN-022",
+  "SCN-023",
+  "SCN-024",
+  "SCN-025",
+  "SCN-026",
+  "SCN-027",
+  "SCN-028",
+  "SCN-029",
+  "SCN-030",
+  "SCN-031",
+  "SCN-032",
+  "SCN-033",
+  "SCN-034",
+  "SCN-035",
+  "SCN-036",
+  "SCN-037",
+  "SCN-038",
+  "SCN-039",
+  "SCN-040"
+ ]
+}

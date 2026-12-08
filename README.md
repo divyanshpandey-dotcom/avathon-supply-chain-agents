@@ -32,8 +32,9 @@ Every number in this file is labelled **measured** (with the command that prints
 | Scorer and tools are consistent with the answer key | **measured offline**: oracle 40/40 on dev |
 | The pipeline completes with a real model; the model loads its skills without being forced; what a live session lists and loads | **measured, smoke test only**: eight single-scenario runs of `agents` on dev (below) |
 | How well the three LLM systems read notices on dev; cost and latency over the dev set | **measured**: `agents`, `hybrid` and `single_llm` each ran all 40 dev scenarios once on 2026-12-08 (see "Results: with a model") |
-| Whether the Risk Assessor's challenges help; whether the revision loop works with a real model | **not yet measured.** No challenge, revision or validator escalation occurred in the 120 dev runs, so there was nothing for them to act on |
-| Any held-out result of an LLM system | **not yet measured.** No LLM system has ever been run on `heldout`. |
+| Whether the Risk Assessor's challenges help | **not yet measured.** It raised no challenge in 120 live runs of `agents` (dev, held-out, and dev with a Haiku Signal Monitor) |
+| The revision loop with a real model | **measured**: it fired in 6 live runs; once on a real planning error (held-out `SCN-031`), five times on evidence-format errors of the Haiku Signal Monitor. Every revision passed |
+| Held-out results of the LLM systems | **measured**, one run each on 2026-12-08: all three 40/40 (see "Results: with a model") |
 
 **Live runs so far (2026-12-08, model `claude-opus-5-5`, scripted approval policy, memory off).**
 This is a smoke test of selected scenarios, **not an evaluation**: the scenarios were picked by
@@ -766,7 +767,48 @@ How to read this:
 * **Dev is the set the prompts and skills were written against**, so these figures are an upper
   bound, and the benchmark is saturated at this model strength. A smaller model on the Signal
   Monitor is the experiment that could separate the systems (`FUTURE_WORK.md`, ruling 2).
-* **Held-out: not yet run with any LLM system.**
+
+### Results: held-out (40 scenarios, one run each, 2026-12-08)
+
+All **measured** on `claude-opus-5-5`; same command with `--split heldout`; detail in
+`results/eval/<name>_heldout.json`. This was the first and only run of each LLM system on
+held-out.
+
+| System | Outcome | Entity | Delay | At-risk P / R | Best option | Escalation reason | Cost | Wall clock |
+|---|---|---|---|---|---|---|---|---|
+| `agents` | 40/40 | 33/33 | 33/33 | 24/24, 24/24 | 24/24 | 7/7 | $7.32 | 1,390 s |
+| `hybrid` | 40/40 | 33/33 | 33/33 | 24/24, 24/24 | 24/24 | 7/7 | $3.11 | 599 s |
+| `single_llm` | 40/40 | 33/33 | 33/33 | 24/24, 24/24 | 24/24 | 7/7 | $7.27 | 1,423 s |
+| `rule` (no LLM) | 19/40 | 12/33 | 12/33 | 9/12, 9/24 | 9/24 | n/a | $0 | n/a |
+
+* **The tie holds on held-out.** No accuracy difference between the three LLM systems; `hybrid`
+  costs 43% of `agents` (derived: 3.11 / 7.32).
+* **One real model error, caught by plain code.** On `SCN-031` the Planner chose `wait` (total
+  3,588.72) where `expedite` was cheaper (2,585.93). The validator rejected the plan
+  (`not_cheapest_option`), and the one revision was correct. Trace:
+  `results/traces/examples/revision_path_heldout-SCN-031_live.jsonl`. `hybrid` plans in code and
+  cannot make this error.
+* **Held-out is not blind** (keys in the repository, some wording seen during development; see
+  the data card), so 40/40 overstates accuracy on real notices.
+
+### Smaller model on the Signal Monitor (dev, 2026-12-08)
+
+`configs/haiku_signal_monitor.toml` puts the Signal Monitor on `claude-haiku-5-5` and leaves
+the other agents on `claude-opus-5-5`. **Measured**, one run per scenario; detail in
+`results/haiku_signal_monitor/eval/`. Command: `.venv/bin/python -m eval.run_eval --system
+<name> --split dev --config configs/haiku_signal_monitor.toml --confirm-llm-spend`.
+
+| System | Signal Monitor | Outcome | Best option | Cost | Wall clock | Runs with a revision |
+|---|---|---|---|---|---|---|
+| `agents` | Opus | 40/40 | 23/23 | $7.17 | 1,329 s | 0 |
+| `agents` | Haiku | 40/40 | 23/23 | $4.22 | 1,306 s | 3 |
+| `hybrid` | Opus | 40/40 | 23/23 | $3.08 | 548 s | 0 |
+| `hybrid` | Haiku | 40/40 | 23/23 | $0.11 | 508 s | 2 |
+
+The Signal Monitor's cost over 40 notices falls from $3.09 to $0.12. The five revisions were
+all the same kind of evidence-format error (`delay_other_duration_invalid`: a superseded
+duration listed so that it overlapped the delay quote, or a span with no duration figure); the
+delay itself was right each time and each corrected hand-off passed. Not run on held-out.
 
 ## Observability
 
@@ -937,8 +979,9 @@ prompts and never uses memory.
 
 ## Limitations
 
-* No evaluation of the current system with a model: eight smoke-test runs, no dev run, no
-  held-out run of an LLM system (see the first table).
+* Every LLM result is one run per scenario on 40 synthetic scenarios per split; no spread is
+  known, and all three LLM systems score 40/40, so the benchmark cannot separate them.
+  Held-out is not blind (see the data card).
 * The Risk Assessor's only decision of its own is whether to challenge; it raised no challenge on dev,
   so the value of its challenges is not yet measured. A wrong challenge the first reader gives in
   to can make a correct signal worse.

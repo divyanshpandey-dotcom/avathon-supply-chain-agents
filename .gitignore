@@ -32,3 +32,7 @@ secrets/
 
 # the assignment brief is marked not for distribution
 Avathon_AI_Hiring_Challenge_v2.pdf
+
+# smaller-model experiment: keep the score files, not the per-run output
+results/haiku_signal_monitor/traces/
+results/haiku_signal_monitor/runs/

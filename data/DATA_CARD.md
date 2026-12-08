@@ -52,7 +52,8 @@ python -m pytest
   - while removing held-out wording from code and tests (below), four files were found to
     contain one held-out-only four-word run each or a test sentence built from one; they were
     reworded;
-  - **no LLM system has been run on the held-out split**, and no held-out notice was used to
+  - no LLM system had been run on the held-out split while prompts and skills were being
+    written (each LLM system was run on it once, on 2026-12-08, after they were final), and no held-out notice was used to
     write a prompt, a skill, a tool description or a convention. A test
     (`tests/test_skills_hooks_memory.py`) fails if any four-word run that only held-out
     notices use appears in any of those, or anywhere in `src/` outside the generator, `eval/`

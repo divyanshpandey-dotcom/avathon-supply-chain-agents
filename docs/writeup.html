@@ -30,7 +30,7 @@ fix for each (wait, expedite, or switch supplier), or hand the notice to a perso
 be trusted. The hard part is reading. Notices misspell names, refer to things indirectly ("the
 port used by the supplier of order X") and state delays as words, weeks, date shifts or
 corrections. Everything after the reading is exact arithmetic over a database. A rules-only
-baseline that cannot read gets 24 of 40 outcomes right, so a language model is needed; a
+baseline that cannot read gets 19 of 40 held-out outcomes right, so a language model is needed; a
 classical ML model does not fit because there is no label history and the answer is a
 calculation, not a prediction. Agents fit because the number of look-ups depends on the notice,
 the system spends money, and it must know when to stop and ask.</p>
@@ -74,28 +74,34 @@ residual risk.</p>
 
 <h2>3. Results and error analysis</h2>
 <table>
-<tr><th>System (40 development notices)</th><th class="n">Outcome</th><th class="n">Best fix</th><th class="n">Cost</th><th class="n">Time</th></tr>
-<tr><td>Three agents</td><td class="n">40/40</td><td class="n">23/23</td><td class="n">$7.17</td><td class="n">1,329 s</td></tr>
-<tr><td>One agent (Signal Monitor) + plain code</td><td class="n">40/40</td><td class="n">23/23</td><td class="n">$3.08</td><td class="n">548 s</td></tr>
-<tr><td>Single LLM, same tools and skills</td><td class="n">40/40</td><td class="n">23/23</td><td class="n">$7.25</td><td class="n">1,378 s</td></tr>
-<tr><td>Rules only, no LLM</td><td class="n">24/40</td><td class="n">16/23</td><td class="n">$0</td><td class="n">n/a</td></tr>
+<tr><th>System (40 held-out notices)</th><th class="n">Outcome</th><th class="n">Best fix</th><th class="n">Cost</th><th class="n">Time</th></tr>
+<tr><td>Three agents</td><td class="n">40/40</td><td class="n">24/24</td><td class="n">$7.32</td><td class="n">1,390 s</td></tr>
+<tr><td>One agent (Signal Monitor) + plain code</td><td class="n">40/40</td><td class="n">24/24</td><td class="n">$3.11</td><td class="n">599 s</td></tr>
+<tr><td>Single LLM, same tools and skills</td><td class="n">40/40</td><td class="n">24/24</td><td class="n">$7.27</td><td class="n">1,423 s</td></tr>
+<tr><td>Rules only, no LLM</td><td class="n">19/40</td><td class="n">9/24</td><td class="n">$0</td><td class="n">n/a</td></tr>
 </table>
-<p>All measured on <code>claude-opus-5-5</code>, one run per notice; cost is the SDK's own
-estimate (<code>results/eval/*_dev.json</code>). <b>Held-out set (40 notices, different seed and
-wording): not run with a model at the time of writing,</b> so these are development figures on
-the notices the prompts were written against, and should be read as an upper bound.</p>
+<p>All measured on the held-out set (different seed and wording), <code>claude-opus-5-5</code>,
+one run per notice; cost is the SDK's own estimate (<code>results/eval/*_heldout.json</code>).
+Entity, delay, affected orders and escalation reason were also all correct for the three LLM
+systems. The development set gave the same 40/40 tie.</p>
 <ul>
-<li><b>The three-agent design shows no accuracy gain.</b> One agent plus code matches it at 43%
-of the cost. The benchmark is saturated at this model strength.</li>
-<li><b>The feedback loops never fired with a real model:</b> 0 revisions, 0 challenges and 0
-validator escalations in 40 runs. Their behaviour is shown only by fault injection and scripted
-tests, so the Risk Assessor's value is unmeasured.</li>
-<li><b>Where it fails:</b> fully grounded misreadings (above); and wording shift, which a
-template parser fitted on development notices shows is real (39/40 on development, 18/40 on
-held-out).</li>
-<li><b>Failure path, live:</b> when the reviewer rejects the costly actions, the run ends with
-those orders unactioned and recorded as rejected by a human
-(<code>results/traces/examples/</code>, with a live success path and edge case).</li>
+<li><b>The three-agent design shows no accuracy gain.</b> One agent plus code matches it at 43% of
+the cost. The benchmark is saturated at this model strength, so it cannot separate the
+systems.</li>
+<li><b>The validator caught one real model error.</b> On held-out <code>SCN-031</code> the
+Planner chose to wait (total 3,588.72) when expediting was cheaper (2,585.93). Plain code
+rejected the plan and the single revision was correct. The plain-code planner of the one-agent
+system cannot make that error at all.</li>
+<li><b>The Risk Assessor never challenged a reading</b> in 120 live runs, so the value of the
+second reading is unmeasured. It is the only automatic defence against the grounded misreading
+above.</li>
+<li><b>A smaller reader is as accurate here.</b> With the Signal Monitor on
+<code>claude-haiku-5-5</code> the development set stays at 40/40 and that agent's cost falls
+from $3.09 to $0.12; one Haiku agent plus code costs $0.11 for 40 notices. Its 5 validator
+rejections were evidence-format errors, each fixed in one revision.</li>
+<li><b>Failure path, live:</b> when the reviewer rejects the costly actions, the run commits
+only the auto-approved ones and reports the rest as at-risk orders left without an action
+(<code>results/traces/examples/</code>).</li>
 </ul>
 
 <h2>4. Production and limitations</h2>
@@ -103,12 +109,12 @@ those orders unactioned and recorded as rejected by a human
 cannot act twice. Every trace records the hash of each skill file and the schema version, so a
 new prompt or skill can be rolled out to a share of notices and compared without taking the
 system offline. Watch three rates: escalations, validator rejections and human overrides. The
-cost lever is model size: the Signal Monitor is 43% of spend, and a smaller model there is the
-next experiment, which would also show whether the second reader catches a weaker reader's
-errors.</p>
+cost lever is model size per agent, as the Haiku result shows. The open question is whether the
+two later agents are worth about $4 per 40 notices as insurance.</p>
 <p><b>Limitation.</b> The data is synthetic and the held-out set is not blind: its answer keys
-are in the repository and some of its wording was seen during development. Before deployment the
-system needs real notices labelled by planners, and a measured catch rate for grounded
-misreadings. Demand is also taken at its average and safety stock is ignored.</p>
+are in the repository and some of its wording was seen during development, so 40/40 overstates
+real-world accuracy. Before deployment the system needs real notices labelled by planners and a
+measured catch rate for grounded misreadings. Demand is taken at its average and safety stock is
+ignored.</p>
 </body>
 </html>
