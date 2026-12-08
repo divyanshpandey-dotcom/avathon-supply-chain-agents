@@ -1,0 +1,6034 @@
+{
+  "meta": {
+    "split": "dev",
+    "seed": 42,
+    "notice_family": "dev",
+    "generator_version": "2.2",
+    "sim_date": "2026-12-01",
+    "expected_outcomes": [
+      "mitigate",
+      "monitor",
+      "no_exposure",
+      "escalate"
+    ],
+    "option_tie_break_order": [
+      "expedite",
+      "alternate_supplier",
+      "wait"
+    ],
+    "rule_constants": {
+      "expedite_min_days": 3,
+      "switch_admin_cost": 250.0,
+      "first_lot_inspection_pct": 2.0,
+      "annual_holding_rate_pct": 25.0
+    },
+    "report": {
+      "rows": {
+        "disruption_events": 40,
+        "inventory": 160,
+        "purchase_orders": 491,
+        "shipments": 491,
+        "sku_suppliers": 389,
+        "skus": 160,
+        "suppliers": 65
+      },
+      "scenarios": {
+        "total": 40,
+        "by_category": {
+          "data_fault": 7,
+          "multi_supplier": 10,
+          "no_exposure": 5,
+          "single_supplier": 18
+        },
+        "by_outcome": {
+          "escalate": 7,
+          "mitigate": 14,
+          "monitor": 14,
+          "no_exposure": 5
+        },
+        "by_scope_and_outcome": {
+          "port/mitigate": 3,
+          "port/monitor": 3,
+          "port/no_exposure": 2,
+          "region/mitigate": 2,
+          "region/monitor": 2,
+          "region/no_exposure": 1,
+          "supplier/escalate": 7,
+          "supplier/mitigate": 9,
+          "supplier/monitor": 9,
+          "supplier/no_exposure": 2
+        },
+        "planned_outcome_mismatches": []
+      },
+      "orders": {
+        "open": 91,
+        "in_scope_of_an_event": 71,
+        "in_scope_of_two_events": 0,
+        "assessed": 64,
+        "bystanders": 20,
+        "open_shipments_already_slipped": 22,
+        "delivered_on_or_before_order_date": 0
+      },
+      "skus": {
+        "assessed": 64,
+        "at_risk": 23,
+        "safe": 41,
+        "at_risk_with_zero_delay": 0,
+        "max_days_short": 14,
+        "max_delay": 30,
+        "max_days_short_minus_delay": 0,
+        "at_risk_days_short": {
+          "1": 5,
+          "11": 1,
+          "14": 1,
+          "2": 7,
+          "3": 2,
+          "4": 1,
+          "5": 3,
+          "7": 3
+        },
+        "safe_spare_days": {
+          "0": 10,
+          "1": 11,
+          "14": 1,
+          "2": 4,
+          "3": 3,
+          "4": 5,
+          "5": 2,
+          "6": 2,
+          "7": 3
+        },
+        "near_boundary_share_at_risk": 0.5217,
+        "near_boundary_share_safe": 0.5122
+      },
+      "options": {
+        "winners_at_risk": {
+          "alternate_supplier": 9,
+          "expedite": 8,
+          "wait": 6
+        },
+        "at_risk_without_alternate_option": 5,
+        "steering": {
+          "expedite": {
+            "aimed": 3,
+            "achieved": 2
+          },
+          "alternate_supplier": {
+            "aimed": 12,
+            "achieved": 5
+          },
+          "wait": {
+            "aimed": 3,
+            "achieved": 2
+          }
+        },
+        "engineered_cases_placed": {
+          "exact_stock_division": true,
+          "expedite_min_days_clamp": true,
+          "alternate_hit_by_event": true,
+          "alternate_on_hold": true,
+          "tie_break_earliest_arrival": true,
+          "tie_break_lowest_supplier_id": true
+        },
+        "shortage_shortened_days_by_sku": {},
+        "exact_ties_for_best": 2,
+        "smallest_gap_to_runner_up": {
+          "amount": 65.87,
+          "share_of_runner_up": 0.7659,
+          "sku_id": "SKU-0095"
+        },
+        "smallest_gap_share_of_runner_up": 0.0576,
+        "wait_wins_days_short": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "wait_wins_longest_shortage": 3,
+        "wait_wins_beyond_target_limit": [],
+        "wrong_tie_break_flips": {
+          "earliest_arrival_dropped": 1,
+          "supplier_id_reversed": 1
+        },
+        "skus_without_an_alternate_link": {
+          "at_risk": {
+            "without": 3,
+            "n": 23,
+            "share": 0.1304
+          },
+          "safe": {
+            "without": 6,
+            "n": 41,
+            "share": 0.1463
+          },
+          "all_with_open_order": {
+            "without": 13,
+            "n": 91,
+            "share": 0.1429
+          }
+        },
+        "n_at_risk": 23,
+        "majority_baseline": 0.3913,
+        "criticality_only_rule": 0.4783,
+        "winners_by_criticality": {
+          "high": {
+            "alternate_supplier": 2,
+            "expedite": 4,
+            "wait": 2
+          },
+          "low": {
+            "alternate_supplier": 4,
+            "expedite": 2,
+            "wait": 4
+          },
+          "medium": {
+            "alternate_supplier": 3,
+            "expedite": 2
+          }
+        }
+      },
+      "economics": {
+        "expedite_arrivals_before_current_eta": 0,
+        "alternates_not_dearer_than_primary": 0,
+        "winning_alternate_lead_ratio": {
+          "n": 9,
+          "min": 0.4,
+          "median": 0.97,
+          "below_one_third": 0
+        }
+      },
+      "rule_tags": {
+        "arrival_on_stockout_date": 10,
+        "exact_stock_division": 1,
+        "cost_tie_break": 2,
+        "tie_break_earliest_arrival": 1,
+        "tie_break_lowest_supplier_id": 1,
+        "alternate_hit_by_event": 1,
+        "alternate_on_hold": 1,
+        "expedite_min_days_clamp": 1
+      },
+      "shortcuts": {
+        "at_risk_label": {
+          "n_skus": 64,
+          "majority_baseline": 0.6406,
+          "zero_delay_rule": 0.6406,
+          "notice_free_threshold": {
+            "slack": {
+              "accuracy": 0.6875,
+              "rule": "at risk iff x <= 8"
+            },
+            "cover": {
+              "accuracy": 0.6562,
+              "rule": "at risk iff x <= 1"
+            },
+            "eta": {
+              "accuracy": 0.6875,
+              "rule": "at risk iff x >= 20"
+            }
+          },
+          "notice_free_best": 0.6875,
+          "notice_free_held_out": 0.6094,
+          "constant_delay_best": {
+            "delay": 9,
+            "accuracy": 0.6875
+          },
+          "constant_delay_median": {
+            "delay": 14,
+            "accuracy": 0.6094
+          },
+          "delay_only_threshold": {
+            "accuracy": 0.6875,
+            "rule": "at risk iff x >= 29"
+          },
+          "delay_error_label_flips": {
+            "+1": 10,
+            "-1": 5,
+            "either_1": 15,
+            "+2": 21,
+            "-2": 12,
+            "either_2": 33,
+            "+3": 25,
+            "-3": 14,
+            "either_3": 39
+          }
+        },
+        "outcome": {
+          "n_scenarios": 40,
+          "majority_baseline": 0.35,
+          "no_arithmetic_rule": 0.65,
+          "needing_arithmetic": {
+            "n_scenarios": 28,
+            "majority_baseline": 0.5,
+            "no_arithmetic_rule": 0.5,
+            "scope_type_rule": 0.5,
+            "order_count_threshold": 0.5357,
+            "delay_only_threshold": 0.6071,
+            "group_median_delay_rule": 0.6429,
+            "longer_of_similar_pair_rule": 0.5,
+            "scenarios_with_a_similar_pair": 14
+          },
+          "delay_error_outcome_flips": {
+            "+1": 8,
+            "-1": 1,
+            "+2": 12,
+            "-2": 6,
+            "+3": 13,
+            "-3": 8
+          }
+        }
+      },
+      "notices": {
+        "difficulty": {
+          "hard": 28,
+          "plain": 12
+        },
+        "style": {
+          "bulletin": 4,
+          "email": 3,
+          "memo": 11,
+          "plain": 22
+        },
+        "wording": {
+          "dev": 20,
+          "shared": 20
+        },
+        "delay_format": {
+          "None": 4,
+          "corrected": 4,
+          "date_shift": 6,
+          "digits": 11,
+          "hours": 2,
+          "sum": 3,
+          "weeks": 4,
+          "words": 6
+        },
+        "features": {
+          "ambiguous_name": 1,
+          "corrected_figure": 4,
+          "date_shift": 6,
+          "distractor_dates": 18,
+          "distractor_duration": 9,
+          "distractor_numbers": 18,
+          "hours": 2,
+          "indirect_reference": 6,
+          "iso_dates": 3,
+          "long_form": 18,
+          "name_variant": 7,
+          "near_miss_name": 1,
+          "spelled_out": 6,
+          "sum_of_parts": 3,
+          "unaffected_entity": 14,
+          "weeks": 4
+        },
+        "reference_kinds": {
+          "po_reference": 2,
+          "port_of_supplier": 2,
+          "shipment_reference": 1,
+          "sku_primary_supplier": 1
+        },
+        "event_types": {
+          "customs": 9,
+          "factory_fire": 7,
+          "port_congestion": 2,
+          "quality_hold": 7,
+          "strike": 11,
+          "weather": 4
+        },
+        "template_parser": {
+          "fitted_on": "dev split notices (in-sample: this dataset)",
+          "all": {
+            "n": 40,
+            "entity": 39,
+            "delay": 40,
+            "both": 39
+          },
+          "by_wording": {
+            "dev": {
+              "n": 20,
+              "entity": 20,
+              "delay": 20,
+              "both": 20
+            },
+            "shared": {
+              "n": 20,
+              "entity": 19,
+              "delay": 20,
+              "both": 19
+            }
+          },
+          "by_reference": {
+            "direct": {
+              "n": 34,
+              "entity": 33,
+              "delay": 34,
+              "both": 33
+            },
+            "indirect": {
+              "n": 6,
+              "entity": 6,
+              "delay": 6,
+              "both": 6
+            }
+          },
+          "by_difficulty": {
+            "hard": {
+              "n": 28,
+              "entity": 27,
+              "delay": 28,
+              "both": 27
+            },
+            "plain": {
+              "n": 12,
+              "entity": 12,
+              "delay": 12,
+              "both": 12
+            }
+          },
+          "not_read": [
+            "SCN-027"
+          ]
+        },
+        "sources_used_only_by_faults": [],
+        "entity_resolution_errors": [],
+        "escalation_reasons": {
+          "ambiguous_supplier": 1,
+          "contradictory_delay": 2,
+          "missing_delay": 2,
+          "unknown_supplier": 2
+        },
+        "family": "dev"
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "SCN-001",
+      "event_id": "EVT-001",
+      "category": "multi_supplier",
+      "event_type": "weather",
+      "scope": {
+        "entity_type": "region",
+        "entity_id": "Oceania",
+        "entity_name": "Oceania",
+        "name_as_written": "Oceania",
+        "reference": null,
+        "delay_days": 13,
+        "delay_as_written": "13 days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "shared",
+        "difficulty": "plain",
+        "delay_format": "digits",
+        "features": [],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "mitigate",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00389",
+        "PO-00419",
+        "PO-00425",
+        "PO-00461",
+        "PO-00481"
+      ],
+      "tests_rule": [
+        "alternate_hit_by_event"
+      ],
+      "skus": [
+        {
+          "po_id": "PO-00389",
+          "sku_id": "SKU-0146",
+          "supplier_id": "SUP-001",
+          "criticality": "high",
+          "quantity": 383,
+          "on_hand": 326,
+          "daily_demand_mean": 14.2,
+          "delay_days": 13,
+          "cover_days": 22,
+          "stockout_date": "2026-12-23",
+          "current_eta": "2026-12-15",
+          "new_eta": "2026-12-28",
+          "at_risk": true,
+          "days_short": 5,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-001",
+              "action_cost": 2346.55,
+              "arrival_date": "2026-12-19",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 2346.55
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-001",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-28",
+              "residual_shortage_days": 5,
+              "shortage_penalty": 25892.99,
+              "total_cost": 25892.99
+            }
+          ],
+          "best_option": {
+            "option": "expedite",
+            "supplier_id": "SUP-001",
+            "action_cost": 2346.55,
+            "arrival_date": "2026-12-19",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 2346.55
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00419",
+          "sku_id": "SKU-0083",
+          "supplier_id": "SUP-001",
+          "criticality": "medium",
+          "quantity": 1791,
+          "on_hand": 1755,
+          "daily_demand_mean": 59.7,
+          "delay_days": 13,
+          "cover_days": 29,
+          "stockout_date": "2026-12-30",
+          "current_eta": "2026-12-24",
+          "new_eta": "2027-01-06",
+          "at_risk": true,
+          "days_short": 7,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-001",
+              "action_cost": 6116.68,
+              "arrival_date": "2026-12-28",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 6116.68
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-001",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-06",
+              "residual_shortage_days": 7,
+              "shortage_penalty": 61907.71,
+              "total_cost": 61907.71
+            }
+          ],
+          "best_option": {
+            "option": "expedite",
+            "supplier_id": "SUP-001",
+            "action_cost": 6116.68,
+            "arrival_date": "2026-12-28",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 6116.68
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00425",
+          "sku_id": "SKU-0097",
+          "supplier_id": "SUP-035",
+          "criticality": "high",
+          "quantity": 1720,
+          "on_hand": 698,
+          "daily_demand_mean": 40.0,
+          "delay_days": 13,
+          "cover_days": 17,
+          "stockout_date": "2026-12-18",
+          "current_eta": "2026-12-07",
+          "new_eta": "2026-12-20",
+          "at_risk": true,
+          "days_short": 2,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-035",
+              "action_cost": 10041.02,
+              "arrival_date": "2026-12-15",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 10041.02
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-035",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-20",
+              "residual_shortage_days": 2,
+              "shortage_penalty": 12370.4,
+              "total_cost": 12370.4
+            }
+          ],
+          "best_option": {
+            "option": "expedite",
+            "supplier_id": "SUP-035",
+            "action_cost": 10041.02,
+            "arrival_date": "2026-12-15",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 10041.02
+          },
+          "excluded_alternates": [
+            {
+              "supplier_id": "SUP-042",
+              "reason": "hit_by_same_event"
+            },
+            {
+              "supplier_id": "SUP-047",
+              "reason": "on_hold"
+            }
+          ],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00461",
+          "sku_id": "SKU-0116",
+          "supplier_id": "SUP-042",
+          "criticality": "low",
+          "quantity": 1344,
+          "on_hand": 2261,
+          "daily_demand_mean": 84.0,
+          "delay_days": 13,
+          "cover_days": 26,
+          "stockout_date": "2026-12-27",
+          "current_eta": "2026-12-19",
+          "new_eta": "2027-01-01",
+          "at_risk": true,
+          "days_short": 5,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-042",
+              "action_cost": 40484.37,
+              "arrival_date": "2026-12-26",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 40484.37
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-052",
+              "action_cost": 38152.15,
+              "arrival_date": "2026-12-24",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 38152.15
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-042",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 5,
+              "shortage_penalty": 198525.6,
+              "total_cost": 198525.6
+            }
+          ],
+          "best_option": {
+            "option": "alternate_supplier",
+            "supplier_id": "SUP-052",
+            "action_cost": 38152.15,
+            "arrival_date": "2026-12-24",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 38152.15
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00481",
+          "sku_id": "SKU-0144",
+          "supplier_id": "SUP-035",
+          "criticality": "high",
+          "quantity": 1184,
+          "on_hand": 2068,
+          "daily_demand_mean": 53.8,
+          "delay_days": 13,
+          "cover_days": 38,
+          "stockout_date": "2027-01-08",
+          "current_eta": "2026-12-27",
+          "new_eta": "2027-01-09",
+          "at_risk": true,
+          "days_short": 1,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-035",
+              "action_cost": 3429.53,
+              "arrival_date": "2026-12-30",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 3429.53
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-015",
+              "action_cost": 2088.37,
+              "arrival_date": "2027-01-22",
+              "residual_shortage_days": 14,
+              "shortage_penalty": 144915.68,
+              "total_cost": 147004.05
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-027",
+              "action_cost": 4117.27,
+              "arrival_date": "2027-01-03",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 4117.27
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-043",
+              "action_cost": 10385.13,
+              "arrival_date": "2026-12-05",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 10385.13
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-035",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-09",
+              "residual_shortage_days": 1,
+              "shortage_penalty": 10351.12,
+              "total_cost": 10351.12
+            }
+          ],
+          "best_option": {
+            "option": "expedite",
+            "supplier_id": "SUP-035",
+            "action_cost": 3429.53,
+            "arrival_date": "2026-12-30",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 3429.53
+          },
+          "excluded_alternates": [
+            {
+              "supplier_id": "SUP-001",
+              "reason": "hit_by_same_event"
+            }
+          ],
+          "tests_rule": [
+            "alternate_hit_by_event"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-002",
+      "event_id": "EVT-002",
+      "category": "single_supplier",
+      "event_type": "customs",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-014",
+        "entity_name": "Pradesh Sealing Systems Co., Ltd.",
+        "name_as_written": "PRADESH Sealing Systems",
+        "reference": null,
+        "delay_days": 15,
+        "delay_as_written": "15 days",
+        "stated_delays": [],
+        "other_durations": [
+          {
+            "text": "9 days",
+            "role": "superseded"
+          },
+          {
+            "text": "49 days",
+            "role": "unrelated"
+          }
+        ]
+      },
+      "notice": {
+        "style": "memo",
+        "wording": "dev",
+        "difficulty": "hard",
+        "delay_format": "corrected",
+        "features": [
+          "corrected_figure",
+          "distractor_dates",
+          "distractor_duration",
+          "distractor_numbers",
+          "long_form",
+          "name_variant",
+          "unaffected_entity"
+        ],
+        "unaffected_entity": {
+          "entity_type": "port",
+          "entity_id": "Busan",
+          "name_as_written": "Busan"
+        },
+        "near_miss_of": null
+      },
+      "expected_outcome": "monitor",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00401",
+        "PO-00414"
+      ],
+      "tests_rule": [
+        "arrival_on_stockout_date"
+      ],
+      "skus": [
+        {
+          "po_id": "PO-00401",
+          "sku_id": "SKU-0133",
+          "supplier_id": "SUP-014",
+          "criticality": "medium",
+          "quantity": 1411,
+          "on_hand": 1226,
+          "daily_demand_mean": 50.4,
+          "delay_days": 15,
+          "cover_days": 24,
+          "stockout_date": "2026-12-25",
+          "current_eta": "2026-12-10",
+          "new_eta": "2026-12-25",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-014",
+              "action_cost": 7364.23,
+              "arrival_date": "2026-12-17",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 7364.23
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-009",
+              "action_cost": 19087.72,
+              "arrival_date": "2026-12-20",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 19087.72
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-014",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-25",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-014",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-25",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": [
+            "arrival_on_stockout_date"
+          ]
+        },
+        {
+          "po_id": "PO-00414",
+          "sku_id": "SKU-0084",
+          "supplier_id": "SUP-014",
+          "criticality": "high",
+          "quantity": 623,
+          "on_hand": 338,
+          "daily_demand_mean": 15.2,
+          "delay_days": 15,
+          "cover_days": 22,
+          "stockout_date": "2026-12-23",
+          "current_eta": "2026-12-04",
+          "new_eta": "2026-12-19",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 4,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-014",
+              "action_cost": 3158.65,
+              "arrival_date": "2026-12-10",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 3158.65
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-004",
+              "action_cost": 1618.45,
+              "arrival_date": "2027-01-04",
+              "residual_shortage_days": 12,
+              "shortage_penalty": 21926.3,
+              "total_cost": 23544.75
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-014",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-19",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-014",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-19",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-003",
+      "event_id": "EVT-003",
+      "category": "multi_supplier",
+      "event_type": "weather",
+      "scope": {
+        "entity_type": "region",
+        "entity_id": "Eastern Europe",
+        "entity_name": "Eastern Europe",
+        "name_as_written": "Eastern Europe",
+        "reference": null,
+        "delay_days": 7,
+        "delay_as_written": "168 hours",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "dev",
+        "difficulty": "hard",
+        "delay_format": "hours",
+        "features": [
+          "hours"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "monitor",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00387",
+        "PO-00392",
+        "PO-00429",
+        "PO-00487"
+      ],
+      "tests_rule": [
+        "arrival_on_stockout_date"
+      ],
+      "skus": [
+        {
+          "po_id": "PO-00387",
+          "sku_id": "SKU-0047",
+          "supplier_id": "SUP-021",
+          "criticality": "medium",
+          "quantity": 1606,
+          "on_hand": 621,
+          "daily_demand_mean": 50.2,
+          "delay_days": 7,
+          "cover_days": 12,
+          "stockout_date": "2026-12-13",
+          "current_eta": "2026-12-05",
+          "new_eta": "2026-12-12",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 1,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-021",
+              "action_cost": 5386.6,
+              "arrival_date": "2026-12-05",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 5386.6
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-001",
+              "action_cost": 3660.77,
+              "arrival_date": "2027-01-12",
+              "residual_shortage_days": 30,
+              "shortage_penalty": 117452.94,
+              "total_cost": 121113.71
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-044",
+              "action_cost": 4725.55,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 19,
+              "shortage_penalty": 74386.86,
+              "total_cost": 79112.41
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-021",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-12",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-021",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-12",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00392",
+          "sku_id": "SKU-0038",
+          "supplier_id": "SUP-057",
+          "criticality": "low",
+          "quantity": 770,
+          "on_hand": 144,
+          "daily_demand_mean": 17.9,
+          "delay_days": 7,
+          "cover_days": 8,
+          "stockout_date": "2026-12-09",
+          "current_eta": "2026-12-02",
+          "new_eta": "2026-12-09",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-057",
+              "action_cost": 2503.05,
+              "arrival_date": "2026-12-04",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 2503.05
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-057",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-09",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-057",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-09",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": [
+            "arrival_on_stockout_date"
+          ]
+        },
+        {
+          "po_id": "PO-00429",
+          "sku_id": "SKU-0002",
+          "supplier_id": "SUP-057",
+          "criticality": "high",
+          "quantity": 15192,
+          "on_hand": 7581,
+          "daily_demand_mean": 353.3,
+          "delay_days": 7,
+          "cover_days": 21,
+          "stockout_date": "2026-12-22",
+          "current_eta": "2026-12-11",
+          "new_eta": "2026-12-18",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 4,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-057",
+              "action_cost": 18649.24,
+              "arrival_date": "2026-12-12",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 18649.24
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-057",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-18",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-057",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-18",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00487",
+          "sku_id": "SKU-0005",
+          "supplier_id": "SUP-021",
+          "criticality": "medium",
+          "quantity": 1485,
+          "on_hand": 1831,
+          "daily_demand_mean": 45.0,
+          "delay_days": 7,
+          "cover_days": 40,
+          "stockout_date": "2027-01-10",
+          "current_eta": "2026-12-30",
+          "new_eta": "2027-01-06",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 4,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-021",
+              "action_cost": 22871.12,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 22871.12
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-048",
+              "action_cost": 16960.55,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 16960.55
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-053",
+              "action_cost": 38499.58,
+              "arrival_date": "2026-12-23",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 38499.58
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-021",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-06",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-021",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-06",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-004",
+      "event_id": "EVT-004",
+      "category": "single_supplier",
+      "event_type": "quality_hold",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-054",
+        "entity_name": "Wolcott Industrial Supply Co., Ltd.",
+        "name_as_written": "Wolcott Industrial Supply Co., Ltd.",
+        "reference": null,
+        "delay_days": 12,
+        "delay_as_written": "twelve days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "dev",
+        "difficulty": "plain",
+        "delay_format": "words",
+        "features": [
+          "spelled_out"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "mitigate",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00490"
+      ],
+      "tests_rule": [],
+      "skus": [
+        {
+          "po_id": "PO-00490",
+          "sku_id": "SKU-0061",
+          "supplier_id": "SUP-054",
+          "criticality": "high",
+          "quantity": 1278,
+          "on_hand": 1697,
+          "daily_demand_mean": 42.6,
+          "delay_days": 12,
+          "cover_days": 39,
+          "stockout_date": "2027-01-09",
+          "current_eta": "2027-01-02",
+          "new_eta": "2027-01-14",
+          "at_risk": true,
+          "days_short": 5,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-054",
+              "action_cost": 1951.65,
+              "arrival_date": "2027-01-05",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 1951.65
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-035",
+              "action_cost": 1663.96,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 1663.96
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-054",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-14",
+              "residual_shortage_days": 5,
+              "shortage_penalty": 10850.22,
+              "total_cost": 10850.22
+            }
+          ],
+          "best_option": {
+            "option": "alternate_supplier",
+            "supplier_id": "SUP-035",
+            "action_cost": 1663.96,
+            "arrival_date": "2027-01-01",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 1663.96
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-005",
+      "event_id": "EVT-005",
+      "category": "single_supplier",
+      "event_type": "factory_fire",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-008",
+        "entity_name": "Whitlock Wire & Cable GmbH",
+        "name_as_written": "Whitlock Wire & Cable GmbH",
+        "reference": null,
+        "delay_days": 30,
+        "delay_as_written": "30 days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "dev",
+        "difficulty": "plain",
+        "delay_format": "digits",
+        "features": [],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "mitigate",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00467",
+        "PO-00469",
+        "PO-00491"
+      ],
+      "tests_rule": [
+        "cost_tie_break",
+        "tie_break_lowest_supplier_id"
+      ],
+      "skus": [
+        {
+          "po_id": "PO-00467",
+          "sku_id": "SKU-0138",
+          "supplier_id": "SUP-008",
+          "criticality": "medium",
+          "quantity": 1438,
+          "on_hand": 2873,
+          "daily_demand_mean": 55.3,
+          "delay_days": 30,
+          "cover_days": 51,
+          "stockout_date": "2027-01-21",
+          "current_eta": "2026-12-17",
+          "new_eta": "2027-01-16",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 5,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-008",
+              "action_cost": 4033.59,
+              "arrival_date": "2027-01-11",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 4033.59
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-026",
+              "action_cost": 6942.29,
+              "arrival_date": "2026-12-06",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 6942.29
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-054",
+              "action_cost": 2732.69,
+              "arrival_date": "2026-12-25",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 2732.69
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-057",
+              "action_cost": 2395.33,
+              "arrival_date": "2027-01-07",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 2395.33
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-008",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-16",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-008",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-16",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00469",
+          "sku_id": "SKU-0121",
+          "supplier_id": "SUP-008",
+          "criticality": "low",
+          "quantity": 294,
+          "on_hand": 371,
+          "daily_demand_mean": 9.8,
+          "delay_days": 30,
+          "cover_days": 37,
+          "stockout_date": "2027-01-07",
+          "current_eta": "2026-12-10",
+          "new_eta": "2027-01-09",
+          "at_risk": true,
+          "days_short": 2,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-008",
+              "action_cost": 1044.58,
+              "arrival_date": "2027-01-06",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 1044.58
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-040",
+              "action_cost": 921.98,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 921.98
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-055",
+              "action_cost": 921.98,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 921.98
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-063",
+              "action_cost": 2007.54,
+              "arrival_date": "2026-12-07",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 2007.54
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-008",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-09",
+              "residual_shortage_days": 2,
+              "shortage_penalty": 979.8,
+              "total_cost": 979.8
+            }
+          ],
+          "best_option": {
+            "option": "alternate_supplier",
+            "supplier_id": "SUP-040",
+            "action_cost": 921.98,
+            "arrival_date": "2027-01-01",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 921.98
+          },
+          "excluded_alternates": [],
+          "tests_rule": [
+            "cost_tie_break",
+            "tie_break_lowest_supplier_id"
+          ]
+        },
+        {
+          "po_id": "PO-00491",
+          "sku_id": "SKU-0094",
+          "supplier_id": "SUP-008",
+          "criticality": "low",
+          "quantity": 5100,
+          "on_hand": 7494,
+          "daily_demand_mean": 127.5,
+          "delay_days": 30,
+          "cover_days": 58,
+          "stockout_date": "2027-01-28",
+          "current_eta": "2026-12-15",
+          "new_eta": "2027-01-14",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 14,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-008",
+              "action_cost": 17903.65,
+              "arrival_date": "2027-01-11",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 17903.65
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-008",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-14",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-008",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-14",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-006",
+      "event_id": "EVT-006",
+      "category": "data_fault",
+      "event_type": "factory_fire",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": null,
+        "entity_name": "Ridgemont",
+        "name_as_written": "Ridgemont",
+        "reference": null,
+        "delay_days": 20,
+        "delay_as_written": "13 days + 7 days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "shared",
+        "difficulty": "hard",
+        "delay_format": "sum",
+        "features": [
+          "ambiguous_name",
+          "sum_of_parts",
+          "unaffected_entity"
+        ],
+        "unaffected_entity": {
+          "entity_type": "supplier",
+          "entity_id": "SUP-009",
+          "name_as_written": "Strathmore Castings GmbH"
+        },
+        "near_miss_of": null
+      },
+      "expected_outcome": "escalate",
+      "escalation_reason": "ambiguous_supplier",
+      "affected_po_ids": [],
+      "tests_rule": [],
+      "skus": []
+    },
+    {
+      "scenario_id": "SCN-007",
+      "event_id": "EVT-007",
+      "category": "no_exposure",
+      "event_type": "weather",
+      "scope": {
+        "entity_type": "port",
+        "entity_id": "Ho Chi Minh City",
+        "entity_name": "Ho Chi Minh City",
+        "name_as_written": "Eastlake Motion Systems JSC",
+        "reference": {
+          "kind": "port_of_supplier",
+          "value": "Eastlake Motion Systems JSC"
+        },
+        "delay_days": 12,
+        "delay_as_written": "12 days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "shared",
+        "difficulty": "hard",
+        "delay_format": "digits",
+        "features": [
+          "indirect_reference"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "no_exposure",
+      "escalation_reason": null,
+      "affected_po_ids": [],
+      "tests_rule": [],
+      "skus": []
+    },
+    {
+      "scenario_id": "SCN-008",
+      "event_id": "EVT-008",
+      "category": "data_fault",
+      "event_type": "strike",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-043",
+        "entity_name": "Dunmore Castings Ltd.",
+        "name_as_written": "Dunmore Castings Ltd.",
+        "reference": null,
+        "delay_days": null,
+        "delay_as_written": null,
+        "stated_delays": [
+          27,
+          15
+        ],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "dev",
+        "difficulty": "hard",
+        "delay_format": null,
+        "features": [
+          "unaffected_entity"
+        ],
+        "unaffected_entity": {
+          "entity_type": "port",
+          "entity_id": "Vancouver",
+          "name_as_written": "Vancouver"
+        },
+        "near_miss_of": null
+      },
+      "expected_outcome": "escalate",
+      "escalation_reason": "contradictory_delay",
+      "affected_po_ids": [
+        "PO-00480",
+        "PO-00488"
+      ],
+      "tests_rule": [],
+      "skus": []
+    },
+    {
+      "scenario_id": "SCN-009",
+      "event_id": "EVT-009",
+      "category": "single_supplier",
+      "event_type": "strike",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-002",
+        "entity_name": "Halvorsen Castings Inc.",
+        "name_as_written": "Halvorsen Castings Inc.",
+        "reference": null,
+        "delay_days": 30,
+        "delay_as_written": "30 days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "memo",
+        "wording": "dev",
+        "difficulty": "hard",
+        "delay_format": "digits",
+        "features": [
+          "distractor_dates",
+          "distractor_numbers",
+          "long_form"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "mitigate",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00463",
+        "PO-00471"
+      ],
+      "tests_rule": [],
+      "skus": [
+        {
+          "po_id": "PO-00463",
+          "sku_id": "SKU-0015",
+          "supplier_id": "SUP-002",
+          "criticality": "low",
+          "quantity": 171,
+          "on_hand": 186,
+          "daily_demand_mean": 9.0,
+          "delay_days": 30,
+          "cover_days": 20,
+          "stockout_date": "2026-12-21",
+          "current_eta": "2026-12-02",
+          "new_eta": "2027-01-01",
+          "at_risk": true,
+          "days_short": 11,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-002",
+              "action_cost": 661.28,
+              "arrival_date": "2026-12-30",
+              "residual_shortage_days": 9,
+              "shortage_penalty": 2622.78,
+              "total_cost": 3284.06
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-034",
+              "action_cost": 452.12,
+              "arrival_date": "2026-12-17",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 452.12
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-055",
+              "action_cost": 445.14,
+              "arrival_date": "2027-01-12",
+              "residual_shortage_days": 22,
+              "shortage_penalty": 6411.24,
+              "total_cost": 6856.38
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-002",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 11,
+              "shortage_penalty": 3205.62,
+              "total_cost": 3205.62
+            }
+          ],
+          "best_option": {
+            "option": "alternate_supplier",
+            "supplier_id": "SUP-034",
+            "action_cost": 452.12,
+            "arrival_date": "2026-12-17",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 452.12
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00471",
+          "sku_id": "SKU-0022",
+          "supplier_id": "SUP-002",
+          "criticality": "low",
+          "quantity": 10909,
+          "on_hand": 7662,
+          "daily_demand_mean": 253.7,
+          "delay_days": 30,
+          "cover_days": 30,
+          "stockout_date": "2026-12-31",
+          "current_eta": "2026-12-02",
+          "new_eta": "2027-01-01",
+          "at_risk": true,
+          "days_short": 1,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-002",
+              "action_cost": 112354.41,
+              "arrival_date": "2026-12-31",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 112354.41
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-002",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 1,
+              "shortage_penalty": 16252.02,
+              "total_cost": 16252.02
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-002",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-01",
+            "residual_shortage_days": 1,
+            "shortage_penalty": 16252.02,
+            "total_cost": 16252.02
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-010",
+      "event_id": "EVT-010",
+      "category": "single_supplier",
+      "event_type": "factory_fire",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-029",
+        "entity_name": "Osgood Motion Systems Sdn. Bhd.",
+        "name_as_written": "Osgood Motion Systems Sdn. Bhd.",
+        "reference": null,
+        "delay_days": 10,
+        "delay_as_written": "10 days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "shared",
+        "difficulty": "plain",
+        "delay_format": "digits",
+        "features": [],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "monitor",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00402",
+        "PO-00435"
+      ],
+      "tests_rule": [
+        "arrival_on_stockout_date",
+        "exact_stock_division"
+      ],
+      "skus": [
+        {
+          "po_id": "PO-00402",
+          "sku_id": "SKU-0079",
+          "supplier_id": "SUP-029",
+          "criticality": "medium",
+          "quantity": 1479,
+          "on_hand": 1431,
+          "daily_demand_mean": 47.7,
+          "delay_days": 10,
+          "cover_days": 30,
+          "stockout_date": "2026-12-31",
+          "current_eta": "2026-12-21",
+          "new_eta": "2026-12-31",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-029",
+              "action_cost": 19312.31,
+              "arrival_date": "2026-12-21",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 19312.31
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-056",
+              "action_cost": 22002.11,
+              "arrival_date": "2027-01-18",
+              "residual_shortage_days": 18,
+              "shortage_penalty": 253415.79,
+              "total_cost": 275417.9
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-029",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-31",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-029",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-31",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [
+            {
+              "supplier_id": "SUP-060",
+              "reason": "on_hold"
+            }
+          ],
+          "tests_rule": [
+            "arrival_on_stockout_date",
+            "exact_stock_division"
+          ]
+        },
+        {
+          "po_id": "PO-00435",
+          "sku_id": "SKU-0106",
+          "supplier_id": "SUP-029",
+          "criticality": "high",
+          "quantity": 4745,
+          "on_hand": 6118,
+          "daily_demand_mean": 131.8,
+          "delay_days": 10,
+          "cover_days": 46,
+          "stockout_date": "2027-01-16",
+          "current_eta": "2027-01-03",
+          "new_eta": "2027-01-13",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 3,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-029",
+              "action_cost": 7986.55,
+              "arrival_date": "2027-01-03",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 7986.55
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-016",
+              "action_cost": 10228.93,
+              "arrival_date": "2026-12-21",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 10228.93
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-029",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-13",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-029",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-13",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-011",
+      "event_id": "EVT-011",
+      "category": "single_supplier",
+      "event_type": "customs",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-004",
+        "entity_name": "Pemberton Hydraulics K.K.",
+        "name_as_written": "Pemberton Hydraulics K.K.",
+        "reference": null,
+        "delay_days": 20,
+        "delay_as_written": "twenty days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "dev",
+        "difficulty": "plain",
+        "delay_format": "words",
+        "features": [
+          "spelled_out"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "monitor",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00407"
+      ],
+      "tests_rule": [
+        "arrival_on_stockout_date"
+      ],
+      "skus": [
+        {
+          "po_id": "PO-00407",
+          "sku_id": "SKU-0028",
+          "supplier_id": "SUP-004",
+          "criticality": "high",
+          "quantity": 1755,
+          "on_hand": 1648,
+          "daily_demand_mean": 70.2,
+          "delay_days": 20,
+          "cover_days": 23,
+          "stockout_date": "2026-12-24",
+          "current_eta": "2026-12-04",
+          "new_eta": "2026-12-24",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-004",
+              "action_cost": 30610.71,
+              "arrival_date": "2026-12-17",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 30610.71
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-015",
+              "action_cost": 11773.58,
+              "arrival_date": "2027-01-20",
+              "residual_shortage_days": 27,
+              "shortage_penalty": 1127876.72,
+              "total_cost": 1139650.3
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-026",
+              "action_cost": 32306.03,
+              "arrival_date": "2026-12-09",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 32306.03
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-052",
+              "action_cost": 21583.33,
+              "arrival_date": "2026-12-28",
+              "residual_shortage_days": 4,
+              "shortage_penalty": 167092.85,
+              "total_cost": 188676.18
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-004",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-24",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-004",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-24",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": [
+            "arrival_on_stockout_date"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-012",
+      "event_id": "EVT-012",
+      "category": "data_fault",
+      "event_type": "strike",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-010",
+        "entity_name": "Ansbach Precision Components Co., Ltd.",
+        "name_as_written": "Ansbach Precision Components Co., Ltd.",
+        "reference": null,
+        "delay_days": null,
+        "delay_as_written": null,
+        "stated_delays": [
+          33,
+          25
+        ],
+        "other_durations": [
+          {
+            "text": "49 days",
+            "role": "unrelated"
+          }
+        ]
+      },
+      "notice": {
+        "style": "bulletin",
+        "wording": "shared",
+        "difficulty": "hard",
+        "delay_format": null,
+        "features": [
+          "distractor_dates",
+          "distractor_duration",
+          "distractor_numbers",
+          "long_form",
+          "unaffected_entity"
+        ],
+        "unaffected_entity": {
+          "entity_type": "port",
+          "entity_id": "Busan",
+          "name_as_written": "Busan"
+        },
+        "near_miss_of": null
+      },
+      "expected_outcome": "escalate",
+      "escalation_reason": "contradictory_delay",
+      "affected_po_ids": [
+        "PO-00427",
+        "PO-00440"
+      ],
+      "tests_rule": [],
+      "skus": []
+    },
+    {
+      "scenario_id": "SCN-013",
+      "event_id": "EVT-013",
+      "category": "single_supplier",
+      "event_type": "factory_fire",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-063",
+        "entity_name": "Fairholme Castings Inc.",
+        "name_as_written": "FAIRHOLME Castings",
+        "reference": null,
+        "delay_days": 12,
+        "delay_as_written": "twelve days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "shared",
+        "difficulty": "plain",
+        "delay_format": "words",
+        "features": [
+          "name_variant",
+          "spelled_out"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "monitor",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00470"
+      ],
+      "tests_rule": [
+        "arrival_on_stockout_date"
+      ],
+      "skus": [
+        {
+          "po_id": "PO-00470",
+          "sku_id": "SKU-0092",
+          "supplier_id": "SUP-063",
+          "criticality": "medium",
+          "quantity": 802,
+          "on_hand": 567,
+          "daily_demand_mean": 40.1,
+          "delay_days": 12,
+          "cover_days": 14,
+          "stockout_date": "2026-12-15",
+          "current_eta": "2026-12-03",
+          "new_eta": "2026-12-15",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-063",
+              "action_cost": 7849.33,
+              "arrival_date": "2026-12-14",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 7849.33
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-062",
+              "action_cost": 2112.91,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 17,
+              "shortage_penalty": 57201.45,
+              "total_cost": 59314.36
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-063",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-15",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-063",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-15",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": [
+            "arrival_on_stockout_date"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-014",
+      "event_id": "EVT-014",
+      "category": "data_fault",
+      "event_type": "factory_fire",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": null,
+        "entity_name": "Osogod Castings Co., Ltd.",
+        "name_as_written": "Osogod Castings Co., Ltd.",
+        "reference": null,
+        "delay_days": 30,
+        "delay_as_written": "2026-12-08 -> 2027-01-07",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "bulletin",
+        "wording": "shared",
+        "difficulty": "hard",
+        "delay_format": "date_shift",
+        "features": [
+          "date_shift",
+          "distractor_dates",
+          "distractor_numbers",
+          "iso_dates",
+          "long_form",
+          "near_miss_name"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": "SUP-029"
+      },
+      "expected_outcome": "escalate",
+      "escalation_reason": "unknown_supplier",
+      "affected_po_ids": [],
+      "tests_rule": [],
+      "skus": []
+    },
+    {
+      "scenario_id": "SCN-015",
+      "event_id": "EVT-015",
+      "category": "single_supplier",
+      "event_type": "quality_hold",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-009",
+        "entity_name": "Strathmore Castings GmbH",
+        "name_as_written": "SHP-00455",
+        "reference": {
+          "kind": "shipment_reference",
+          "value": "SHP-00455"
+        },
+        "delay_days": 18,
+        "delay_as_written": "18 days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "shared",
+        "difficulty": "hard",
+        "delay_format": "digits",
+        "features": [
+          "indirect_reference"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "monitor",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00455"
+      ],
+      "tests_rule": [],
+      "skus": [
+        {
+          "po_id": "PO-00455",
+          "sku_id": "SKU-0113",
+          "supplier_id": "SUP-009",
+          "criticality": "medium",
+          "quantity": 2441,
+          "on_hand": 2528,
+          "daily_demand_mean": 71.8,
+          "delay_days": 18,
+          "cover_days": 35,
+          "stockout_date": "2027-01-05",
+          "current_eta": "2026-12-14",
+          "new_eta": "2027-01-01",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 4,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-009",
+              "action_cost": 15586.42,
+              "arrival_date": "2026-12-27",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 15586.42
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-030",
+              "action_cost": 11313.67,
+              "arrival_date": "2026-12-31",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 11313.67
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-009",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-009",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-01",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-016",
+      "event_id": "EVT-016",
+      "category": "multi_supplier",
+      "event_type": "strike",
+      "scope": {
+        "entity_type": "region",
+        "entity_id": "South Asia",
+        "entity_name": "South Asia",
+        "name_as_written": "South Asia",
+        "reference": null,
+        "delay_days": 14,
+        "delay_as_written": "two weeks",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "memo",
+        "wording": "dev",
+        "difficulty": "hard",
+        "delay_format": "weeks",
+        "features": [
+          "distractor_dates",
+          "distractor_numbers",
+          "long_form",
+          "weeks"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "mitigate",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00403",
+        "PO-00468",
+        "PO-00485"
+      ],
+      "tests_rule": [
+        "alternate_on_hold",
+        "cost_tie_break",
+        "tie_break_earliest_arrival"
+      ],
+      "skus": [
+        {
+          "po_id": "PO-00403",
+          "sku_id": "SKU-0104",
+          "supplier_id": "SUP-048",
+          "criticality": "medium",
+          "quantity": 501,
+          "on_hand": 545,
+          "daily_demand_mean": 21.8,
+          "delay_days": 14,
+          "cover_days": 25,
+          "stockout_date": "2026-12-26",
+          "current_eta": "2026-12-06",
+          "new_eta": "2026-12-20",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 6,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-048",
+              "action_cost": 1280.78,
+              "arrival_date": "2026-12-12",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 1280.78
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-018",
+              "action_cost": 2094.47,
+              "arrival_date": "2026-12-21",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 2094.47
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-030",
+              "action_cost": 1450.58,
+              "arrival_date": "2026-12-31",
+              "residual_shortage_days": 5,
+              "shortage_penalty": 4874.48,
+              "total_cost": 6325.06
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-045",
+              "action_cost": 1644.77,
+              "arrival_date": "2026-12-24",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 1644.77
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-048",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-20",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-048",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-20",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00468",
+          "sku_id": "SKU-0107",
+          "supplier_id": "SUP-036",
+          "criticality": "high",
+          "quantity": 2147,
+          "on_hand": 4387,
+          "daily_demand_mean": 77.1,
+          "delay_days": 14,
+          "cover_days": 56,
+          "stockout_date": "2027-01-26",
+          "current_eta": "2027-01-15",
+          "new_eta": "2027-01-29",
+          "at_risk": true,
+          "days_short": 3,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-036",
+              "action_cost": 25911.43,
+              "arrival_date": "2027-01-15",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 25911.43
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-046",
+              "action_cost": 25911.43,
+              "arrival_date": "2026-12-21",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 25911.43
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-036",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-29",
+              "residual_shortage_days": 3,
+              "shortage_penalty": 102044.93,
+              "total_cost": 102044.93
+            }
+          ],
+          "best_option": {
+            "option": "alternate_supplier",
+            "supplier_id": "SUP-046",
+            "action_cost": 25911.43,
+            "arrival_date": "2026-12-21",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 25911.43
+          },
+          "excluded_alternates": [],
+          "tests_rule": [
+            "cost_tie_break",
+            "tie_break_earliest_arrival"
+          ]
+        },
+        {
+          "po_id": "PO-00485",
+          "sku_id": "SKU-0017",
+          "supplier_id": "SUP-048",
+          "criticality": "medium",
+          "quantity": 839,
+          "on_hand": 2611,
+          "daily_demand_mean": 59.9,
+          "delay_days": 14,
+          "cover_days": 43,
+          "stockout_date": "2027-01-13",
+          "current_eta": "2026-12-31",
+          "new_eta": "2027-01-14",
+          "at_risk": true,
+          "days_short": 1,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-048",
+              "action_cost": 10400.24,
+              "arrival_date": "2027-01-09",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 10400.24
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-014",
+              "action_cost": 6187.86,
+              "arrival_date": "2026-12-31",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 6187.86
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-045",
+              "action_cost": 4707.36,
+              "arrival_date": "2026-12-30",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 4707.36
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-048",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-14",
+              "residual_shortage_days": 1,
+              "shortage_penalty": 7825.94,
+              "total_cost": 7825.94
+            }
+          ],
+          "best_option": {
+            "option": "alternate_supplier",
+            "supplier_id": "SUP-045",
+            "action_cost": 4707.36,
+            "arrival_date": "2026-12-30",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 4707.36
+          },
+          "excluded_alternates": [
+            {
+              "supplier_id": "SUP-047",
+              "reason": "on_hold"
+            }
+          ],
+          "tests_rule": [
+            "alternate_on_hold"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-017",
+      "event_id": "EVT-017",
+      "category": "single_supplier",
+      "event_type": "quality_hold",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-049",
+        "entity_name": "Valdane Electronics Co., Ltd.",
+        "name_as_written": "Valdane Electronics",
+        "reference": null,
+        "delay_days": 24,
+        "delay_as_written": "twenty-four days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "shared",
+        "difficulty": "plain",
+        "delay_format": "words",
+        "features": [
+          "name_variant",
+          "spelled_out"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "mitigate",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00458",
+        "PO-00486"
+      ],
+      "tests_rule": [],
+      "skus": [
+        {
+          "po_id": "PO-00458",
+          "sku_id": "SKU-0108",
+          "supplier_id": "SUP-049",
+          "criticality": "medium",
+          "quantity": 778,
+          "on_hand": 2063,
+          "daily_demand_mean": 43.2,
+          "delay_days": 24,
+          "cover_days": 47,
+          "stockout_date": "2027-01-17",
+          "current_eta": "2026-12-26",
+          "new_eta": "2027-01-19",
+          "at_risk": true,
+          "days_short": 2,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-049",
+              "action_cost": 1853.88,
+              "arrival_date": "2027-01-14",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 1853.88
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-006",
+              "action_cost": 1082.31,
+              "arrival_date": "2026-12-30",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 1082.31
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-022",
+              "action_cost": 2764.65,
+              "arrival_date": "2026-12-08",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 2764.65
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-049",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-19",
+              "residual_shortage_days": 2,
+              "shortage_penalty": 1660.61,
+              "total_cost": 1660.61
+            }
+          ],
+          "best_option": {
+            "option": "alternate_supplier",
+            "supplier_id": "SUP-006",
+            "action_cost": 1082.31,
+            "arrival_date": "2026-12-30",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 1082.31
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00486",
+          "sku_id": "SKU-0074",
+          "supplier_id": "SUP-049",
+          "criticality": "medium",
+          "quantity": 1995,
+          "on_hand": 3641,
+          "daily_demand_mean": 79.8,
+          "delay_days": 24,
+          "cover_days": 45,
+          "stockout_date": "2027-01-15",
+          "current_eta": "2026-12-29",
+          "new_eta": "2027-01-22",
+          "at_risk": true,
+          "days_short": 7,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-049",
+              "action_cost": 17324.84,
+              "arrival_date": "2027-01-13",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 17324.84
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-010",
+              "action_cost": 6248.35,
+              "arrival_date": "2027-01-05",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 6248.35
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-026",
+              "action_cost": 19068.22,
+              "arrival_date": "2026-12-08",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 19068.22
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-032",
+              "action_cost": 18335.66,
+              "arrival_date": "2026-12-10",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 18335.66
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-059",
+              "action_cost": 23321.16,
+              "arrival_date": "2026-12-04",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 23321.16
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-049",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-22",
+              "residual_shortage_days": 7,
+              "shortage_penalty": 73064.88,
+              "total_cost": 73064.88
+            }
+          ],
+          "best_option": {
+            "option": "alternate_supplier",
+            "supplier_id": "SUP-010",
+            "action_cost": 6248.35,
+            "arrival_date": "2027-01-05",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 6248.35
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-018",
+      "event_id": "EVT-018",
+      "category": "multi_supplier",
+      "event_type": "customs",
+      "scope": {
+        "entity_type": "port",
+        "entity_id": "Rotterdam",
+        "entity_name": "Rotterdam",
+        "name_as_written": "Rotterdam",
+        "reference": null,
+        "delay_days": 20,
+        "delay_as_written": "20 days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "dev",
+        "difficulty": "plain",
+        "delay_format": "digits",
+        "features": [],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "monitor",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00412",
+        "PO-00447",
+        "PO-00452",
+        "PO-00465",
+        "PO-00489"
+      ],
+      "tests_rule": [
+        "arrival_on_stockout_date"
+      ],
+      "skus": [
+        {
+          "po_id": "PO-00412",
+          "sku_id": "SKU-0139",
+          "supplier_id": "SUP-040",
+          "criticality": "medium",
+          "quantity": 699,
+          "on_hand": 751,
+          "daily_demand_mean": 30.4,
+          "delay_days": 20,
+          "cover_days": 24,
+          "stockout_date": "2026-12-25",
+          "current_eta": "2026-12-04",
+          "new_eta": "2026-12-24",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 1,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-040",
+              "action_cost": 19273.83,
+              "arrival_date": "2026-12-17",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 19273.83
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-053",
+              "action_cost": 17057.42,
+              "arrival_date": "2026-12-27",
+              "residual_shortage_days": 2,
+              "shortage_penalty": 36625.92,
+              "total_cost": 53683.34
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-040",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-24",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-040",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-24",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00447",
+          "sku_id": "SKU-0054",
+          "supplier_id": "SUP-051",
+          "criticality": "low",
+          "quantity": 1677,
+          "on_hand": 2019,
+          "daily_demand_mean": 72.9,
+          "delay_days": 20,
+          "cover_days": 27,
+          "stockout_date": "2026-12-28",
+          "current_eta": "2026-12-08",
+          "new_eta": "2026-12-28",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-051",
+              "action_cost": 1285.14,
+              "arrival_date": "2026-12-25",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 1285.14
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-048",
+              "action_cost": 739.84,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 4,
+              "shortage_penalty": 2633.15,
+              "total_cost": 3372.99
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-051",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-28",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-051",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-28",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": [
+            "arrival_on_stockout_date"
+          ]
+        },
+        {
+          "po_id": "PO-00452",
+          "sku_id": "SKU-0033",
+          "supplier_id": "SUP-051",
+          "criticality": "medium",
+          "quantity": 1192,
+          "on_hand": 826,
+          "daily_demand_mean": 33.1,
+          "delay_days": 20,
+          "cover_days": 24,
+          "stockout_date": "2026-12-25",
+          "current_eta": "2026-12-04",
+          "new_eta": "2026-12-24",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 1,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-051",
+              "action_cost": 6172.01,
+              "arrival_date": "2026-12-21",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 6172.01
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-019",
+              "action_cost": 3531.25,
+              "arrival_date": "2027-01-10",
+              "residual_shortage_days": 16,
+              "shortage_penalty": 48733.79,
+              "total_cost": 52265.04
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-022",
+              "action_cost": 7093.67,
+              "arrival_date": "2026-12-07",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 7093.67
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-051",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-24",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-051",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-24",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00465",
+          "sku_id": "SKU-0070",
+          "supplier_id": "SUP-034",
+          "criticality": "medium",
+          "quantity": 1302,
+          "on_hand": 1354,
+          "daily_demand_mean": 31.0,
+          "delay_days": 20,
+          "cover_days": 43,
+          "stockout_date": "2027-01-13",
+          "current_eta": "2026-12-17",
+          "new_eta": "2027-01-06",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 7,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-034",
+              "action_cost": 5105.92,
+              "arrival_date": "2026-12-31",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 5105.92
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-004",
+              "action_cost": 5325.57,
+              "arrival_date": "2026-12-28",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 5325.57
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-034",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-06",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-034",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-06",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [
+            {
+              "supplier_id": "SUP-040",
+              "reason": "hit_by_same_event"
+            }
+          ],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00489",
+          "sku_id": "SKU-0111",
+          "supplier_id": "SUP-040",
+          "criticality": "medium",
+          "quantity": 874,
+          "on_hand": 1113,
+          "daily_demand_mean": 20.8,
+          "delay_days": 20,
+          "cover_days": 53,
+          "stockout_date": "2027-01-23",
+          "current_eta": "2026-12-29",
+          "new_eta": "2027-01-18",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 5,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-040",
+              "action_cost": 6273.29,
+              "arrival_date": "2027-01-12",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 6273.29
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-035",
+              "action_cost": 3271.39,
+              "arrival_date": "2027-01-07",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 3271.39
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-040",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-18",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-040",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-18",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-019",
+      "event_id": "EVT-019",
+      "category": "single_supplier",
+      "event_type": "quality_hold",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-018",
+        "entity_name": "Ulverton Industrial Supply Co., Ltd.",
+        "name_as_written": "SKU-0089",
+        "reference": {
+          "kind": "sku_primary_supplier",
+          "value": "SKU-0089"
+        },
+        "delay_days": 9,
+        "delay_as_written": "one week and two days",
+        "stated_delays": [],
+        "other_durations": [
+          {
+            "text": "46 days",
+            "role": "unrelated"
+          }
+        ]
+      },
+      "notice": {
+        "style": "memo",
+        "wording": "dev",
+        "difficulty": "hard",
+        "delay_format": "weeks",
+        "features": [
+          "distractor_dates",
+          "distractor_duration",
+          "distractor_numbers",
+          "indirect_reference",
+          "long_form",
+          "unaffected_entity",
+          "weeks"
+        ],
+        "unaffected_entity": {
+          "entity_type": "port",
+          "entity_id": "Ningbo",
+          "name_as_written": "Ningbo"
+        },
+        "near_miss_of": null
+      },
+      "expected_outcome": "monitor",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00466"
+      ],
+      "tests_rule": [],
+      "skus": [
+        {
+          "po_id": "PO-00466",
+          "sku_id": "SKU-0089",
+          "supplier_id": "SUP-018",
+          "criticality": "medium",
+          "quantity": 1659,
+          "on_hand": 3294,
+          "daily_demand_mean": 110.6,
+          "delay_days": 9,
+          "cover_days": 29,
+          "stockout_date": "2026-12-30",
+          "current_eta": "2026-12-20",
+          "new_eta": "2026-12-29",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 1,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-018",
+              "action_cost": 23910.77,
+              "arrival_date": "2026-12-23",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 23910.77
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-021",
+              "action_cost": 8791.18,
+              "arrival_date": "2027-01-03",
+              "residual_shortage_days": 4,
+              "shortage_penalty": 179561.31,
+              "total_cost": 188352.49
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-018",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-29",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-018",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-29",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-020",
+      "event_id": "EVT-020",
+      "category": "single_supplier",
+      "event_type": "quality_hold",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-041",
+        "entity_name": "Jintao Industrial Supply Inc.",
+        "name_as_written": "PO-00474",
+        "reference": {
+          "kind": "po_reference",
+          "value": "PO-00474"
+        },
+        "delay_days": 25,
+        "delay_as_written": "20 days + 5 days",
+        "stated_delays": [],
+        "other_durations": [
+          {
+            "text": "82 days",
+            "role": "unrelated"
+          }
+        ]
+      },
+      "notice": {
+        "style": "email",
+        "wording": "shared",
+        "difficulty": "hard",
+        "delay_format": "sum",
+        "features": [
+          "distractor_dates",
+          "distractor_duration",
+          "distractor_numbers",
+          "indirect_reference",
+          "long_form",
+          "sum_of_parts",
+          "unaffected_entity"
+        ],
+        "unaffected_entity": {
+          "entity_type": "port",
+          "entity_id": "Savannah",
+          "name_as_written": "Savannah"
+        },
+        "near_miss_of": null
+      },
+      "expected_outcome": "monitor",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00457",
+        "PO-00474"
+      ],
+      "tests_rule": [
+        "arrival_on_stockout_date"
+      ],
+      "skus": [
+        {
+          "po_id": "PO-00457",
+          "sku_id": "SKU-0132",
+          "supplier_id": "SUP-041",
+          "criticality": "low",
+          "quantity": 504,
+          "on_hand": 305,
+          "daily_demand_mean": 11.2,
+          "delay_days": 25,
+          "cover_days": 27,
+          "stockout_date": "2026-12-28",
+          "current_eta": "2026-12-02",
+          "new_eta": "2026-12-27",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 1,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-041",
+              "action_cost": 3384.14,
+              "arrival_date": "2026-12-25",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 3384.14
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-022",
+              "action_cost": 3670.75,
+              "arrival_date": "2026-12-08",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 3670.75
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-041",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-27",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-041",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-27",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00474",
+          "sku_id": "SKU-0063",
+          "supplier_id": "SUP-041",
+          "criticality": "high",
+          "quantity": 348,
+          "on_hand": 497,
+          "daily_demand_mean": 18.3,
+          "delay_days": 25,
+          "cover_days": 27,
+          "stockout_date": "2026-12-28",
+          "current_eta": "2026-12-03",
+          "new_eta": "2026-12-28",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-041",
+              "action_cost": 1503.37,
+              "arrival_date": "2026-12-27",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 1503.37
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-018",
+              "action_cost": 859.21,
+              "arrival_date": "2026-12-23",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 859.21
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-041",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-28",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-041",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-28",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": [
+            "arrival_on_stockout_date"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-021",
+      "event_id": "EVT-021",
+      "category": "single_supplier",
+      "event_type": "customs",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-038",
+        "entity_name": "Castellan Precision Components PT",
+        "name_as_written": "Castellan Precision Components PT",
+        "reference": null,
+        "delay_days": 10,
+        "delay_as_written": "4 days + 6 days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "dev",
+        "difficulty": "hard",
+        "delay_format": "sum",
+        "features": [
+          "sum_of_parts",
+          "unaffected_entity"
+        ],
+        "unaffected_entity": {
+          "entity_type": "supplier",
+          "entity_id": "SUP-026",
+          "name_as_written": "Quillon Plastics Inc."
+        },
+        "near_miss_of": null
+      },
+      "expected_outcome": "monitor",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00448"
+      ],
+      "tests_rule": [],
+      "skus": [
+        {
+          "po_id": "PO-00448",
+          "sku_id": "SKU-0066",
+          "supplier_id": "SUP-038",
+          "criticality": "medium",
+          "quantity": 1182,
+          "on_hand": 2283,
+          "daily_demand_mean": 62.2,
+          "delay_days": 10,
+          "cover_days": 36,
+          "stockout_date": "2027-01-06",
+          "current_eta": "2026-12-25",
+          "new_eta": "2027-01-04",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 2,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-038",
+              "action_cost": 5584.71,
+              "arrival_date": "2026-12-27",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 5584.71
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-008",
+              "action_cost": 20832.31,
+              "arrival_date": "2026-12-14",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 20832.31
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-038",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-04",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-038",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-04",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-022",
+      "event_id": "EVT-022",
+      "category": "multi_supplier",
+      "event_type": "weather",
+      "scope": {
+        "entity_type": "port",
+        "entity_id": "Genoa",
+        "entity_name": "Genoa",
+        "name_as_written": "Mirabel Wire & Cable S.p.A.",
+        "reference": {
+          "kind": "port_of_supplier",
+          "value": "Mirabel Wire & Cable S.p.A."
+        },
+        "delay_days": 9,
+        "delay_as_written": "nine days",
+        "stated_delays": [],
+        "other_durations": [
+          {
+            "text": "57 days",
+            "role": "unrelated"
+          }
+        ]
+      },
+      "notice": {
+        "style": "bulletin",
+        "wording": "shared",
+        "difficulty": "hard",
+        "delay_format": "words",
+        "features": [
+          "distractor_dates",
+          "distractor_duration",
+          "distractor_numbers",
+          "indirect_reference",
+          "long_form",
+          "spelled_out"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "mitigate",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00423",
+        "PO-00426",
+        "PO-00443",
+        "PO-00453",
+        "PO-00473"
+      ],
+      "tests_rule": [
+        "arrival_on_stockout_date"
+      ],
+      "skus": [
+        {
+          "po_id": "PO-00423",
+          "sku_id": "SKU-0124",
+          "supplier_id": "SUP-045",
+          "criticality": "high",
+          "quantity": 221,
+          "on_hand": 278,
+          "daily_demand_mean": 15.8,
+          "delay_days": 9,
+          "cover_days": 17,
+          "stockout_date": "2026-12-18",
+          "current_eta": "2026-12-08",
+          "new_eta": "2026-12-17",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 1,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-045",
+              "action_cost": 804.96,
+              "arrival_date": "2026-12-10",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 804.96
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-005",
+              "action_cost": 935.72,
+              "arrival_date": "2026-12-23",
+              "residual_shortage_days": 5,
+              "shortage_penalty": 11248.02,
+              "total_cost": 12183.74
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-010",
+              "action_cost": 694.52,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 14,
+              "shortage_penalty": 31494.46,
+              "total_cost": 32188.98
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-045",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-17",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-045",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-17",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00426",
+          "sku_id": "SKU-0035",
+          "supplier_id": "SUP-012",
+          "criticality": "medium",
+          "quantity": 529,
+          "on_hand": 144,
+          "daily_demand_mean": 14.3,
+          "delay_days": 9,
+          "cover_days": 10,
+          "stockout_date": "2026-12-11",
+          "current_eta": "2026-12-04",
+          "new_eta": "2026-12-13",
+          "at_risk": true,
+          "days_short": 2,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-012",
+              "action_cost": 2422.19,
+              "arrival_date": "2026-12-07",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 2422.19
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-034",
+              "action_cost": 2974.52,
+              "arrival_date": "2026-12-22",
+              "residual_shortage_days": 11,
+              "shortage_penalty": 22039.3,
+              "total_cost": 25013.82
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-042",
+              "action_cost": 3902.59,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 21,
+              "shortage_penalty": 42075.03,
+              "total_cost": 45977.62
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-065",
+              "action_cost": 2354.0,
+              "arrival_date": "2027-01-14",
+              "residual_shortage_days": 34,
+              "shortage_penalty": 68121.48,
+              "total_cost": 70475.48
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-012",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-13",
+              "residual_shortage_days": 2,
+              "shortage_penalty": 4007.15,
+              "total_cost": 4007.15
+            }
+          ],
+          "best_option": {
+            "option": "expedite",
+            "supplier_id": "SUP-012",
+            "action_cost": 2422.19,
+            "arrival_date": "2026-12-07",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 2422.19
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00443",
+          "sku_id": "SKU-0093",
+          "supplier_id": "SUP-012",
+          "criticality": "high",
+          "quantity": 963,
+          "on_hand": 673,
+          "daily_demand_mean": 32.1,
+          "delay_days": 9,
+          "cover_days": 20,
+          "stockout_date": "2026-12-21",
+          "current_eta": "2026-12-12",
+          "new_eta": "2026-12-21",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-012",
+              "action_cost": 2231.21,
+              "arrival_date": "2026-12-16",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 2231.21
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-032",
+              "action_cost": 6882.15,
+              "arrival_date": "2026-12-12",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 6882.15
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-012",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-21",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-012",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-21",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [
+            {
+              "supplier_id": "SUP-046",
+              "reason": "hit_by_same_event"
+            }
+          ],
+          "tests_rule": [
+            "arrival_on_stockout_date"
+          ]
+        },
+        {
+          "po_id": "PO-00453",
+          "sku_id": "SKU-0128",
+          "supplier_id": "SUP-045",
+          "criticality": "high",
+          "quantity": 2110,
+          "on_hand": 2046,
+          "daily_demand_mean": 84.4,
+          "delay_days": 9,
+          "cover_days": 24,
+          "stockout_date": "2026-12-25",
+          "current_eta": "2026-12-17",
+          "new_eta": "2026-12-26",
+          "at_risk": true,
+          "days_short": 1,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-045",
+              "action_cost": 3259.27,
+              "arrival_date": "2026-12-22",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 3259.27
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-021",
+              "action_cost": 1826.56,
+              "arrival_date": "2027-01-09",
+              "residual_shortage_days": 15,
+              "shortage_penalty": 34928.94,
+              "total_cost": 36755.5
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-045",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-26",
+              "residual_shortage_days": 1,
+              "shortage_penalty": 2328.6,
+              "total_cost": 2328.6
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-045",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-26",
+            "residual_shortage_days": 1,
+            "shortage_penalty": 2328.6,
+            "total_cost": 2328.6
+          },
+          "excluded_alternates": [
+            {
+              "supplier_id": "SUP-060",
+              "reason": "on_hold"
+            }
+          ],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00473",
+          "sku_id": "SKU-0154",
+          "supplier_id": "SUP-046",
+          "criticality": "high",
+          "quantity": 461,
+          "on_hand": 757,
+          "daily_demand_mean": 28.8,
+          "delay_days": 9,
+          "cover_days": 26,
+          "stockout_date": "2026-12-27",
+          "current_eta": "2026-12-14",
+          "new_eta": "2026-12-23",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 4,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-046",
+              "action_cost": 1781.03,
+              "arrival_date": "2026-12-18",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 1781.03
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-015",
+              "action_cost": 1156.59,
+              "arrival_date": "2027-02-12",
+              "residual_shortage_days": 47,
+              "shortage_penalty": 104673.89,
+              "total_cost": 105830.48
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-034",
+              "action_cost": 926.18,
+              "arrival_date": "2026-12-20",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 926.18
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-046",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-23",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-046",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-23",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-023",
+      "event_id": "EVT-023",
+      "category": "single_supplier",
+      "event_type": "customs",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-015",
+        "entity_name": "Bergstrom Industrial Supply Co., Ltd.",
+        "name_as_written": "Bergstrom Industrial Supply Co., Ltd.",
+        "reference": null,
+        "delay_days": 8,
+        "delay_as_written": "8 days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "shared",
+        "difficulty": "plain",
+        "delay_format": "digits",
+        "features": [],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "mitigate",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00420"
+      ],
+      "tests_rule": [],
+      "skus": [
+        {
+          "po_id": "PO-00420",
+          "sku_id": "SKU-0095",
+          "supplier_id": "SUP-015",
+          "criticality": "low",
+          "quantity": 224,
+          "on_hand": 284,
+          "daily_demand_mean": 6.6,
+          "delay_days": 8,
+          "cover_days": 43,
+          "stockout_date": "2027-01-13",
+          "current_eta": "2027-01-06",
+          "new_eta": "2027-01-14",
+          "at_risk": true,
+          "days_short": 1,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-015",
+              "action_cost": 86.0,
+              "arrival_date": "2027-01-06",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 86.0
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-042",
+              "action_cost": 406.05,
+              "arrival_date": "2026-12-31",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 406.05
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-064",
+              "action_cost": 463.17,
+              "arrival_date": "2026-12-12",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 463.17
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-015",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-14",
+              "residual_shortage_days": 1,
+              "shortage_penalty": 20.13,
+              "total_cost": 20.13
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-015",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-14",
+            "residual_shortage_days": 1,
+            "shortage_penalty": 20.13,
+            "total_cost": 20.13
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-024",
+      "event_id": "EVT-024",
+      "category": "data_fault",
+      "event_type": "customs",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": null,
+        "entity_name": "Harcastle Metalworks PT",
+        "name_as_written": "Harcastle Metalworks PT",
+        "reference": null,
+        "delay_days": 3,
+        "delay_as_written": "3 days",
+        "stated_delays": [],
+        "other_durations": [
+          {
+            "text": "8 days",
+            "role": "superseded"
+          }
+        ]
+      },
+      "notice": {
+        "style": "memo",
+        "wording": "dev",
+        "difficulty": "hard",
+        "delay_format": "corrected",
+        "features": [
+          "corrected_figure",
+          "distractor_dates",
+          "distractor_numbers",
+          "long_form",
+          "unaffected_entity"
+        ],
+        "unaffected_entity": {
+          "entity_type": "supplier",
+          "entity_id": "SUP-005",
+          "name_as_written": "Ostrava Industrial Supply GmbH"
+        },
+        "near_miss_of": null
+      },
+      "expected_outcome": "escalate",
+      "escalation_reason": "unknown_supplier",
+      "affected_po_ids": [],
+      "tests_rule": [],
+      "skus": []
+    },
+    {
+      "scenario_id": "SCN-025",
+      "event_id": "EVT-025",
+      "category": "multi_supplier",
+      "event_type": "port_congestion",
+      "scope": {
+        "entity_type": "port",
+        "entity_id": "Antwerp",
+        "entity_name": "Antwerp",
+        "name_as_written": "Antwerp",
+        "reference": null,
+        "delay_days": 14,
+        "delay_as_written": "14 days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "shared",
+        "difficulty": "plain",
+        "delay_format": "digits",
+        "features": [],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "monitor",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00431",
+        "PO-00441",
+        "PO-00449"
+      ],
+      "tests_rule": [],
+      "skus": [
+        {
+          "po_id": "PO-00431",
+          "sku_id": "SKU-0071",
+          "supplier_id": "SUP-028",
+          "criticality": "medium",
+          "quantity": 1159,
+          "on_hand": 942,
+          "daily_demand_mean": 27.6,
+          "delay_days": 14,
+          "cover_days": 34,
+          "stockout_date": "2027-01-04",
+          "current_eta": "2026-12-20",
+          "new_eta": "2027-01-03",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 1,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-028",
+              "action_cost": 10983.08,
+              "arrival_date": "2026-12-22",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 10983.08
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-039",
+              "action_cost": 11932.1,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 11932.1
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-028",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-03",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-028",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-03",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00441",
+          "sku_id": "SKU-0042",
+          "supplier_id": "SUP-017",
+          "criticality": "medium",
+          "quantity": 1258,
+          "on_hand": 1793,
+          "daily_demand_mean": 57.2,
+          "delay_days": 14,
+          "cover_days": 31,
+          "stockout_date": "2027-01-01",
+          "current_eta": "2026-12-17",
+          "new_eta": "2026-12-31",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 1,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-017",
+              "action_cost": 2684.92,
+              "arrival_date": "2026-12-25",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 2684.92
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-019",
+              "action_cost": 1115.98,
+              "arrival_date": "2027-01-11",
+              "residual_shortage_days": 10,
+              "shortage_penalty": 9661.08,
+              "total_cost": 10777.06
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-032",
+              "action_cost": 3002.23,
+              "arrival_date": "2026-12-11",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 3002.23
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-017",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-31",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-017",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-31",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00449",
+          "sku_id": "SKU-0152",
+          "supplier_id": "SUP-006",
+          "criticality": "high",
+          "quantity": 6421,
+          "on_hand": 8271,
+          "daily_demand_mean": 156.6,
+          "delay_days": 14,
+          "cover_days": 52,
+          "stockout_date": "2027-01-22",
+          "current_eta": "2027-01-01",
+          "new_eta": "2027-01-15",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 7,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-006",
+              "action_cost": 17624.1,
+              "arrival_date": "2027-01-03",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 17624.1
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-020",
+              "action_cost": 8270.49,
+              "arrival_date": "2027-01-04",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 8270.49
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-006",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-15",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-006",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-15",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-026",
+      "event_id": "EVT-026",
+      "category": "multi_supplier",
+      "event_type": "strike",
+      "scope": {
+        "entity_type": "port",
+        "entity_id": "Manila",
+        "entity_name": "Manila",
+        "name_as_written": "Manila",
+        "reference": null,
+        "delay_days": 29,
+        "delay_as_written": "9 December 2026 -> 7 January 2027",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "shared",
+        "difficulty": "hard",
+        "delay_format": "date_shift",
+        "features": [
+          "date_shift"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "mitigate",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00410",
+        "PO-00444"
+      ],
+      "tests_rule": [],
+      "skus": [
+        {
+          "po_id": "PO-00410",
+          "sku_id": "SKU-0076",
+          "supplier_id": "SUP-039",
+          "criticality": "low",
+          "quantity": 356,
+          "on_hand": 382,
+          "daily_demand_mean": 13.2,
+          "delay_days": 29,
+          "cover_days": 28,
+          "stockout_date": "2026-12-29",
+          "current_eta": "2026-12-14",
+          "new_eta": "2027-01-12",
+          "at_risk": true,
+          "days_short": 14,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-039",
+              "action_cost": 2963.49,
+              "arrival_date": "2026-12-30",
+              "residual_shortage_days": 1,
+              "shortage_penalty": 1311.42,
+              "total_cost": 4274.91
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-018",
+              "action_cost": 3766.87,
+              "arrival_date": "2026-12-30",
+              "residual_shortage_days": 1,
+              "shortage_penalty": 1311.42,
+              "total_cost": 5078.29
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-039",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-12",
+              "residual_shortage_days": 14,
+              "shortage_penalty": 18359.88,
+              "total_cost": 18359.88
+            }
+          ],
+          "best_option": {
+            "option": "expedite",
+            "supplier_id": "SUP-039",
+            "action_cost": 2963.49,
+            "arrival_date": "2026-12-30",
+            "residual_shortage_days": 1,
+            "shortage_penalty": 1311.42,
+            "total_cost": 4274.91
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00444",
+          "sku_id": "SKU-0045",
+          "supplier_id": "SUP-003",
+          "criticality": "low",
+          "quantity": 2215,
+          "on_hand": 5923,
+          "daily_demand_mean": 100.7,
+          "delay_days": 29,
+          "cover_days": 58,
+          "stockout_date": "2027-01-28",
+          "current_eta": "2027-01-06",
+          "new_eta": "2027-02-04",
+          "at_risk": true,
+          "days_short": 7,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-003",
+              "action_cost": 43419.09,
+              "arrival_date": "2027-01-26",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 43419.09
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-059",
+              "action_cost": 55748.65,
+              "arrival_date": "2026-12-05",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 55748.65
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-065",
+              "action_cost": 22491.76,
+              "arrival_date": "2027-01-24",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 22491.76
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-003",
+              "action_cost": 0.0,
+              "arrival_date": "2027-02-04",
+              "residual_shortage_days": 7,
+              "shortage_penalty": 107088.41,
+              "total_cost": 107088.41
+            }
+          ],
+          "best_option": {
+            "option": "alternate_supplier",
+            "supplier_id": "SUP-065",
+            "action_cost": 22491.76,
+            "arrival_date": "2027-01-24",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 22491.76
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-027",
+      "event_id": "EVT-027",
+      "category": "multi_supplier",
+      "event_type": "customs",
+      "scope": {
+        "entity_type": "port",
+        "entity_id": "Veracruz",
+        "entity_name": "Veracruz",
+        "name_as_written": "Veracruz",
+        "reference": null,
+        "delay_days": 18,
+        "delay_as_written": "2026-12-11 -> 2026-12-29",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "email",
+        "wording": "shared",
+        "difficulty": "hard",
+        "delay_format": "date_shift",
+        "features": [
+          "date_shift",
+          "distractor_dates",
+          "distractor_numbers",
+          "iso_dates",
+          "long_form",
+          "unaffected_entity"
+        ],
+        "unaffected_entity": {
+          "entity_type": "port",
+          "entity_id": "Vancouver",
+          "name_as_written": "Vancouver"
+        },
+        "near_miss_of": null
+      },
+      "expected_outcome": "monitor",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00462",
+        "PO-00475",
+        "PO-00482",
+        "PO-00484"
+      ],
+      "tests_rule": [],
+      "skus": [
+        {
+          "po_id": "PO-00462",
+          "sku_id": "SKU-0086",
+          "supplier_id": "SUP-024",
+          "criticality": "low",
+          "quantity": 1643,
+          "on_hand": 1143,
+          "daily_demand_mean": 49.8,
+          "delay_days": 18,
+          "cover_days": 22,
+          "stockout_date": "2026-12-23",
+          "current_eta": "2026-12-02",
+          "new_eta": "2026-12-20",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 3,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-024",
+              "action_cost": 20090.7,
+              "arrival_date": "2026-12-18",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 20090.7
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-024",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-20",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-024",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-20",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [
+            {
+              "supplier_id": "SUP-060",
+              "reason": "on_hold"
+            }
+          ],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00475",
+          "sku_id": "SKU-0109",
+          "supplier_id": "SUP-024",
+          "criticality": "medium",
+          "quantity": 2650,
+          "on_hand": 2578,
+          "daily_demand_mean": 126.2,
+          "delay_days": 18,
+          "cover_days": 20,
+          "stockout_date": "2026-12-21",
+          "current_eta": "2026-12-02",
+          "new_eta": "2026-12-20",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 1,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-024",
+              "action_cost": 54874.16,
+              "arrival_date": "2026-12-18",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 54874.16
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-013",
+              "action_cost": 18126.39,
+              "arrival_date": "2026-12-30",
+              "residual_shortage_days": 9,
+              "shortage_penalty": 487178.69,
+              "total_cost": 505305.08
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-034",
+              "action_cost": 20721.27,
+              "arrival_date": "2026-12-18",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 20721.27
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-024",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-20",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-024",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-20",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00482",
+          "sku_id": "SKU-0026",
+          "supplier_id": "SUP-022",
+          "criticality": "high",
+          "quantity": 450,
+          "on_hand": 769,
+          "daily_demand_mean": 25.0,
+          "delay_days": 18,
+          "cover_days": 30,
+          "stockout_date": "2026-12-31",
+          "current_eta": "2026-12-06",
+          "new_eta": "2026-12-24",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 7,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-022",
+              "action_cost": 2411.13,
+              "arrival_date": "2026-12-22",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 2411.13
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-022",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-24",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-022",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-24",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00484",
+          "sku_id": "SKU-0036",
+          "supplier_id": "SUP-058",
+          "criticality": "low",
+          "quantity": 1429,
+          "on_hand": 1294,
+          "daily_demand_mean": 46.1,
+          "delay_days": 18,
+          "cover_days": 28,
+          "stockout_date": "2026-12-29",
+          "current_eta": "2026-12-05",
+          "new_eta": "2026-12-23",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 6,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-058",
+              "action_cost": 5922.35,
+              "arrival_date": "2026-12-22",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 5922.35
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-014",
+              "action_cost": 4766.58,
+              "arrival_date": "2026-12-28",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 4766.58
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-058",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-23",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-058",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-23",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-028",
+      "event_id": "EVT-028",
+      "category": "no_exposure",
+      "event_type": "strike",
+      "scope": {
+        "entity_type": "region",
+        "entity_id": "Middle East",
+        "entity_name": "Middle East",
+        "name_as_written": "Middle East",
+        "reference": null,
+        "delay_days": 4,
+        "delay_as_written": "four days",
+        "stated_delays": [],
+        "other_durations": [
+          {
+            "text": "85 days",
+            "role": "unrelated"
+          }
+        ]
+      },
+      "notice": {
+        "style": "memo",
+        "wording": "dev",
+        "difficulty": "hard",
+        "delay_format": "words",
+        "features": [
+          "distractor_dates",
+          "distractor_duration",
+          "distractor_numbers",
+          "long_form",
+          "spelled_out",
+          "unaffected_entity"
+        ],
+        "unaffected_entity": {
+          "entity_type": "region",
+          "entity_id": "South Asia",
+          "name_as_written": "South Asia"
+        },
+        "near_miss_of": null
+      },
+      "expected_outcome": "no_exposure",
+      "escalation_reason": null,
+      "affected_po_ids": [],
+      "tests_rule": [],
+      "skus": []
+    },
+    {
+      "scenario_id": "SCN-029",
+      "event_id": "EVT-029",
+      "category": "no_exposure",
+      "event_type": "factory_fire",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-026",
+        "entity_name": "Quillon Plastics Inc.",
+        "name_as_written": "PO-00060",
+        "reference": {
+          "kind": "po_reference",
+          "value": "PO-00060"
+        },
+        "delay_days": 10,
+        "delay_as_written": "one week and three days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "memo",
+        "wording": "dev",
+        "difficulty": "hard",
+        "delay_format": "weeks",
+        "features": [
+          "distractor_dates",
+          "distractor_numbers",
+          "indirect_reference",
+          "long_form",
+          "unaffected_entity",
+          "weeks"
+        ],
+        "unaffected_entity": {
+          "entity_type": "port",
+          "entity_id": "Savannah",
+          "name_as_written": "Savannah"
+        },
+        "near_miss_of": null
+      },
+      "expected_outcome": "no_exposure",
+      "escalation_reason": null,
+      "affected_po_ids": [],
+      "tests_rule": [],
+      "skus": []
+    },
+    {
+      "scenario_id": "SCN-030",
+      "event_id": "EVT-030",
+      "category": "no_exposure",
+      "event_type": "port_congestion",
+      "scope": {
+        "entity_type": "port",
+        "entity_id": "Hai Phong",
+        "entity_name": "Hai Phong",
+        "name_as_written": "Hai Phong",
+        "reference": null,
+        "delay_days": 3,
+        "delay_as_written": "3 days",
+        "stated_delays": [],
+        "other_durations": [
+          {
+            "text": "84 days",
+            "role": "unrelated"
+          }
+        ]
+      },
+      "notice": {
+        "style": "bulletin",
+        "wording": "shared",
+        "difficulty": "hard",
+        "delay_format": "digits",
+        "features": [
+          "distractor_dates",
+          "distractor_duration",
+          "distractor_numbers",
+          "long_form"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "no_exposure",
+      "escalation_reason": null,
+      "affected_po_ids": [],
+      "tests_rule": [],
+      "skus": []
+    },
+    {
+      "scenario_id": "SCN-031",
+      "event_id": "EVT-031",
+      "category": "single_supplier",
+      "event_type": "strike",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-005",
+        "entity_name": "Ostrava Industrial Supply GmbH",
+        "name_as_written": "Ostrava Industrial Supply GmbH",
+        "reference": null,
+        "delay_days": 3,
+        "delay_as_written": "3 days",
+        "stated_delays": [],
+        "other_durations": [
+          {
+            "text": "9 days",
+            "role": "superseded"
+          },
+          {
+            "text": "66 days",
+            "role": "unrelated"
+          }
+        ]
+      },
+      "notice": {
+        "style": "memo",
+        "wording": "dev",
+        "difficulty": "hard",
+        "delay_format": "corrected",
+        "features": [
+          "corrected_figure",
+          "distractor_dates",
+          "distractor_duration",
+          "distractor_numbers",
+          "long_form"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "mitigate",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00428"
+      ],
+      "tests_rule": [
+        "expedite_min_days_clamp"
+      ],
+      "skus": [
+        {
+          "po_id": "PO-00428",
+          "sku_id": "SKU-0016",
+          "supplier_id": "SUP-005",
+          "criticality": "high",
+          "quantity": 2671,
+          "on_hand": 118,
+          "daily_demand_mean": 63.6,
+          "delay_days": 3,
+          "cover_days": 1,
+          "stockout_date": "2026-12-02",
+          "current_eta": "2026-12-02",
+          "new_eta": "2026-12-05",
+          "at_risk": true,
+          "days_short": 3,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-005",
+              "action_cost": 3099.7,
+              "arrival_date": "2026-12-04",
+              "residual_shortage_days": 2,
+              "shortage_penalty": 4553.76,
+              "total_cost": 7653.46
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-005",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-05",
+              "residual_shortage_days": 3,
+              "shortage_penalty": 6830.64,
+              "total_cost": 6830.64
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-005",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-05",
+            "residual_shortage_days": 3,
+            "shortage_penalty": 6830.64,
+            "total_cost": 6830.64
+          },
+          "excluded_alternates": [
+            {
+              "supplier_id": "SUP-047",
+              "reason": "on_hold"
+            }
+          ],
+          "tests_rule": [
+            "expedite_min_days_clamp"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-032",
+      "event_id": "EVT-032",
+      "category": "multi_supplier",
+      "event_type": "strike",
+      "scope": {
+        "entity_type": "port",
+        "entity_id": "Valencia",
+        "entity_name": "Valencia",
+        "name_as_written": "Valencia",
+        "reference": null,
+        "delay_days": 19,
+        "delay_as_written": "two weeks and five days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "memo",
+        "wording": "dev",
+        "difficulty": "hard",
+        "delay_format": "weeks",
+        "features": [
+          "distractor_dates",
+          "distractor_numbers",
+          "long_form",
+          "weeks"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "mitigate",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00408",
+        "PO-00445",
+        "PO-00464"
+      ],
+      "tests_rule": [
+        "arrival_on_stockout_date"
+      ],
+      "skus": [
+        {
+          "po_id": "PO-00408",
+          "sku_id": "SKU-0103",
+          "supplier_id": "SUP-055",
+          "criticality": "low",
+          "quantity": 3044,
+          "on_hand": 3493,
+          "daily_demand_mean": 152.2,
+          "delay_days": 19,
+          "cover_days": 22,
+          "stockout_date": "2026-12-23",
+          "current_eta": "2026-12-04",
+          "new_eta": "2026-12-23",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-055",
+              "action_cost": 7712.7,
+              "arrival_date": "2026-12-17",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 7712.7
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-022",
+              "action_cost": 11414.85,
+              "arrival_date": "2026-12-07",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 11414.85
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-034",
+              "action_cost": 8744.66,
+              "arrival_date": "2026-12-21",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 8744.66
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-035",
+              "action_cost": 2690.14,
+              "arrival_date": "2027-01-04",
+              "residual_shortage_days": 12,
+              "shortage_penalty": 33368.33,
+              "total_cost": 36058.47
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-055",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-23",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-055",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-23",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": [
+            "arrival_on_stockout_date"
+          ]
+        },
+        {
+          "po_id": "PO-00445",
+          "sku_id": "SKU-0013",
+          "supplier_id": "SUP-016",
+          "criticality": "high",
+          "quantity": 254,
+          "on_hand": 277,
+          "daily_demand_mean": 14.1,
+          "delay_days": 19,
+          "cover_days": 19,
+          "stockout_date": "2026-12-20",
+          "current_eta": "2026-12-03",
+          "new_eta": "2026-12-22",
+          "at_risk": true,
+          "days_short": 2,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-016",
+              "action_cost": 123.48,
+              "arrival_date": "2026-12-20",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 123.48
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-043",
+              "action_cost": 418.58,
+              "arrival_date": "2026-12-05",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 418.58
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-016",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-22",
+              "residual_shortage_days": 2,
+              "shortage_penalty": 311.61,
+              "total_cost": 311.61
+            }
+          ],
+          "best_option": {
+            "option": "expedite",
+            "supplier_id": "SUP-016",
+            "action_cost": 123.48,
+            "arrival_date": "2026-12-20",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 123.48
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00464",
+          "sku_id": "SKU-0064",
+          "supplier_id": "SUP-007",
+          "criticality": "low",
+          "quantity": 878,
+          "on_hand": 1186,
+          "daily_demand_mean": 32.5,
+          "delay_days": 19,
+          "cover_days": 36,
+          "stockout_date": "2027-01-06",
+          "current_eta": "2026-12-16",
+          "new_eta": "2027-01-04",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 2,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-007",
+              "action_cost": 3375.0,
+              "arrival_date": "2026-12-31",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 3375.0
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-029",
+              "action_cost": 5290.91,
+              "arrival_date": "2027-01-21",
+              "residual_shortage_days": 15,
+              "shortage_penalty": 53537.25,
+              "total_cost": 58828.16
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-007",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-04",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-007",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-04",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-033",
+      "event_id": "EVT-033",
+      "category": "single_supplier",
+      "event_type": "customs",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-011",
+        "entity_name": "Calderon Hydraulics Co., Ltd.",
+        "name_as_written": "Calderon Hydraulics Co., Ltd.",
+        "reference": null,
+        "delay_days": 16,
+        "delay_as_written": "8 December -> 24 December",
+        "stated_delays": [],
+        "other_durations": [
+          {
+            "text": "74 days",
+            "role": "unrelated"
+          }
+        ]
+      },
+      "notice": {
+        "style": "memo",
+        "wording": "dev",
+        "difficulty": "hard",
+        "delay_format": "date_shift",
+        "features": [
+          "date_shift",
+          "distractor_dates",
+          "distractor_duration",
+          "distractor_numbers",
+          "long_form"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "mitigate",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00418",
+        "PO-00436"
+      ],
+      "tests_rule": [],
+      "skus": [
+        {
+          "po_id": "PO-00418",
+          "sku_id": "SKU-0024",
+          "supplier_id": "SUP-011",
+          "criticality": "low",
+          "quantity": 2920,
+          "on_hand": 2330,
+          "daily_demand_mean": 67.9,
+          "delay_days": 16,
+          "cover_days": 34,
+          "stockout_date": "2027-01-04",
+          "current_eta": "2026-12-21",
+          "new_eta": "2027-01-06",
+          "at_risk": true,
+          "days_short": 2,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-011",
+              "action_cost": 2901.31,
+              "arrival_date": "2026-12-28",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 2901.31
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-018",
+              "action_cost": 4738.01,
+              "arrival_date": "2026-12-27",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 4738.01
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-011",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-06",
+              "residual_shortage_days": 2,
+              "shortage_penalty": 2554.4,
+              "total_cost": 2554.4
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-011",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-06",
+            "residual_shortage_days": 2,
+            "shortage_penalty": 2554.4,
+            "total_cost": 2554.4
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00436",
+          "sku_id": "SKU-0009",
+          "supplier_id": "SUP-011",
+          "criticality": "medium",
+          "quantity": 818,
+          "on_hand": 1116,
+          "daily_demand_mean": 30.3,
+          "delay_days": 16,
+          "cover_days": 36,
+          "stockout_date": "2027-01-06",
+          "current_eta": "2026-12-19",
+          "new_eta": "2027-01-04",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 2,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-011",
+              "action_cost": 2305.2,
+              "arrival_date": "2026-12-25",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 2305.2
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-011",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-04",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-011",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-04",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-034",
+      "event_id": "EVT-034",
+      "category": "multi_supplier",
+      "event_type": "strike",
+      "scope": {
+        "entity_type": "region",
+        "entity_id": "Africa",
+        "entity_name": "Africa",
+        "name_as_written": "Africa",
+        "reference": null,
+        "delay_days": 3,
+        "delay_as_written": "72 hours",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "shared",
+        "difficulty": "hard",
+        "delay_format": "hours",
+        "features": [
+          "hours"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "monitor",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00422",
+        "PO-00442",
+        "PO-00450"
+      ],
+      "tests_rule": [
+        "arrival_on_stockout_date"
+      ],
+      "skus": [
+        {
+          "po_id": "PO-00422",
+          "sku_id": "SKU-0158",
+          "supplier_id": "SUP-044",
+          "criticality": "high",
+          "quantity": 1152,
+          "on_hand": 243,
+          "daily_demand_mean": 34.9,
+          "delay_days": 3,
+          "cover_days": 6,
+          "stockout_date": "2026-12-07",
+          "current_eta": "2026-12-03",
+          "new_eta": "2026-12-06",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 1,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-044",
+              "action_cost": 28541.65,
+              "arrival_date": "2026-12-04",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 28541.65
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-014",
+              "action_cost": 16320.51,
+              "arrival_date": "2026-12-26",
+              "residual_shortage_days": 19,
+              "shortage_penalty": 390134.89,
+              "total_cost": 406455.4
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-020",
+              "action_cost": 9587.53,
+              "arrival_date": "2027-01-06",
+              "residual_shortage_days": 30,
+              "shortage_penalty": 616002.45,
+              "total_cost": 625589.98
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-049",
+              "action_cost": 9881.29,
+              "arrival_date": "2027-01-02",
+              "residual_shortage_days": 26,
+              "shortage_penalty": 533868.79,
+              "total_cost": 543750.08
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-044",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-06",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-044",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-06",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00442",
+          "sku_id": "SKU-0157",
+          "supplier_id": "SUP-019",
+          "criticality": "low",
+          "quantity": 216,
+          "on_hand": 405,
+          "daily_demand_mean": 10.8,
+          "delay_days": 3,
+          "cover_days": 37,
+          "stockout_date": "2027-01-07",
+          "current_eta": "2027-01-02",
+          "new_eta": "2027-01-05",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 2,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-019",
+              "action_cost": 517.04,
+              "arrival_date": "2027-01-02",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 517.04
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-055",
+              "action_cost": 955.69,
+              "arrival_date": "2027-01-03",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 955.69
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-019",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-05",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-019",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-05",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00450",
+          "sku_id": "SKU-0125",
+          "supplier_id": "SUP-030",
+          "criticality": "high",
+          "quantity": 2984,
+          "on_hand": 1414,
+          "daily_demand_mean": 66.3,
+          "delay_days": 3,
+          "cover_days": 21,
+          "stockout_date": "2026-12-22",
+          "current_eta": "2026-12-19",
+          "new_eta": "2026-12-22",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-030",
+              "action_cost": 15599.13,
+              "arrival_date": "2026-12-19",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 15599.13
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-030",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-22",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-030",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-22",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": [
+            "arrival_on_stockout_date"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-035",
+      "event_id": "EVT-035",
+      "category": "data_fault",
+      "event_type": "factory_fire",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-033",
+        "entity_name": "Okonjo Metalworks Inc.",
+        "name_as_written": "Okonjo Metalworks Inc.",
+        "reference": null,
+        "delay_days": null,
+        "delay_as_written": null,
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "memo",
+        "wording": "dev",
+        "difficulty": "hard",
+        "delay_format": null,
+        "features": [
+          "distractor_dates",
+          "distractor_numbers",
+          "long_form"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "escalate",
+      "escalation_reason": "missing_delay",
+      "affected_po_ids": [
+        "PO-00479"
+      ],
+      "tests_rule": [],
+      "skus": []
+    },
+    {
+      "scenario_id": "SCN-036",
+      "event_id": "EVT-036",
+      "category": "single_supplier",
+      "event_type": "customs",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-037",
+        "entity_name": "Orlanda Electronics Co., Ltd.",
+        "name_as_written": "Orlanda Electronics",
+        "reference": null,
+        "delay_days": 17,
+        "delay_as_written": "17 days",
+        "stated_delays": [],
+        "other_durations": [
+          {
+            "text": "21 days",
+            "role": "superseded"
+          }
+        ]
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "shared",
+        "difficulty": "hard",
+        "delay_format": "corrected",
+        "features": [
+          "corrected_figure",
+          "name_variant",
+          "unaffected_entity"
+        ],
+        "unaffected_entity": {
+          "entity_type": "supplier",
+          "entity_id": "SUP-019",
+          "name_as_written": "Nakamura Hydraulics Ltd."
+        },
+        "near_miss_of": null
+      },
+      "expected_outcome": "mitigate",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00386"
+      ],
+      "tests_rule": [],
+      "skus": [
+        {
+          "po_id": "PO-00386",
+          "sku_id": "SKU-0077",
+          "supplier_id": "SUP-037",
+          "criticality": "low",
+          "quantity": 845,
+          "on_hand": 560,
+          "daily_demand_mean": 31.3,
+          "delay_days": 17,
+          "cover_days": 17,
+          "stockout_date": "2026-12-18",
+          "current_eta": "2026-12-03",
+          "new_eta": "2026-12-20",
+          "at_risk": true,
+          "days_short": 2,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-037",
+              "action_cost": 6066.05,
+              "arrival_date": "2026-12-06",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 6066.05
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-029",
+              "action_cost": 3074.76,
+              "arrival_date": "2027-01-20",
+              "residual_shortage_days": 33,
+              "shortage_penalty": 63926.18,
+              "total_cost": 67000.94
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-048",
+              "action_cost": 5341.56,
+              "arrival_date": "2026-12-22",
+              "residual_shortage_days": 4,
+              "shortage_penalty": 7748.63,
+              "total_cost": 13090.19
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-037",
+              "action_cost": 0.0,
+              "arrival_date": "2026-12-20",
+              "residual_shortage_days": 2,
+              "shortage_penalty": 3874.31,
+              "total_cost": 3874.31
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-037",
+            "action_cost": 0.0,
+            "arrival_date": "2026-12-20",
+            "residual_shortage_days": 2,
+            "shortage_penalty": 3874.31,
+            "total_cost": 3874.31
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-037",
+      "event_id": "EVT-037",
+      "category": "data_fault",
+      "event_type": "strike",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-027",
+        "entity_name": "Senkai Controls Co., Ltd.",
+        "name_as_written": "SENKAI Controls",
+        "reference": null,
+        "delay_days": null,
+        "delay_as_written": null,
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "shared",
+        "difficulty": "plain",
+        "delay_format": null,
+        "features": [
+          "name_variant"
+        ],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "escalate",
+      "escalation_reason": "missing_delay",
+      "affected_po_ids": [
+        "PO-00424",
+        "PO-00430"
+      ],
+      "tests_rule": [],
+      "skus": []
+    },
+    {
+      "scenario_id": "SCN-038",
+      "event_id": "EVT-038",
+      "category": "single_supplier",
+      "event_type": "strike",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-023",
+        "entity_name": "Kilbride Fasteners Co., Ltd.",
+        "name_as_written": "KILBRIDE Fasteners",
+        "reference": null,
+        "delay_days": 27,
+        "delay_as_written": "10 December 2026 -> 6 January 2027",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "dev",
+        "difficulty": "hard",
+        "delay_format": "date_shift",
+        "features": [
+          "date_shift",
+          "name_variant",
+          "unaffected_entity"
+        ],
+        "unaffected_entity": {
+          "entity_type": "supplier",
+          "entity_id": "SUP-056",
+          "name_as_written": "Lorimer Castings PT"
+        },
+        "near_miss_of": null
+      },
+      "expected_outcome": "monitor",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00438",
+        "PO-00459"
+      ],
+      "tests_rule": [],
+      "skus": [
+        {
+          "po_id": "PO-00438",
+          "sku_id": "SKU-0100",
+          "supplier_id": "SUP-023",
+          "criticality": "low",
+          "quantity": 1234,
+          "on_hand": 1744,
+          "daily_demand_mean": 45.7,
+          "delay_days": 27,
+          "cover_days": 38,
+          "stockout_date": "2027-01-08",
+          "current_eta": "2026-12-11",
+          "new_eta": "2027-01-07",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 1,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-023",
+              "action_cost": 2846.54,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 2846.54
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-031",
+              "action_cost": 1877.56,
+              "arrival_date": "2027-01-21",
+              "residual_shortage_days": 13,
+              "shortage_penalty": 11299.78,
+              "total_cost": 13177.34
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-023",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-07",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-023",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-07",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        },
+        {
+          "po_id": "PO-00459",
+          "sku_id": "SKU-0127",
+          "supplier_id": "SUP-023",
+          "criticality": "low",
+          "quantity": 540,
+          "on_hand": 1322,
+          "daily_demand_mean": 28.4,
+          "delay_days": 27,
+          "cover_days": 46,
+          "stockout_date": "2027-01-16",
+          "current_eta": "2026-12-17",
+          "new_eta": "2027-01-13",
+          "at_risk": false,
+          "days_short": 0,
+          "spare_days": 3,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-023",
+              "action_cost": 4706.21,
+              "arrival_date": "2027-01-07",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 4706.21
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-055",
+              "action_cost": 5048.11,
+              "arrival_date": "2026-12-28",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 5048.11
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-023",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-13",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 0.0
+            }
+          ],
+          "best_option": {
+            "option": "wait",
+            "supplier_id": "SUP-023",
+            "action_cost": 0.0,
+            "arrival_date": "2027-01-13",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 0.0
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-039",
+      "event_id": "EVT-039",
+      "category": "no_exposure",
+      "event_type": "quality_hold",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-013",
+        "entity_name": "Ferrand Precision Components K.K.",
+        "name_as_written": "Ferrand",
+        "reference": null,
+        "delay_days": 16,
+        "delay_as_written": "2026-12-09 -> 2026-12-25",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "email",
+        "wording": "shared",
+        "difficulty": "hard",
+        "delay_format": "date_shift",
+        "features": [
+          "date_shift",
+          "distractor_dates",
+          "distractor_numbers",
+          "iso_dates",
+          "long_form",
+          "name_variant",
+          "unaffected_entity"
+        ],
+        "unaffected_entity": {
+          "entity_type": "supplier",
+          "entity_id": "SUP-057",
+          "name_as_written": "Maruzen Motion Systems Ltd."
+        },
+        "near_miss_of": null
+      },
+      "expected_outcome": "no_exposure",
+      "escalation_reason": null,
+      "affected_po_ids": [],
+      "tests_rule": [],
+      "skus": []
+    },
+    {
+      "scenario_id": "SCN-040",
+      "event_id": "EVT-040",
+      "category": "single_supplier",
+      "event_type": "quality_hold",
+      "scope": {
+        "entity_type": "supplier",
+        "entity_id": "SUP-052",
+        "entity_name": "Solvane Castings K.K.",
+        "name_as_written": "Solvane Castings K.K.",
+        "reference": null,
+        "delay_days": 14,
+        "delay_as_written": "14 days",
+        "stated_delays": [],
+        "other_durations": []
+      },
+      "notice": {
+        "style": "plain",
+        "wording": "dev",
+        "difficulty": "plain",
+        "delay_format": "digits",
+        "features": [],
+        "unaffected_entity": null,
+        "near_miss_of": null
+      },
+      "expected_outcome": "mitigate",
+      "escalation_reason": null,
+      "affected_po_ids": [
+        "PO-00483"
+      ],
+      "tests_rule": [],
+      "skus": [
+        {
+          "po_id": "PO-00483",
+          "sku_id": "SKU-0150",
+          "supplier_id": "SUP-052",
+          "criticality": "low",
+          "quantity": 2112,
+          "on_hand": 2865,
+          "daily_demand_mean": 105.6,
+          "delay_days": 14,
+          "cover_days": 27,
+          "stockout_date": "2026-12-28",
+          "current_eta": "2026-12-18",
+          "new_eta": "2027-01-01",
+          "at_risk": true,
+          "days_short": 4,
+          "spare_days": 0,
+          "options": [
+            {
+              "option": "expedite",
+              "supplier_id": "SUP-052",
+              "action_cost": 6065.24,
+              "arrival_date": "2026-12-28",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 6065.24
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-024",
+              "action_cost": 10091.49,
+              "arrival_date": "2026-12-07",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 10091.49
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-033",
+              "action_cost": 10177.66,
+              "arrival_date": "2026-12-06",
+              "residual_shortage_days": 0,
+              "shortage_penalty": 0.0,
+              "total_cost": 10177.66
+            },
+            {
+              "option": "alternate_supplier",
+              "supplier_id": "SUP-057",
+              "action_cost": 3370.26,
+              "arrival_date": "2027-01-03",
+              "residual_shortage_days": 6,
+              "shortage_penalty": 20243.52,
+              "total_cost": 23613.78
+            },
+            {
+              "option": "wait",
+              "supplier_id": "SUP-052",
+              "action_cost": 0.0,
+              "arrival_date": "2027-01-01",
+              "residual_shortage_days": 4,
+              "shortage_penalty": 13495.68,
+              "total_cost": 13495.68
+            }
+          ],
+          "best_option": {
+            "option": "expedite",
+            "supplier_id": "SUP-052",
+            "action_cost": 6065.24,
+            "arrival_date": "2026-12-28",
+            "residual_shortage_days": 0,
+            "shortage_penalty": 0.0,
+            "total_cost": 6065.24
+          },
+          "excluded_alternates": [],
+          "tests_rule": []
+        }
+      ]
+    }
+  ]
+}
