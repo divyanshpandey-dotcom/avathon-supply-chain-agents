@@ -1,0 +1,9 @@
+{
+  "autoMemoryEnabled": false,
+  "claudeMdExcludes": [
+    "**/.claude/CLAUDE.md",
+    "**/.claude/rules/**",
+    "**/CLAUDE.local.md",
+    "**/AGENTS.md"
+  ]
+}
